@@ -1,3 +1,4 @@
+import CanvasTools from './CanvasTools.jsx'
 import { useEffect, useRef } from 'react'
 import { phasorChain, synthesize } from '../engine/fourier.js'
 import { useLab } from '../app/store.js'
@@ -130,9 +131,12 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
     return () => cancelAnimationFrame(raf)
   }, [theme])
 
+  const boxRef = useRef(null)
+
   return (
-    <div className="canvas-box" style={{ height }}>
+    <div className="canvas-box" ref={boxRef} style={{ height }}>
       <canvas ref={ref} />
+      <CanvasTools boxRef={boxRef} name="phasors" />
       <span className="tag">زنجیره‌ی فازورها (a_k e^(jkω₀t)) ؛ مختصات عمودی نوک = مقدار سیگنال</span>
     </div>
   )

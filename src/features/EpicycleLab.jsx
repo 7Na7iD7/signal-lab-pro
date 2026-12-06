@@ -1,3 +1,4 @@
+import CanvasTools from '../components/CanvasTools.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLab } from '../app/store.js'
 import { Card, Field, Chips, Toggle, Metric, Icon } from '../components/ui.jsx'
@@ -164,9 +165,12 @@ function EpiCanvas({ points, terms, count, speed, trail, circles, drawing, onDra
     onDrawn(rs)
   }
 
+  const boxRef = useRef(null)
+
   return (
-    <div className="canvas-box" style={{ height: 520, cursor: drawing ? 'crosshair' : 'default' }}>
+    <div className="canvas-box" ref={boxRef} style={{ height: 520, cursor: drawing ? 'crosshair' : 'default' }}>
       <canvas ref={ref} onPointerDown={down} onPointerMove={move} onPointerUp={up} />
+      <CanvasTools boxRef={boxRef} name="epicycles" />
       {drawing && <span className="tag">با ماوس یا انگشت یک منحنی بکش؛ با رها کردن بسته می‌شود</span>}
     </div>
   )
