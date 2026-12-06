@@ -6,7 +6,8 @@ export const TABS = [
   { id: 'systems', label: 'سیستم‌ها', en: 'SYSTEMS', key: '2' },
   { id: 'conv', label: 'کانولوشن', en: 'CONVOLUTION', key: '3' },
   { id: 'fourier', label: 'سری فوریه', en: 'FOURIER', key: '4' },
-  { id: 'epi', label: 'چرخ‌های فوریه', en: 'EPICYCLES', key: '5' }
+  { id: 'epi', label: 'چرخ‌های فوریه', en: 'EPICYCLES', key: '5' },
+  { id: 'code', label: 'کد Python', en: 'CODE', key: '6' }
 ]
 
 const initial = {

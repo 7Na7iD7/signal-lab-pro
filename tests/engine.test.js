@@ -301,6 +301,10 @@ describe('Persian assistant', () => {
     expect(slice(r, 'epi').shape).toBe('heart')
     expect(slice(r, 'epi').count).toBe(40)
   })
+  it('opens the code tab', () => {
+    expect(run('پایتون').patches[0].tab).toBe('code')
+    expect(run('open matlab').patches[0].tab).toBe('code')
+  })
   it('switches theme and reports unknown input', () => {
     expect(run('تم روشن').patches[0].theme).toBe('light')
     expect(run('blah blah').ok).toBe(false)

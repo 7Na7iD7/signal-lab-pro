@@ -162,6 +162,10 @@ export function interpret(raw) {
     }
   }
 
+  if (has(t, 'پایتون', 'python', 'متلب', 'matlab', 'کد نویسی', 'کامپایلر')) {
+    return { ok: true, patches: [{ tab: 'code' }], reply: 'به تب کد رفتم. Python واقعی با numpy و scipy و matplotlib اجرا می‌شود و نمودار دوبعدی و سه‌بعدی تعاملی می‌کشد.' }
+  }
+
   const epiShape = pick(SHAPES, t)
   if (has(t, 'چرخ', 'دایره', 'بکش', 'epicycle', 'رسم') && (epiShape || has(t, 'چرخ', 'دایره'))) {
     const count = after(t, ['دایره', 'چرخ'], null)

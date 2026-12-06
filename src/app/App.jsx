@@ -7,8 +7,9 @@ import SystemLab from '../features/SystemLab.jsx'
 import ConvLab from '../features/ConvLab.jsx'
 import FourierLab from '../features/FourierLab.jsx'
 import EpicycleLab from '../features/EpicycleLab.jsx'
+import CodeLab from '../features/CodeLab.jsx'
 
-const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, epi: EpicycleLab }
+const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, epi: EpicycleLab, code: CodeLab }
 
 function Logo() {
   return (
