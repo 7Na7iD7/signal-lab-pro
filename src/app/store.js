@@ -11,16 +11,10 @@ export const TABS = [
 ]
 
 const initial = {
-  tab: 'signals',
+  tab: 'home',
   theme: 'dark',
   assistantOpen: false,
-  welcomeOpen: (() => {
-    try {
-      return !localStorage.getItem('signal-lab-welcomed')
-    } catch {
-      return true
-    }
-  })(),
+  welcomeOpen: false,
   sig: {
     domain: 'ct',
     base: 'sinstep',

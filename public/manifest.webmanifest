@@ -1,0 +1,11 @@
+{
+  "name": "آزمایشگاه سیگنال و سیستم",
+  "short_name": "Signal Lab",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080c13",
+  "theme_color": "#080c13",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

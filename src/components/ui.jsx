@@ -191,6 +191,12 @@ export function Icon({ name, size = 18 }) {
           <path d="M6 6l12 12M18 6 6 18" />
         </svg>
       )
+    case 'home':
+      return (
+        <svg {...p}>
+          <path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" />
+        </svg>
+      )
     case 'pen':
       return (
         <svg {...p}>

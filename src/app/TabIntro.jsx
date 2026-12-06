@@ -24,10 +24,14 @@ function write(v) {
 
 export default function TabIntro({ tab }) {
   const info = GUIDE[tab]
-  const [hidden, setHidden] = useState(() => !!read()[tab])
+  const initial = t => {
+    const v = read()[t]
+    return v === undefined ? window.innerWidth < 760 : !!v
+  }
+  const [hidden, setHidden] = useState(() => initial(tab))
 
   useEffect(() => {
-    setHidden(!!read()[tab])
+    setHidden(initial(tab))
   }, [tab])
 
   if (!info) return null
