@@ -137,6 +137,60 @@ export function Icon({ name, size = 18 }) {
           <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
         </svg>
       )
+    case 'signals':
+      return (
+        <svg {...p}>
+          <path d="M2 12c2-8 4-8 6 0s4 8 6 0 3-4 4-3" />
+          <path d="M2 12h20" opacity=".4" />
+        </svg>
+      )
+    case 'systems':
+      return (
+        <svg {...p}>
+          <path d="M2 12h5M17 12h5" />
+          <rect x="7" y="7" width="10" height="10" rx="2" />
+          <path d="m19 10 3 2-3 2" />
+        </svg>
+      )
+    case 'conv':
+      return (
+        <svg {...p}>
+          <path d="M3 18V9h6v9M9 18V6h6v12M15 18v-7h6v7" />
+        </svg>
+      )
+    case 'fourier':
+      return (
+        <svg {...p}>
+          <path d="M2 14c2-6 4-6 6 0M8 14c1-3 2-3 3 0M11 14c1-8 3-8 4 0s2 4 3 0 2-3 4-3" />
+        </svg>
+      )
+    case 'epi':
+      return (
+        <svg {...p}>
+          <circle cx="9" cy="12" r="6" />
+          <circle cx="17" cy="9" r="3" />
+          <path d="M9 12l8-3" />
+        </svg>
+      )
+    case 'code':
+      return (
+        <svg {...p}>
+          <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+        </svg>
+      )
+    case 'help':
+      return (
+        <svg {...p}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" />
+        </svg>
+      )
+    case 'close':
+      return (
+        <svg {...p}>
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      )
     case 'pen':
       return (
         <svg {...p}>

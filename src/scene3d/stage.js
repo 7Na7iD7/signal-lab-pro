@@ -44,6 +44,7 @@ export function createStage(container, opts = {}) {
   let dirty = true
   let disposed = false
   const clock = new THREE.Clock()
+  let fly = null
 
   const resize = () => {
     const w = container.clientWidth
@@ -68,6 +69,13 @@ export function createStage(container, opts = {}) {
     if (!visible && !dirty) return
     dirty = false
     const dt = clock.getDelta()
+    if (fly) {
+      fly.t = Math.min(1, fly.t + dt * 2.2)
+      const e = 1 - Math.pow(1 - fly.t, 3)
+      camera.position.lerpVectors(fly.from, fly.to, e)
+      if (fly.t >= 1) fly = null
+      else dirty = true
+    }
     controls.update()
     tickers.forEach(f => f(dt, clock.elapsedTime))
     renderer.render(scene, camera)
@@ -86,6 +94,18 @@ export function createStage(container, opts = {}) {
     tickers,
     invalidate: () => {
       dirty = true
+    },
+    setView(name) {
+      const dirs = { iso: [0.62, 0.45, 0.64], top: [0, 1, 0.001], front: [0, 0.12, 1], side: [1, 0.12, 0], back: [0.4, 0.3, -1] }
+      const d = camera.position.distanceTo(controls.target)
+      const v = new THREE.Vector3(...(dirs[name] || dirs.iso)).normalize().multiplyScalar(d)
+      controls.autoRotate = false
+      fly = { from: camera.position.clone(), to: controls.target.clone().add(v), t: 0 }
+      dirty = true
+    },
+    snapshot() {
+      renderer.render(scene, camera)
+      return renderer.domElement.toDataURL('image/png')
     },
     setAutoRotate: v => {
       controls.autoRotate = v

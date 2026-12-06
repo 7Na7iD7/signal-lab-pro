@@ -14,6 +14,13 @@ const initial = {
   tab: 'signals',
   theme: 'dark',
   assistantOpen: false,
+  welcomeOpen: (() => {
+    try {
+      return !localStorage.getItem('signal-lab-welcomed')
+    } catch {
+      return true
+    }
+  })(),
   sig: {
     domain: 'ct',
     base: 'sinstep',
@@ -79,6 +86,7 @@ export const useLab = create(set => ({
   setTab: tab => set({ tab }),
   setTheme: theme => set({ theme }),
   openAssistant: assistantOpen => set({ assistantOpen }),
+  setWelcome: welcomeOpen => set({ welcomeOpen }),
   patch: (slice, obj) => set(s => ({ [slice]: { ...s[slice], ...obj } })),
   apply: list =>
     set(s => {

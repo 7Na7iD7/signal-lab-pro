@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Toolbar3D from './Toolbar3D.jsx'
 import { createStage, cssColor, line, arrowAxis, textSprite } from './stage.js'
 import { useLab } from '../app/store.js'
 
@@ -177,6 +178,7 @@ export default function ConvScene3D({ data, cursor, height = 400 }) {
     <div className="scene" style={{ height }}>
       <div ref={host} style={{ position: 'absolute', inset: 0 }} />
       {failed && <div className="nogl">مرورگر شما WebGL را پشتیبانی نمی‌کند؛ نمایش سه‌بعدی در دسترس نیست.</div>}
+      {!failed && <Toolbar3D stage={stage} />}
       {!failed && (
         <span className="hint">
           ارتفاع = x · h(جابه‌جا‌شده) ؛ مجموع هر برش (صفحه‌ی کهربایی) همان y در منحنی آبی کنار صحنه است

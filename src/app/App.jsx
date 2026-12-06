@@ -2,6 +2,9 @@ import { useEffect } from 'react'
 import { useLab, TABS } from './store.js'
 import { Icon } from '../components/ui.jsx'
 import Assistant from './Assistant.jsx'
+import Welcome from './Welcome.jsx'
+import TabIntro from './TabIntro.jsx'
+import { GUIDE } from './guide.js'
 import SignalLab from '../features/SignalLab.jsx'
 import SystemLab from '../features/SystemLab.jsx'
 import ConvLab from '../features/ConvLab.jsx'
@@ -59,8 +62,12 @@ export default function App() {
         </div>
         <nav className="tabs" aria-label="بخش‌ها">
           {TABS.map(t => (
-            <button key={t.id} className={`tab ${tab === t.id ? 'on' : ''}`} onClick={() => setTab(t.id)}>
-              {t.label}
+            <button key={t.id} className={`tab ${tab === t.id ? 'on' : ''}`} title={GUIDE[t.id].tagline} onClick={() => setTab(t.id)}>
+              <Icon name={t.id} size={16} />
+              <span className="tl">
+                <b>{t.label}</b>
+                <small>{GUIDE[t.id].short}</small>
+              </span>
               <kbd>{t.key}</kbd>
             </button>
           ))}
@@ -71,15 +78,21 @@ export default function App() {
             <span>دستیار فارسی…</span>
             <kbd>Ctrl K</kbd>
           </button>
+          <button className="help" onClick={() => useLab.getState().setWelcome(true)}>
+            <Icon name="help" size={16} />
+            راهنما
+          </button>
           <button className="ib" aria-label="تغییر تم" onClick={() => useLab.getState().setTheme(theme === 'dark' ? 'light' : 'dark')}>
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
         </div>
       </header>
       <main className="main">
+        <TabIntro tab={tab} />
         <View key={tab} />
       </main>
       <Assistant />
+      <Welcome />
     </div>
   )
 }

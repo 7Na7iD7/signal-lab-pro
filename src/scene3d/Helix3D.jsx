@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Toolbar3D from './Toolbar3D.jsx'
 import { createStage, cssColor, line, arrowAxis, textSprite } from './stage.js'
 import { useLab } from '../app/store.js'
 
@@ -141,13 +142,7 @@ export default function Helix3D({ curves, height = 380, labels = ['t', 'Re', 'Im
       <div ref={host} style={{ position: 'absolute', inset: 0 }} />
       {failed && <div className="nogl">مرورگر شما WebGL را پشتیبانی نمی‌کند؛ نمایش سه‌بعدی در دسترس نیست.</div>}
       {!failed && <span className="hint">{hint || 'بکش تا بچرخد · چرخ ماوس: نزدیک و دور'}</span>}
-      {!failed && (
-        <div className="tools">
-          <button className="btn sm" onClick={() => stage.current && stage.current.setAutoRotate(!stage.current.controls.autoRotate)}>
-            چرخش خودکار
-          </button>
-        </div>
-      )}
+      {!failed && <Toolbar3D stage={stage} />}
     </div>
   )
 }
