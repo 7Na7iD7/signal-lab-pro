@@ -353,3 +353,18 @@ html{scroll-behavior:smooth}
   .ask kbd{display:none}
   .intro-open span{display:none}
 }
+
+.pzgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.pzr{display:grid;gap:16px;align-content:start}
+.pzc{width:100%;height:auto;display:block;touch-action:none;background:var(--s0);border-radius:10px;margin-top:8px;cursor:crosshair}
+.pzs{margin:8px 0 0;font-weight:600}
+.ldg{padding:40px;text-align:center;color:var(--t3)}
+.pres{position:fixed;inset:auto 0 0 0;z-index:90;background:color-mix(in srgb,var(--s0) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--hi);padding:14px 20px 12px;text-align:center}
+.pres-bar{position:absolute;top:0;right:0;height:3px;background:var(--hi);transition:width .3s}
+.pres-cap{margin:0 auto 10px;max-width:900px;font-size:clamp(16px,2.2vw,24px);font-weight:600;line-height:1.7}
+.pres-ctl{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;color:var(--t2)}
+.pres-ctl button{background:var(--s2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:4px 12px;font:inherit;cursor:pointer}
+.pres-ctl button.on,.pres-ctl button:hover:not(:disabled){border-color:var(--hi)}
+.pres-ctl button:disabled{opacity:.4;cursor:default}
+@media (max-width:900px){.pzgrid{grid-template-columns:1fr}}
+@media print{.top,.bnav,.pager,.shell>footer,.pres,.skip,.intro-open{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid;box-shadow:none}}

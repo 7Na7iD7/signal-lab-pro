@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useLab, TABS } from './store.js'
 import { Icon } from '../components/ui.jsx'
 import Assistant from './Assistant.jsx'
@@ -7,14 +7,18 @@ import TabIntro from './TabIntro.jsx'
 import Home from './Home.jsx'
 import Footer from './Footer.jsx'
 import { GUIDE } from './guide.js'
-import SignalLab from '../features/SignalLab.jsx'
-import SystemLab from '../features/SystemLab.jsx'
-import ConvLab from '../features/ConvLab.jsx'
-import FourierLab from '../features/FourierLab.jsx'
-import EpicycleLab from '../features/EpicycleLab.jsx'
-import CodeLab from '../features/CodeLab.jsx'
+const SignalLab = lazy(() => import('../features/SignalLab.jsx'))
+const SystemLab = lazy(() => import('../features/SystemLab.jsx'))
+const ConvLab = lazy(() => import('../features/ConvLab.jsx'))
+const FourierLab = lazy(() => import('../features/FourierLab.jsx'))
+const EpicycleLab = lazy(() => import('../features/EpicycleLab.jsx'))
+const CodeLab = lazy(() => import('../features/CodeLab.jsx'))
+const FTLab = lazy(() => import('../features/FTLab.jsx'))
+const PoleZeroLab = lazy(() => import('../features/PoleZeroLab.jsx'))
+import Presenter from './Presenter.jsx'
+import { shareUrl, readShared } from './share.js'
 
-const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, epi: EpicycleLab, code: CodeLab }
+const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, epi: EpicycleLab, ft: FTLab, pz: PoleZeroLab, code: CodeLab }
 const IDS = new Set(['home', ...TABS.map(t => t.id)])
 const SITE = 'آزمایشگاه سیگنال و سیستم'
 
@@ -75,7 +79,9 @@ export default function App() {
 
   useEffect(() => {
     const read = () => {
-      const h = location.hash.replace(/^#\/?/, '')
+      const h = location.hash.replace(/^#\/?/, '').split('?')[0]
+      const sh = readShared()
+      if (sh) useLab.setState(s => Object.fromEntries(Object.entries(sh).map(([k, v]) => [k, { ...s[k], ...v }])))
       if (IDS.has(h)) setTab(h)
     }
     read()
@@ -100,6 +106,7 @@ export default function App() {
         useLab.getState().openAssistant(true)
         return
       }
+      if (useLab.getState().presenting) return
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === '0') {
         setTab('home')
@@ -145,6 +152,9 @@ export default function App() {
             <span>دستیار فارسی…</span>
             <kbd>Ctrl K</kbd>
           </button>
+          <button className="help" onClick={() => useLab.getState().setPresenting(true)}>▶ شروع ارائه</button>
+          <button className="help" onClick={() => navigator.clipboard.writeText(shareUrl()).then(() => alert('پیوند آزمایش کپی شد'))}>پیوند</button>
+          <button className="help" onClick={() => window.print()}>PDF</button>
           <button className="help" onClick={() => useLab.getState().setWelcome(true)}>
             <Icon name="help" size={16} />
             راهنما
@@ -160,7 +170,9 @@ export default function App() {
         ) : (
           <div key={tab} className="page">
             <TabIntro tab={tab} />
-            <View />
+            <Suspense fallback={<p className="ldg">در حال بارگذاری…</p>}>
+              <View />
+            </Suspense>
             <Pager tab={tab} />
           </div>
         )}
@@ -180,6 +192,7 @@ export default function App() {
       </nav>
       <Assistant />
       <Welcome />
+      <Presenter />
     </div>
   )
 }
