@@ -7,9 +7,7 @@ export const TABS = [
   { id: 'conv', label: 'کانولوشن', en: 'CONVOLUTION', key: '3' },
   { id: 'fourier', label: 'سری فوریه', en: 'FOURIER', key: '4' },
   { id: 'epi', label: 'چرخ‌های فوریه', en: 'EPICYCLES', key: '5' },
-  { id: 'ft', label: 'تبدیل فوریه', en: 'FT', key: '6' },
-  { id: 'pz', label: 'قطب و صفر', en: 'POLES', key: '7' },
-  { id: 'code', label: 'کد Python', en: 'CODE', key: '8' }
+  { id: 'code', label: 'کد Python', en: 'CODE', key: '6' }
 ]
 
 const initial = {
@@ -17,9 +15,6 @@ const initial = {
   theme: 'dark',
   assistantOpen: false,
   welcomeOpen: false,
-  presenting: false,
-  ft: { mode: 'ft', sig: 'rect', W: 1, f: 7, fs: 8, fc: 20, fm: 2, mu: 0.8 },
-  pz: { poles: [{ re: -1, im: 4 }, { re: -3, im: 0 }], zeros: [] },
   sig: {
     domain: 'ct',
     base: 'sinstep',
@@ -86,7 +81,6 @@ export const useLab = create(set => ({
   setTheme: theme => set({ theme }),
   openAssistant: assistantOpen => set({ assistantOpen }),
   setWelcome: welcomeOpen => set({ welcomeOpen }),
-  setPresenting: presenting => set({ presenting }),
   patch: (slice, obj) => set(s => ({ [slice]: { ...s[slice], ...obj } })),
   apply: list =>
     set(s => {
