@@ -8,15 +8,19 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "pyodide": "node scripts/fetch-pyodide.mjs",
+    "e2e": "playwright test",
     "single": "vite build --config vite.single.config.js"
   },
   "dependencies": {
+    "katex": "^0.19.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "three": "^0.170.0",
     "zustand": "^4.5.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^5.4.11",
     "vite-plugin-singlefile": "^2.0.3",

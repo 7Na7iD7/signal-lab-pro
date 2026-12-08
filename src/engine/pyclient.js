@@ -23,13 +23,24 @@ function spawn() {
   }
 }
 
+async function pickBase() {
+  if (typeof window === 'undefined') return CDN
+  if (window.__PYODIDE_URL__) return window.__PYODIDE_URL__
+  try {
+    const u = new URL('pyodide/', document.baseURI).href
+    const r = await fetch(u + 'pyodide.mjs', { method: 'HEAD' })
+    if (r.ok && !(r.headers.get('content-type') || '').includes('html')) return u
+  } catch {}
+  return CDN
+}
+
 export function loadPython(onStatus) {
   if (onStatus) statusCb = onStatus
   if (readyPromise) return readyPromise
   if (!worker) spawn()
   readyPromise = new Promise((resolve, reject) => {
     pending.set('init', { resolve, reject })
-    worker.postMessage({ type: 'init', base: (typeof window !== 'undefined' && window.__PYODIDE_URL__) || CDN })
+    pickBase().then(base => worker.postMessage({ type: 'init', base }))
   }).catch(err => {
     readyPromise = null
     if (worker) worker.terminate()
