@@ -58,6 +58,7 @@ function EpiCanvas({ points, terms, count, speed, trail, circles, drawing, onDra
       ctx.moveTo(cx, 0)
       ctx.lineTo(cx, H)
       ctx.stroke()
+      for (let k = 1; k <= 4; k++) { ctx.beginPath(); ctx.arc(cx, cy, (sc * k) / 4, 0, 6.2832); ctx.stroke() }
 
       if (dr) {
         const s = stroke.current
@@ -92,8 +93,8 @@ function EpiCanvas({ points, terms, count, speed, trail, circles, drawing, onDra
           const r = chain[i].r * sc
           if (r < 0.8) continue
           const [x, y] = S(a)
-          ctx.strokeStyle = t3
-          ctx.globalAlpha = Math.min(0.7, 0.18 + r / 120)
+          ctx.strokeStyle = `hsl(${215 - (150 * i) / chain.length} 75% 62%)`
+          ctx.globalAlpha = Math.min(0.85, 0.25 + r / 100)
           ctx.lineWidth = 1
           ctx.beginPath()
           ctx.arc(x, y, r, 0, 6.2832)
@@ -113,6 +114,8 @@ function EpiCanvas({ points, terms, count, speed, trail, circles, drawing, onDra
 
       const L = tr ? 1 : 0.05
       const steps = 260
+      ctx.shadowColor = amber
+      ctx.shadowBlur = 8
       ctx.lineWidth = 2.6
       ctx.lineCap = 'round'
       let prev = null
@@ -133,10 +136,15 @@ function EpiCanvas({ points, terms, count, speed, trail, circles, drawing, onDra
       }
       ctx.globalAlpha = 1
       const tip = S(chain[chain.length - 1])
+      ctx.shadowBlur = 16
       ctx.fillStyle = amber
-      ctx.beginPath()
-      ctx.arc(tip[0], tip[1], 5, 0, 6.2832)
-      ctx.fill()
+      ctx.beginPath(); ctx.arc(tip[0], tip[1], 5, 0, 6.2832); ctx.fill()
+      ctx.shadowBlur = 0
+      ctx.strokeStyle = amber; ctx.globalAlpha = 0.4
+      ctx.beginPath(); ctx.arc(tip[0], tip[1], 9 + 3 * Math.sin(now / 300), 0, 6.2832); ctx.stroke()
+      ctx.globalAlpha = 1
+      ctx.fillStyle = t3; ctx.font = '11px ui-monospace,Menlo,Consolas,monospace'
+      ctx.fillText(`circles: ${cnt}  ·  u = ${u.toFixed(2)}`, 10, 16)
     }
     raf = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(raf)

@@ -9,7 +9,8 @@ export const TABS = [
   { id: 'epi', label: 'چرخ‌های فوریه', en: 'EPICYCLES', key: '5' },
   { id: 'ft', label: 'تبدیل فوریه', en: 'FT', key: '6' },
   { id: 'pz', label: 'قطب و صفر', en: 'POLES', key: '7' },
-  { id: 'code', label: 'کد Python', en: 'CODE', key: '8' }
+  { id: 'blk', label: 'نمودار بلوکی', en: 'BLOCKS', key: '8' },
+  { id: 'code', label: 'کد Python', en: 'CODE', key: '9' }
 ]
 
 const initial = {
@@ -18,6 +19,7 @@ const initial = {
   assistantOpen: false,
   welcomeOpen: false,
   ft: { mode: 'ft', sig: 'rect', W: 1, f: 7, fs: 8, fc: 20, fm: 2, mu: 0.8 },
+  blk: { topo: 'fb', g1n: '2 3', g1d: '1 3 7 5', g2n: '1', g2d: '1', sign: -1 },
   pz: { poles: [{ re: -1, im: 4 }, { re: -3, im: 0 }], zeros: [] },
   sig: {
     domain: 'ct',

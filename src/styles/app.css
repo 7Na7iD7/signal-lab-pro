@@ -414,3 +414,43 @@ html{scroll-behavior:smooth}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media (max-width:760px){.sh-foot{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.sh-marq>div{animation:none}}
+.bl-sc{overflow-x:auto}.bl-sc svg{width:100%;height:auto;display:block}
+.bl-w{stroke:var(--t2);stroke-width:1.6;fill:none}
+.bl-b{fill:var(--s1);stroke:var(--hi);stroke-width:1.6}
+.bl-t{fill:var(--txt);font:600 13px ui-monospace,monospace;text-anchor:middle;dominant-baseline:central}
+.bl-s{fill:var(--t3);font:12px ui-monospace,monospace}
+.blf{display:flex;align-items:center;gap:10px;margin-top:8px}.blf span{min-width:92px;color:var(--t2);font-size:13px}
+.blf input{flex:1;background:var(--s0);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:14px ui-monospace,monospace}
+
+/* ===== چینش: فضای کار پهن‌تر، حالت تمرکز، سه‌بعدی ===== */
+.page{max-width:1380px;margin-inline:auto}
+@media (min-width:1600px){.page{max-width:1560px}}
+.page.focus>:first-child,.page.focus>:last-child{display:none}
+.help.on{border-color:var(--hi);color:var(--hi)}
+.card{transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:color-mix(in srgb,var(--hi) 40%,var(--line))}
+.scene{border-radius:14px;overflow:hidden}
+.scene .tools{backdrop-filter:blur(8px)}
+.scene:fullscreen{background:var(--s0);height:100vh!important}
+
+/* ===== هدر حرفه‌ای: ناوبری گروه‌بندی‌شده ===== */
+.top{gap:22px}
+.gnav{display:flex;gap:2px;margin-inline:auto}
+.gw{position:relative}
+.gb{display:flex;align-items:center;gap:7px;height:62px;padding:0 16px;background:none;border:0;color:var(--t2);font:600 14px inherit;cursor:pointer;position:relative;transition:color .2s}
+.gb:hover,.gb[aria-expanded=true]{color:var(--txt)}
+.gb.on{color:var(--hi)}
+.gb::after{content:"";position:absolute;inset-inline:14px;bottom:0;height:2px;border-radius:2px;background:var(--hi);transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px var(--glow)}
+.gb.on::after{transform:scaleX(1)}
+.gc{font-style:normal;font-size:10px;opacity:.7;transition:transform .2s}.gb[aria-expanded=true] .gc{transform:rotate(180deg)}
+.gm{position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%);min-width:340px;padding:8px;display:flex;flex-direction:column;gap:2px;background:var(--s1);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px #000c,0 0 0 1px #ffffff08;animation:gm .18s cubic-bezier(.2,.7,.2,1) both;z-index:50}
+@keyframes gm{from{opacity:0;transform:translate(-50%,-6px)}}
+.gi{display:flex;align-items:center;gap:12px;text-align:start;padding:10px 12px;border-radius:11px;background:none;border:0;color:var(--txt);font:inherit;cursor:pointer;transition:background .15s}
+.gi:hover,.gi:focus-visible{background:var(--s2)}
+.gi.on{background:color-mix(in srgb,var(--hi) 14%,transparent)}
+.gic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--s0);border:1px solid var(--line);color:var(--hi);flex:none}
+.gt{display:flex;flex-direction:column;flex:1;min-width:0}.gt b{font-size:14px}.gt small{color:var(--t3);font-size:12px;line-height:1.6}
+.gi kbd{font:600 10px ui-monospace,monospace;color:var(--t3);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.ib.on{color:var(--hi);border-color:var(--hi)}
+.bnav{overflow-x:auto}.bnav button{flex:0 0 auto;min-width:62px}
+@media (max-width:900px){.gnav{display:none}}

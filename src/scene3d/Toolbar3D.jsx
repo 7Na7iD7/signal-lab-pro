@@ -10,6 +10,10 @@ const VIEWS = [
 export default function Toolbar3D({ stage }) {
   const [spin, setSpin] = useState(false)
   const [full, setFull] = useState(false)
+  const [grid, setGrid] = useState(false)
+  const [wire, setWire] = useState(false)
+  const [glow, setGlow] = useState(false)
+  const [shd, setShd] = useState(false)
 
   useEffect(() => {
     const on = () => setFull(!!document.fullscreenElement)
@@ -51,6 +55,11 @@ export default function Toolbar3D({ stage }) {
       >
         چرخش
       </button>
+      <button className={`btn sm ${grid ? 'on' : ''}`} onClick={() => st() && setGrid(st().toggleGrid())} title="نمایش کف شبکه‌ای">شبکه</button>
+      <button className={`btn sm ${wire ? 'on' : ''}`} onClick={() => { if (!st()) return; st().setWireframe(!wire); setWire(!wire) }} title="نمایش سیمی سطح‌ها">سیمی</button>
+      <button className={`btn sm ${glow ? 'on' : ''}`} onClick={() => { if (!st()) return; st().setBloom(!glow); setGlow(!glow) }} title="درخشش (Bloom)">درخشش</button>
+      <button className={`btn sm ${shd ? 'on' : ''}`} onClick={() => { if (!st()) return; st().setShadows(!shd); setShd(!shd) }} title="سایه‌ی نرم روی کف">سایه</button>
+      <button className="btn sm" onClick={() => st() && st().reset()} title="بازگشت به زاویه‌ی اولیه">ریست</button>
       <button className="btn sm" onClick={shot} title="ذخیره‌ی تصویر PNG">
         عکس
       </button>

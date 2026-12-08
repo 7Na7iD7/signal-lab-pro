@@ -1,11 +1,11 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useLab, TABS } from './store.js'
 import { Icon } from '../components/ui.jsx'
 import Assistant from './Assistant.jsx'
 import Welcome from './Welcome.jsx'
 import TabIntro from './TabIntro.jsx'
 import Home from './Home.jsx'
-import Footer from './Footer.jsx'
+import Nav, { LinkIcon, FocusIcon } from './Nav.jsx'
 import { GUIDE } from './guide.js'
 const SignalLab = lazy(() => import('../features/SignalLab.jsx'))
 const SystemLab = lazy(() => import('../features/SystemLab.jsx'))
@@ -14,10 +14,11 @@ const FourierLab = lazy(() => import('../features/FourierLab.jsx'))
 const EpicycleLab = lazy(() => import('../features/EpicycleLab.jsx'))
 const CodeLab = lazy(() => import('../features/CodeLab.jsx'))
 const FTLab = lazy(() => import('../features/FTLab.jsx'))
+const BlockLab = lazy(() => import('../features/BlockLab.jsx'))
 const PoleZeroLab = lazy(() => import('../features/PoleZeroLab.jsx'))
 import { shareUrl, readShared } from './share.js'
 
-const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, epi: EpicycleLab, ft: FTLab, pz: PoleZeroLab, code: CodeLab }
+const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, epi: EpicycleLab, ft: FTLab, blk: BlockLab, pz: PoleZeroLab, code: CodeLab }
 const IDS = new Set(['home', ...TABS.map(t => t.id)])
 const SITE = 'آزمایشگاه سیگنال و سیستم'
 
@@ -65,6 +66,15 @@ function Pager({ tab }) {
 }
 
 export default function App() {
+  const [focus, setFocus] = useState(false)
+  useEffect(() => {
+    const k = e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || !/^[fF]$/.test(e.key) || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable) return
+      setFocus(f => !f)
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [])
   const tab = useLab(s => s.tab)
   const theme = useLab(s => s.theme)
   const setTab = useLab(s => s.setTab)
@@ -132,29 +142,16 @@ export default function App() {
             <p>Signal Lab Pro</p>
           </div>
         </button>
-        <nav className="tabs" aria-label="بخش‌ها">
-          {TABS.map(t => (
-            <button key={t.id} className={`tab ${tab === t.id ? 'on' : ''}`} aria-current={tab === t.id ? 'page' : undefined} title={GUIDE[t.id].tagline} onClick={() => setTab(t.id)}>
-              <Icon name={t.id} size={16} />
-              <span className="tl">
-                <b>{t.label}</b>
-                <small>{GUIDE[t.id].short}</small>
-              </span>
-              <kbd>{t.key}</kbd>
-            </button>
-          ))}
-        </nav>
+        <Nav tab={tab} setTab={setTab} />
         <div className="top-r">
           <button className="ask" onClick={() => useLab.getState().openAssistant(true)}>
             <Icon name="search" size={16} />
             <span>دستیار فارسی…</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <button className="help" onClick={() => navigator.clipboard.writeText(shareUrl()).then(() => alert('پیوند آزمایش کپی شد'))}>پیوند</button>
-          <button className="help" onClick={() => useLab.getState().setWelcome(true)}>
-            <Icon name="help" size={16} />
-            راهنما
-          </button>
+          <button className={`ib${focus ? ' on' : ''}`} aria-label="حالت تمرکز" aria-pressed={focus} title="حالت تمرکز: پنهان کردن توضیحات (F)" onClick={() => setFocus(f => !f)}><FocusIcon /></button>
+          <button className="ib" aria-label="کپی پیوند آزمایش" title="کپی پیوند این آزمایش" onClick={() => navigator.clipboard.writeText(shareUrl()).then(() => alert('پیوند آزمایش کپی شد'))}><LinkIcon /></button>
+          <button className="ib" aria-label="راهنما" title="راهنما" onClick={() => useLab.getState().setWelcome(true)}><Icon name="help" size={18} /></button>
           <button className="ib" aria-label="تغییر تم" onClick={() => useLab.getState().setTheme(theme === 'dark' ? 'light' : 'dark')}>
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
@@ -164,7 +161,7 @@ export default function App() {
         {tab === 'home' ? (
           <Home key="home" />
         ) : (
-          <div key={tab} className="page">
+          <div key={tab} className={`page${focus ? ' focus' : ''}`}>
             <TabIntro tab={tab} />
             <Suspense fallback={<p className="ldg">در حال بارگذاری…</p>}>
               <View />
@@ -173,7 +170,6 @@ export default function App() {
           </div>
         )}
       </main>
-      <Footer />
       <nav className="bnav" aria-label="ناوبری">
         <button className={tab === 'home' ? 'on' : ''} onClick={() => setTab('home')}>
           <Icon name="home" size={20} />

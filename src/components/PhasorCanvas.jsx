@@ -7,6 +7,7 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
   const ref = useRef(null)
   const theme = useLab(s => s.theme)
   const live = useRef({})
+  const paused = useRef(false)
   live.current = { coefs, N, T, speed }
 
   useEffect(() => {
@@ -14,10 +15,11 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
     let raf = 0
     let t0 = performance.now()
     let phase = 0
+    const hist = []
     const loop = now => {
       raf = requestAnimationFrame(loop)
       const { coefs: c, N: n, T: per, speed: sp } = live.current
-      phase += ((now - t0) / 1000) * sp * 0.16 * per
+      if (!paused.current) phase += ((now - t0) / 1000) * sp * 0.16 * per
       t0 = now
       const W = cv.clientWidth
       const H = cv.clientHeight
@@ -69,6 +71,8 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
       ctx.lineTo(cx + chainMax * sc + 10, cy)
       ctx.stroke()
 
+      ctx.strokeStyle = grid
+      for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.arc(cx, cy, (chainMax * sc * k) / 3, 0, 6.2832); ctx.stroke() }
       const pts = phasorChain(c, n, per, phase)
       const P = p => ({ X: cx + p.y * sc, Y: cy - p.x * sc })
 
@@ -77,14 +81,16 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
         const a = P(pts[i - 1])
         const r = pts[i].r * sc
         if (r < 0.6) continue
-        ctx.strokeStyle = t3
-        ctx.globalAlpha = 0.45
+        ctx.strokeStyle = `hsl(${215 - (150 * i) / pts.length} 75% 62%)`
+        ctx.globalAlpha = 0.55
         ctx.beginPath()
         ctx.arc(a.X, a.Y, r, 0, 6.2832)
         ctx.stroke()
       }
       ctx.globalAlpha = 1
       ctx.strokeStyle = hi
+      ctx.shadowColor = hi
+      ctx.shadowBlur = 8
       ctx.lineWidth = 1.8
       ctx.beginPath()
       pts.forEach((p, i) => {
@@ -93,11 +99,21 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
         else ctx.moveTo(q.X, q.Y)
       })
       ctx.stroke()
+      ctx.shadowBlur = 0
       const tip = P(pts[pts.length - 1])
-      ctx.fillStyle = amber
-      ctx.beginPath()
-      ctx.arc(tip.X, tip.Y, 4.5, 0, 6.2832)
-      ctx.fill()
+      if (!paused.current) hist.push([tip.X, tip.Y])
+      if (hist.length > 70) hist.shift()
+      ctx.lineWidth = 2
+      ctx.lineCap = 'round'
+      for (let i = 1; i < hist.length; i++) {
+        ctx.strokeStyle = amber
+        ctx.globalAlpha = (i / hist.length) ** 2 * 0.7
+        ctx.beginPath(); ctx.moveTo(...hist[i - 1]); ctx.lineTo(...hist[i]); ctx.stroke()
+      }
+      ctx.globalAlpha = 1
+      ctx.shadowColor = amber; ctx.shadowBlur = 14; ctx.fillStyle = amber
+      ctx.beginPath(); ctx.arc(tip.X, tip.Y, 5, 0, 6.2832); ctx.fill()
+      ctx.shadowBlur = 0
 
       ctx.strokeStyle = amber
       ctx.setLineDash([4, 4])
@@ -112,16 +128,13 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
       const M = 220
       for (let i = 0; i <= M; i++) trace.push(phase - (span * i) / M)
       const ys = synthesize(c, n, per, trace)
-      ctx.strokeStyle = amber
-      ctx.lineWidth = 2.2
-      ctx.beginPath()
-      ys.forEach((y, i) => {
-        const X = waveX + (i / M) * waveW
-        const Y = cy - y * sc
-        if (i) ctx.lineTo(X, Y)
-        else ctx.moveTo(X, Y)
-      })
-      ctx.stroke()
+      const wave = new Path2D()
+      ys.forEach((y, i) => { const X = waveX + (i / M) * waveW, Y = cy - y * sc; if (i) wave.lineTo(X, Y); else wave.moveTo(X, Y) })
+      const area = new Path2D(wave)
+      area.lineTo(waveX + waveW, cy); area.lineTo(waveX, cy); area.closePath()
+      ctx.globalAlpha = 0.14; ctx.fillStyle = amber; ctx.fill(area); ctx.globalAlpha = 1
+      ctx.strokeStyle = amber; ctx.lineWidth = 2.2; ctx.shadowColor = amber; ctx.shadowBlur = 8; ctx.stroke(wave); ctx.shadowBlur = 0
+      ctx.fillStyle = amber; ctx.beginPath(); ctx.arc(waveX, cy - ys[0] * sc, 4, 0, 6.2832); ctx.fill()
       ctx.fillStyle = axis
       ctx.font = '11px ui-monospace,Menlo,Consolas,monospace'
       ctx.fillText('Re = x_N(t)', waveX + 6, 16)
@@ -135,9 +148,9 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
 
   return (
     <div className="canvas-box" ref={boxRef} style={{ height }}>
-      <canvas ref={ref} />
+      <canvas ref={ref} style={{ cursor: 'pointer' }} onClick={() => (paused.current = !paused.current)} />
       <CanvasTools boxRef={boxRef} name="phasors" />
-      <span className="tag">زنجیره‌ی فازورها (a_k e^(jkω₀t)) ؛ مختصات عمودی نوک = مقدار سیگنال</span>
+      <span className="tag">زنجیره‌ی فازورها (a_k e^(jkω₀t)) ؛ مختصات عمودی نوک = مقدار سیگنال · کلیک: توقف/ادامه</span>
     </div>
   )
 }

@@ -30,13 +30,41 @@ export function createStage(container, opts = {}) {
   controls.addEventListener('start', () => {
     controls.autoRotate = false
   })
-  scene.add(new THREE.AmbientLight(0xffffff, 0.75))
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.95))
+  // کف شبکه‌ای (پیش‌فرض خاموش) و ژیزموی جهت‌یاب گوشه‌ی تصویر
+  const grid = new THREE.GridHelper(20, 20, cssColor(container, 'axis'), cssColor(container, 'grid'))
+  grid.material.transparent = true
+  grid.material.opacity = 0.5
+  grid.visible = false
+  scene.add(grid)
+  const gScene = new THREE.Scene()
+  const gCam = new THREE.OrthographicCamera(-1.7, 1.7, 1.7, -1.7, 0.1, 20)
+  for (const [n, d, c] of [['X', [1, 0, 0], 0xff6b81], ['Y', [0, 1, 0], 0x7bed9f], ['Z', [0, 0, 1], 0x70a1ff]]) {
+    const col = new THREE.Color(c), v = new THREE.Vector3(...d)
+    gScene.add(arrowAxis(THREE, new THREE.Vector3(), v.clone().multiplyScalar(1.1), col))
+    const sp = textSprite(THREE, n, col, 0.45)
+    sp.position.copy(v.clone().multiplyScalar(1.6))
+    gScene.add(sp)
+  }
+  let wire = false
+  let composer = null
+  let bloomOn = false
+  let shadows = false
+  let slow = 0
   const key = new THREE.DirectionalLight(0xffffff, 1.1)
   key.position.set(6, 10, 8)
   scene.add(key)
   const fill = new THREE.DirectionalLight(0xffffff, 0.35)
   fill.position.set(-8, 4, -6)
   scene.add(fill)
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.3 }))
+  floor.rotation.x = -Math.PI / 2
+  floor.receiveShadow = true
+  floor.visible = false
+  scene.add(floor)
+  key.shadow.mapSize.set(1024, 1024)
+  Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 0.5, far: 60 })
+  key.shadow.bias = -0.0005
 
   const tickers = new Set()
   let frame = 0
@@ -53,6 +81,7 @@ export function createStage(container, opts = {}) {
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    if (composer) composer.setSize(w, h)
   }
   const ro = new ResizeObserver(resize)
   ro.observe(container)
@@ -63,6 +92,24 @@ export function createStage(container, opts = {}) {
   })
   io.observe(container)
 
+  const applyWire = () => scene.traverse(o => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => (m.wireframe = wire)) })
+  const draw = () => {
+    if (bloomOn && composer) composer.render()
+    else renderer.render(scene, camera)
+    const w = container.clientWidth, h = container.clientHeight, s = Math.min(96, Math.round(w * 0.22))
+    if (s < 48) return
+    gCam.position.copy(camera.position).sub(controls.target).setLength(5)
+    gCam.quaternion.copy(camera.quaternion)
+    renderer.autoClear = false
+    renderer.setScissorTest(true)
+    renderer.setViewport(w - s - 8, 8, s, s)
+    renderer.setScissor(w - s - 8, 8, s, s)
+    renderer.clearDepth()
+    renderer.render(gScene, gCam)
+    renderer.setScissorTest(false)
+    renderer.setViewport(0, 0, w, h)
+    renderer.autoClear = true
+  }
   const loop = () => {
     if (disposed) return
     frame = requestAnimationFrame(loop)
@@ -78,7 +125,12 @@ export function createStage(container, opts = {}) {
     }
     controls.update()
     tickers.forEach(f => f(dt, clock.elapsedTime))
-    renderer.render(scene, camera)
+    if (wire) applyWire()
+    if (shadows) scene.traverse(o => { if (o.isMesh && o !== floor) o.castShadow = true })
+    draw()
+    // کیفیت تطبیقی: اگر کند بود، وضوح پیکسلی را کم کن
+    slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 1)
+    if (slow > 12 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); resize(); slow = 0 }
   }
   loop()
 
@@ -104,9 +156,39 @@ export function createStage(container, opts = {}) {
       dirty = true
     },
     snapshot() {
-      renderer.render(scene, camera)
+      draw()
       return renderer.domElement.toDataURL('image/png')
     },
+    setShadows(on) {
+      shadows = on
+      renderer.shadowMap.enabled = on
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap
+      key.castShadow = on
+      floor.visible = on
+      scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => (m.needsUpdate = true)) })
+      dirty = true
+    },
+    // درخشش (Bloom): روی زمینه‌ی کدر رندر می‌شود تا هاله روی صفحه‌ی شفاف لکه نیندازد
+    async setBloom(on) {
+      if (on && !composer) {
+        const [a, b, c, d] = await Promise.all([
+          import('three/examples/jsm/postprocessing/EffectComposer.js'), import('three/examples/jsm/postprocessing/RenderPass.js'),
+          import('three/examples/jsm/postprocessing/UnrealBloomPass.js'), import('three/examples/jsm/postprocessing/OutputPass.js')
+        ])
+        if (disposed) return
+        const w = container.clientWidth, h = container.clientHeight
+        composer = new a.EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }))
+        composer.addPass(new b.RenderPass(scene, camera))
+        composer.addPass(new c.UnrealBloomPass(new THREE.Vector2(w, h), 0.5, 0.55, 0.85))
+        composer.addPass(new d.OutputPass())
+      }
+      bloomOn = on
+      scene.background = on ? cssColor(container, 's0') : null
+      dirty = true
+    },
+    toggleGrid(v) { grid.visible = v ?? !grid.visible; dirty = true; return grid.visible },
+    setWireframe(on) { wire = on; if (!on) scene.traverse(o => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => (m.wireframe = false)) }); dirty = true },
+    reset() { camera.position.set(...(opts.camera || [10, 6, 12])); controls.target.set(...(opts.target || [0, 0, 0])); controls.autoRotate = false; dirty = true },
     setAutoRotate: v => {
       controls.autoRotate = v
     },

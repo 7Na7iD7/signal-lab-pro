@@ -18,6 +18,7 @@ export default function MiniPreview({ id, hot }) {
       else if (id === 'epi') { g.strokeStyle = A; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 240; i++) { const a = (i / 240) * 6.283, x = W / 2 + W * 0.33 * Math.sin(3 * a + t), y = mid + amp * 1.1 * Math.sin(2 * a); i ? g.lineTo(x, y) : g.moveTo(x, y) } g.stroke() }
       else if (id === 'ft') { const w = 7 + 4 * Math.sin(t); line(u => mid + amp * 0.7 - amp * 1.9 * sinc((u - 0.5) * w), A) }
       else if (id === 'pz') { const a = 2.2 + 1.4 * Math.sin(t * 0.7); line(u => mid - amp * 1.2 * Math.exp(-a * u) * Math.cos(u * 26), A) }
+      else if (id === 'blk') { const k = (Math.sin(t * 2) + 1) / 2; g.strokeStyle = A; g.lineWidth = 2; [[30, 'G'], [200, 'H']].forEach(([x, l]) => { g.strokeRect(x, mid - 22, 80, 44); g.fillStyle = B; g.font = '600 15px monospace'; g.fillText(l, x + 34, mid + 5) }); g.beginPath(); g.moveTo(4, mid); g.lineTo(30, mid); g.moveTo(110, mid); g.lineTo(200, mid); g.moveTo(280, mid); g.lineTo(W - 8, mid); g.moveTo(320, mid); g.lineTo(320, mid + 52 + k * 8); g.lineTo(110, mid + 52 + k * 8); g.stroke() }
       else { g.fillStyle = A; g.font = '600 15px monospace'; g.fillText('>>> X = np.fft.fft(x)', 14, mid - 8); g.fillStyle = B; g.fillText('>>> lab.plot(X)', 14, mid + 16) }
     }
     let raf = 0
