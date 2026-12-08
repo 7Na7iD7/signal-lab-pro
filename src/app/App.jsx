@@ -15,7 +15,6 @@ const EpicycleLab = lazy(() => import('../features/EpicycleLab.jsx'))
 const CodeLab = lazy(() => import('../features/CodeLab.jsx'))
 const FTLab = lazy(() => import('../features/FTLab.jsx'))
 const PoleZeroLab = lazy(() => import('../features/PoleZeroLab.jsx'))
-import Presenter from './Presenter.jsx'
 import { shareUrl, readShared } from './share.js'
 
 const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, epi: EpicycleLab, ft: FTLab, pz: PoleZeroLab, code: CodeLab }
@@ -106,7 +105,6 @@ export default function App() {
         useLab.getState().openAssistant(true)
         return
       }
-      if (useLab.getState().presenting) return
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key === '0') {
         setTab('home')
@@ -152,9 +150,7 @@ export default function App() {
             <span>دستیار فارسی…</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <button className="help" onClick={() => useLab.getState().setPresenting(true)}>▶ شروع ارائه</button>
           <button className="help" onClick={() => navigator.clipboard.writeText(shareUrl()).then(() => alert('پیوند آزمایش کپی شد'))}>پیوند</button>
-          <button className="help" onClick={() => window.print()}>PDF</button>
           <button className="help" onClick={() => useLab.getState().setWelcome(true)}>
             <Icon name="help" size={16} />
             راهنما
@@ -192,7 +188,6 @@ export default function App() {
       </nav>
       <Assistant />
       <Welcome />
-      <Presenter />
     </div>
   )
 }

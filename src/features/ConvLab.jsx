@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useLab } from '../app/store.js'
 import { Card, Section, Field, Seg, Toggle, Metric, Badge, Icon } from '../components/ui.jsx'
-import Plot from '../components/Plot.jsx'
+import Plot from '../components/AdvPlot.jsx'
 import ConvScene3D from '../scene3d/ConvScene3D.jsx'
 import { DT_PRESETS, CT_PRESETS, convFramesDT, convSeriesDT, convCT, convFrameCT, ctSignalFrom, product3D } from '../engine/convolution.js'
 import { compileSignal } from '../engine/expr.js'

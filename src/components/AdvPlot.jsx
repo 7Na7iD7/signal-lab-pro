@@ -1,20 +1,52 @@
 import { useEffect, useRef } from 'react'
 
-const col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#8aa'
+const NAMES = new Set(['hi', 'amber', 'rose', 'green', 'violet', 'txt', 't2', 't3'])
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#8aa'
+const col = c => (!c ? css('--hi') : c.startsWith('--') ? css(c) : NAMES.has(c) ? css('--' + c) : c)
 const fmt = v => (v !== 0 && (Math.abs(v) >= 1e4 || Math.abs(v) < 0.01) ? v.toExponential(1) : String(+v.toFixed(3)))
+const isHex = c => /^#[0-9a-f]{6}$/i.test(c)
 function nice(a, b, n = 6) {
   const s = (b - a) / n, p = 10 ** Math.floor(Math.log10(s)), f = s / p
   const st = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p, o = []
-  for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) o.push(+v.toFixed(10))
+  for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9; v += st) o.push(+v.toFixed(10))
   return o
 }
 
-/* layers: {x,y,color,kind:'line'|'area'|'stem'|'dots',label,lw}  ·  vlines/hlines: {x|y,label}  ·  marks: {x,y,label}
-   تعامل: چرخ = زوم افقی · Shift+چرخ = زوم عمودی · کشیدن = جابه‌جایی · دابل‌کلیک = بازنشانی */
-export default function AdvPlot({ layers, xr, yr, xlabel, ylabel, title, height = 250, logx = false, vlines = [], hlines = [], marks = [], resetKey = '' }) {
-  const cv = useRef(), P = useRef(), V = useRef(null), hov = useRef(null), anim = useRef(1)
-  P.current = { layers, xr, yr, xlabel, ylabel, title, height, logx, vlines, hlines, marks }
+/* layers (یا series): {x,y,color,kind:'line'|'area'|'stem'|'dots'|'impulse',label,lw|width,alpha,dash,r}
+   xr|xRange · yr|yRange (اگر نباشد خودکار) · vlines/hlines {x|y,label,color} · marks {x,y,label}
+   تعامل: چرخ = زوم افقی · Shift+چرخ = زوم عمودی · کشیدن = جابه‌جایی · کلیک = سنجاق (دو سنجاق → Δ) · دابل‌کلیک = بازنشانی */
+export default function AdvPlot(props) {
+  const { height = 240, logx = false, title, vlines = [], hlines = [], marks = [], resetKey = '', interactive = true, legend = true, tools = true } = props
+  const layers = props.layers || props.series || []
+  const xr = props.xr || props.xRange, yr = props.yr || props.yRange
+  const xlabel = props.xlabel ?? props.xLabel, ylabel = props.ylabel ?? props.yLabel
+  const cv = useRef(), P = useRef(), V = useRef(null), hov = useRef(null), anim = useRef(1), pins = useRef([]), pd = useRef(null)
+  P.current = { layers, xr, yr, xlabel, ylabel, title, height, logx, vlines, hlines, marks, legend, interactive }
   const T = v => (P.current.logx ? Math.log10(v) : v)
+
+  const xRangeOf = () => {
+    const p = P.current
+    if (p.xr) return p.xr
+    let lo = Infinity, hi = -Infinity
+    for (const L of p.layers) if (L.x.length) { lo = Math.min(lo, L.x[0]); hi = Math.max(hi, L.x[L.x.length - 1]) }
+    return isFinite(lo) && hi > lo ? [lo, hi] : [-1, 1]
+  }
+  function autoY(vx) {
+    let lo = Infinity, hi = -Infinity
+    for (const L of P.current.layers) {
+      const base = L.kind === 'stem' || L.kind === 'impulse' || L.kind === 'area'
+      for (let i = 0; i < L.x.length; i++) {
+        const t = T(L.x[i]), y = L.y[i]
+        if (t < vx[0] || t > vx[1] || !Number.isFinite(y)) continue
+        lo = Math.min(lo, y); hi = Math.max(hi, y)
+      }
+      if (base && isFinite(lo)) { lo = Math.min(lo, 0); hi = Math.max(hi, 0) }
+    }
+    if (!isFinite(lo)) return [-1, 1]
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1 }
+    const pad = (hi - lo) * 0.1
+    return [lo - pad, hi + pad]
+  }
 
   function paint() {
     const p = P.current, c = cv.current
@@ -22,71 +54,92 @@ export default function AdvPlot({ layers, xr, yr, xlabel, ylabel, title, height 
     const w = c.clientWidth, h = p.height, d = window.devicePixelRatio || 1
     if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d) }
     const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h)
-    const v = V.current; if (!v.zy) v.y = [...p.yr]
+    const v = V.current; if (!v.zy) v.y = p.yr ? [...p.yr] : autoY(v.x)
     const m = { l: 54, r: 14, t: p.title ? 28 : 12, b: p.xlabel ? 40 : 26 }, pw = w - m.l - m.r, ph = h - m.t - m.b
     const PX = tv => m.l + ((tv - v.x[0]) / (v.x[1] - v.x[0])) * pw
     const X = x => PX(T(x)), Y = y => m.t + ph - ((y - v.y[0]) / (v.y[1] - v.y[0])) * ph
-    g.font = '11px Vazirmatn, sans-serif'; g.textBaseline = 'middle'
+    g.font = '11px Vazirmatn, ui-monospace, sans-serif'; g.textBaseline = 'middle'
     const xt = p.logx ? Array.from({ length: Math.max(0, Math.floor(v.x[1]) - Math.ceil(v.x[0]) + 1) }, (_, i) => Math.ceil(v.x[0]) + i) : nice(v.x[0], v.x[1])
-    g.strokeStyle = col('--grid'); g.fillStyle = col('--t3'); g.lineWidth = 1; g.textAlign = 'center'
+    g.strokeStyle = css('--grid'); g.fillStyle = css('--t3'); g.lineWidth = 1; g.textAlign = 'center'
     xt.forEach(t => { const x = PX(t); g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke(); g.fillText(p.logx ? fmt(10 ** t) : fmt(t), x, m.t + ph + 12) })
     g.textAlign = 'right'
     nice(v.y[0], v.y[1], 5).forEach(t => { const y = Y(t); g.beginPath(); g.moveTo(m.l, y); g.lineTo(m.l + pw, y); g.stroke(); g.fillText(fmt(t), m.l - 6, y) })
-    g.strokeStyle = col('--axis'); g.strokeRect(m.l, m.t, pw, ph)
+    g.strokeStyle = css('--axis'); g.strokeRect(m.l, m.t, pw, ph)
     g.save(); g.beginPath(); g.rect(m.l, m.t, pw * anim.current, ph); g.clip()
-    const dash = (c2, f) => { g.strokeStyle = g.fillStyle = col(c2); g.setLineDash([5, 4]); f(); g.setLineDash([]) }
-    p.hlines.forEach(L => dash('--t3', () => { g.beginPath(); g.moveTo(m.l, Y(L.y)); g.lineTo(m.l + pw, Y(L.y)); g.stroke(); g.textAlign = 'left'; L.label && g.fillText(L.label, m.l + 4, Y(L.y) - 7) }))
-    p.vlines.forEach(L => dash('--rose', () => { g.beginPath(); g.moveTo(X(L.x), m.t); g.lineTo(X(L.x), m.t + ph); g.stroke(); g.textAlign = 'left'; L.label && g.fillText(L.label, X(L.x) + 4, m.t + 10) }))
+    const dashed = (cc, f) => { g.strokeStyle = g.fillStyle = col(cc); g.setLineDash([5, 4]); f(); g.setLineDash([]) }
+    p.hlines.forEach(L => dashed(L.color || '--t3', () => { g.beginPath(); g.moveTo(m.l, Y(L.y)); g.lineTo(m.l + pw, Y(L.y)); g.stroke(); g.textAlign = 'left'; L.label && g.fillText(L.label, m.l + 4, Y(L.y) - 7) }))
+    p.vlines.forEach(L => dashed(L.color || '--rose', () => { g.beginPath(); g.moveTo(X(L.x), m.t); g.lineTo(X(L.x), m.t + ph); g.stroke(); g.textAlign = 'left'; L.label && g.fillText(L.label, X(L.x) + 4, m.t + 10) }))
     for (const L of p.layers) {
-      const c1 = col(L.color); g.strokeStyle = g.fillStyle = c1; g.lineWidth = L.lw || 2
-      const pts = L.x.map((x, i) => [X(x), Y(L.y[i])]).filter(q => isFinite(q[0]) && isFinite(q[1]))
-      if (L.kind === 'stem' || L.kind === 'dots') {
-        pts.forEach(([x, y]) => { if (L.kind === 'stem') { g.beginPath(); g.moveTo(x, Y(0)); g.lineTo(x, y); g.stroke() } g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill() })
-        continue
+      const c1 = col(L.color), lw = L.lw ?? L.width ?? 2, pts = L.x.map((x, i) => [X(x), Number.isFinite(L.y[i]) ? Y(L.y[i]) : NaN])
+      g.strokeStyle = g.fillStyle = c1; g.lineWidth = lw; g.globalAlpha = L.kind === 'area' ? 1 : L.alpha ?? 1; g.setLineDash(L.dash || [])
+      const kind = L.kind || 'line'
+      if (kind === 'stem' || kind === 'dots' || kind === 'impulse') {
+        pts.forEach(([x, y]) => {
+          if (!isFinite(y)) return
+          if (kind !== 'dots') { g.beginPath(); g.moveTo(x, Y(0)); g.lineTo(x, y); g.stroke() }
+          g.beginPath()
+          if (kind === 'impulse') { const s = y < Y(0) ? 1 : -1; g.moveTo(x, y); g.lineTo(x - 5, y + 9 * s); g.lineTo(x + 5, y + 9 * s); g.closePath() } else g.arc(x, y, L.r ?? (kind === 'dots' ? 3 : 3.6), 0, 7)
+          g.fill()
+        })
+      } else {
+        g.shadowColor = c1; g.shadowBlur = kind === 'area' ? 6 : 4; g.beginPath()
+        let pen = false; pts.forEach(([x, y]) => { if (!isFinite(y)) { pen = false; return } pen ? g.lineTo(x, y) : g.moveTo(x, y); pen = true }); g.stroke(); g.shadowBlur = 0
+        if (kind === 'area' && pts.length) {
+          const ok = pts.filter(q => isFinite(q[1]))
+          if (ok.length) {
+            let f = c1; if (isHex(c1)) { const gr = g.createLinearGradient(0, m.t, 0, m.t + ph); gr.addColorStop(0, c1 + '66'); gr.addColorStop(1, c1 + '00'); f = gr } else g.globalAlpha = L.alpha ?? 0.25
+            g.beginPath(); ok.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.lineTo(ok.at(-1)[0], Y(0)); g.lineTo(ok[0][0], Y(0)); g.closePath(); g.fillStyle = f; g.fill()
+          }
+        }
       }
-      g.shadowColor = c1; g.shadowBlur = 6; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.shadowBlur = 0
-      if (L.kind === 'area' && pts.length) {
-        const gr = g.createLinearGradient(0, m.t, 0, m.t + ph); gr.addColorStop(0, c1 + '55'); gr.addColorStop(1, c1 + '00')
-        g.lineTo(pts.at(-1)[0], Y(0)); g.lineTo(pts[0][0], Y(0)); g.fillStyle = gr; g.fill()
-      }
+      g.globalAlpha = 1; g.setLineDash([])
     }
     g.restore()
-    p.marks.forEach(M => { const x = X(M.x), y = Y(M.y); g.fillStyle = g.strokeStyle = col('--amber'); g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.textAlign = 'left'; g.fillText(M.label, Math.min(x + 8, m.l + pw - 70), y - 10) })
-    const lg = p.layers.filter(L => L.label); let ly = m.t + 10; g.textAlign = 'right'
-    lg.forEach(L => { g.fillStyle = col(L.color); g.fillRect(m.l + pw - 14, ly - 2, 10, 4); g.fillStyle = col('--t2'); g.fillText(L.label, m.l + pw - 20, ly); ly += 14 })
-    if (p.title) { g.textAlign = 'left'; g.fillStyle = col('--txt'); g.font = '600 12px Vazirmatn, sans-serif'; g.fillText(p.title, m.l, 13); g.font = '11px Vazirmatn, sans-serif' }
-    g.fillStyle = col('--t3'); g.textAlign = 'center'; p.xlabel && g.fillText(p.xlabel, m.l + pw / 2, h - 6)
+    const mark = (x, y, label) => { g.fillStyle = css('--amber'); g.beginPath(); g.arc(X(x), Y(y), 5, 0, 7); g.fill(); g.textAlign = 'left'; g.fillText(label, Math.min(X(x) + 8, m.l + pw - 70), Y(y) - 10) }
+    p.marks.forEach(M => mark(M.x, M.y, M.label))
+    pins.current.forEach(q => mark(q.x, q.y, `(${fmt(q.x)}, ${fmt(q.y)})`))
+    if (pins.current.length === 2) {
+      const [a, b] = pins.current; g.fillStyle = css('--s2'); g.strokeStyle = css('--amber'); g.beginPath(); g.roundRect(m.l + 8, m.t + ph - 26, 200, 20, 6); g.fill(); g.stroke()
+      g.fillStyle = css('--txt'); g.textAlign = 'left'; g.fillText(`Δx = ${fmt(b.x - a.x)}   Δy = ${fmt(b.y - a.y)}`, m.l + 16, m.t + ph - 16)
+    }
+    const lg = p.legend ? p.layers.filter(L => L.label) : []; let ly = m.t + 10; g.textAlign = 'right'
+    lg.forEach(L => { g.fillStyle = col(L.color); g.fillRect(m.l + pw - 14, ly - 2, 10, 4); g.fillStyle = css('--t2'); g.fillText(L.label, m.l + pw - 20, ly); ly += 14 })
+    if (p.title) { g.textAlign = 'left'; g.fillStyle = css('--txt'); g.font = '600 12px Vazirmatn, sans-serif'; g.fillText(p.title, m.l, 13); g.font = '11px Vazirmatn, ui-monospace, sans-serif' }
+    g.fillStyle = css('--t3'); g.textAlign = 'center'; p.xlabel && g.fillText(p.xlabel, m.l + pw / 2, h - 6)
     if (p.ylabel) { g.save(); g.translate(11, m.t + ph / 2); g.rotate(-Math.PI / 2); g.fillText(p.ylabel, 0, 0); g.restore() }
     const hv = hov.current
-    if (hv && hv.x >= m.l && hv.x <= m.l + pw) {
+    if (p.interactive && hv && hv.x >= m.l && hv.x <= m.l + pw) {
       const tv = v.x[0] + ((hv.x - m.l) / pw) * (v.x[1] - v.x[0]), rows = []
-      g.strokeStyle = col('--t3'); g.beginPath(); g.moveTo(hv.x, m.t); g.lineTo(hv.x, m.t + ph); g.stroke()
+      g.strokeStyle = css('--t3'); g.beginPath(); g.moveTo(hv.x, m.t); g.lineTo(hv.x, m.t + ph); g.stroke()
       for (const L of p.layers) {
-        if (L.kind === 'stem' || L.kind === 'dots') continue
-        let bi = 0, bd = 1e99; L.x.forEach((x, i) => { const dd = Math.abs(T(x) - tv); if (dd < bd) { bd = dd; bi = i } })
+        const disc = L.kind === 'stem' || L.kind === 'dots' || L.kind === 'impulse'
+        let bi = -1, bd = 1e99; L.x.forEach((x, i) => { const dd = Math.abs(T(x) - tv); if (dd < bd && Number.isFinite(L.y[i])) { bd = dd; bi = i } })
+        if (bi < 0 || (disc && Math.abs(X(L.x[bi]) - hv.x) > 16)) continue
         g.fillStyle = col(L.color); g.beginPath(); g.arc(X(L.x[bi]), Y(L.y[bi]), 4, 0, 7); g.fill()
         rows.push([L.label || 'y', L.y[bi], L.color, L.x[bi]])
       }
       if (rows.length) {
-        const bw = 118, bx = hv.x > m.l + pw / 2 ? hv.x - bw - 10 : hv.x + 10
-        g.fillStyle = col('--s2'); g.strokeStyle = col('--line'); g.beginPath(); g.roundRect(bx, m.t + 6, bw, 18 + rows.length * 15, 6); g.fill(); g.stroke()
-        g.textAlign = 'left'; g.fillStyle = col('--t2'); g.fillText('x = ' + fmt(rows[0][3]), bx + 8, m.t + 17)
-        rows.forEach((r, i) => { g.fillStyle = col(r[2]); g.fillText(`${r[0].slice(0, 9)}: ${fmt(r[1])}`, bx + 8, m.t + 32 + i * 15) })
+        const bw = 124, bx = hv.x > m.l + pw / 2 ? hv.x - bw - 10 : hv.x + 10
+        g.fillStyle = css('--s2'); g.strokeStyle = css('--line'); g.beginPath(); g.roundRect(bx, m.t + 6, bw, 18 + rows.length * 15, 6); g.fill(); g.stroke()
+        g.textAlign = 'left'; g.fillStyle = css('--t2'); g.fillText('x = ' + fmt(rows[0][3]), bx + 8, m.t + 17)
+        rows.forEach((r, i) => { g.fillStyle = col(r[2]); g.fillText(`${String(r[0]).slice(0, 10)}: ${fmt(r[1])}`, bx + 8, m.t + 32 + i * 15) })
       }
     }
   }
 
-  const reset = () => { const p = P.current; V.current = { x: [T(p.xr[0]), T(p.xr[1])], y: [...p.yr], zy: false }; paint() }
+  const reset = () => { const x = xRangeOf(); V.current = { x: [T(x[0]), T(x[1])], y: [0, 1], zy: false }; pins.current = []; paint() }
+  const rk = `${resetKey}|${xr}|${logx}`
+  useEffect(reset, [rk])
   useEffect(() => {
-    reset(); anim.current = 0; let t0, id
+    anim.current = 0; let t0, id
     const step = t => { t0 ??= t; anim.current = Math.min(1, (t - t0) / 350); paint(); if (anim.current < 1) id = requestAnimationFrame(step) }
-    id = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(id)
-  }, [resetKey])
+    id = requestAnimationFrame(step); return () => cancelAnimationFrame(id)
+  }, [])
   useEffect(paint)
   useEffect(() => {
     const c = cv.current, ro = new ResizeObserver(paint); ro.observe(c)
     const wheel = e => {
+      if (!P.current.interactive) return
       e.preventDefault(); const v = V.current, r = c.getBoundingClientRect(), f = e.deltaY > 0 ? 1.15 : 1 / 1.15
       if (e.shiftKey) { const a = v.y, mid = (a[0] + a[1]) / 2; v.y = [mid + (a[0] - mid) * f, mid + (a[1] - mid) * f]; v.zy = true }
       else { const u = (e.clientX - r.left - 54) / (r.width - 68), a = v.x, pv = a[0] + u * (a[1] - a[0]); v.x = [pv + (a[0] - pv) * f, pv + (a[1] - pv) * f] }
@@ -94,27 +147,41 @@ export default function AdvPlot({ layers, xr, yr, xlabel, ylabel, title, height 
     }
     c.addEventListener('wheel', wheel, { passive: false }); return () => { ro.disconnect(); c.removeEventListener('wheel', wheel) }
   }, [])
-  const pd = useRef(null)
-  const ev = {
-    onPointerDown: e => { pd.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId) },
-    onPointerUp: () => (pd.current = null),
+  const ev = !interactive ? {} : {
+    onPointerDown: e => { pd.current = { x: e.clientX, y: e.clientY, moved: 0 }; e.currentTarget.setPointerCapture(e.pointerId) },
+    onPointerUp: e => {
+      const d = pd.current; pd.current = null
+      if (!d || d.moved > 4) return
+      const r = e.currentTarget.getBoundingClientRect(), v = V.current, tv = v.x[0] + ((e.clientX - r.left - 54) / (r.width - 68)) * (v.x[1] - v.x[0])
+      const L = P.current.layers.find(l => l.kind !== 'area' && l.x.length); if (!L) return
+      let bi = 0, bd = 1e99; L.x.forEach((x, i) => { const dd = Math.abs(T(x) - tv); if (dd < bd && Number.isFinite(L.y[i])) { bd = dd; bi = i } })
+      pins.current = [...(pins.current.length >= 2 ? [] : pins.current), { x: L.x[bi], y: L.y[bi] }]; paint()
+    },
     onPointerLeave: () => { hov.current = null; paint() },
     onPointerMove: e => {
       const r = e.currentTarget.getBoundingClientRect(), v = V.current; hov.current = { x: e.clientX - r.left }
-      if (pd.current) {
-        const dx = ((e.clientX - pd.current.x) / (r.width - 68)) * (v.x[1] - v.x[0]); v.x = [v.x[0] - dx, v.x[1] - dx]
-        if (e.shiftKey) { const dy = ((e.clientY - pd.current.y) / (P.current.height - 60)) * (v.y[1] - v.y[0]); v.y = [v.y[0] + dy, v.y[1] + dy]; v.zy = true }
-        pd.current = { x: e.clientX, y: e.clientY }
+      const d = pd.current
+      if (d) {
+        d.moved += Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y)
+        const dx = ((e.clientX - d.x) / (r.width - 68)) * (v.x[1] - v.x[0]); v.x = [v.x[0] - dx, v.x[1] - dx]
+        if (e.shiftKey) { const dy = ((e.clientY - d.y) / (P.current.height - 60)) * (v.y[1] - v.y[0]); v.y = [v.y[0] + dy, v.y[1] + dy]; v.zy = true }
+        d.x = e.clientX; d.y = e.clientY
       }
       paint()
     },
     onDoubleClick: reset
   }
-  const png = () => cv.current.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (P.current.title || 'plot').replace(/\W+/g, '_') + '.png'; a.click() })
+  const save = (name, href) => { const a = document.createElement('a'); a.href = href; a.download = name; a.click() }
+  const base = () => (P.current.title || P.current.ylabel || 'plot').replace(/\W+/g, '_')
+  const png = () => cv.current.toBlob(b => save(base() + '.png', URL.createObjectURL(b)))
+  const csv = () => {
+    const rows = P.current.layers.flatMap((L, i) => [`# ${L.label || 'series' + (i + 1)}`, 'x,y', ...L.x.map((x, j) => `${x},${L.y[j]}`)])
+    save(base() + '.csv', URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' })))
+  }
   return (
     <div className="advp">
       <canvas ref={cv} style={{ height }} {...ev} />
-      <div className="advp-tools"><button onClick={reset} title="بازنشانی زوم">⟲</button><button onClick={png} title="ذخیره PNG">PNG</button></div>
+      {interactive && tools && <div className="advp-tools"><button onClick={reset} title="بازنشانی زوم و سنجاق‌ها">⟲</button><button onClick={png} title="ذخیره PNG">PNG</button><button onClick={csv} title="ذخیره CSV">CSV</button></div>}
     </div>
   )
 }

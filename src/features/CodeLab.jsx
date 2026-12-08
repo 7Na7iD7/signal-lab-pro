@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLab } from '../app/store.js'
 import { Card, Icon } from '../components/ui.jsx'
-import Plot from '../components/Plot.jsx'
+import Plot from '../components/AdvPlot.jsx'
 import Chart3D from '../scene3d/Chart3D.jsx'
 import { EXAMPLES } from '../engine/examples.js'
 import { highlight } from '../engine/highlight.js'

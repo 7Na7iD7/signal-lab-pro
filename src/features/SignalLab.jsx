@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useLab } from '../app/store.js'
 import { Card, Section, Field, Seg, Chips, Toggle, Metric, Badge } from '../components/ui.jsx'
-import Plot from '../components/Plot.jsx'
+import Plot from '../components/AdvPlot.jsx'
 import Helix3D from '../scene3d/Helix3D.jsx'
 import { BASES, baseById, defaultParams, buildSignal, sampleSignal, sampleComplex, signalMetrics, evenOddParts, aliasInfo, sampleHold, SIGNAL_PRESETS, CUSTOM_PRESETS } from '../engine/signals.js'
 import { nfa, fa, num } from '../engine/format.js'

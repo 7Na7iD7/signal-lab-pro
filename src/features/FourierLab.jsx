@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { useLab } from '../app/store.js'
 import { Card, Section, Field, Chips, Toggle, Metric, Icon } from '../components/ui.jsx'
-import Plot from '../components/Plot.jsx'
+import Plot from '../components/AdvPlot.jsx'
 import PhasorCanvas from '../components/PhasorCanvas.jsx'
 import Helix3D from '../scene3d/Helix3D.jsx'
 import { WAVES, waveById, buildWave, coefficients, synthesize, complexSynth, powerParseval, gibbsOvershoot, FILTERS, filterById, filterResponse, applyFilter, periodicWaveData } from '../engine/fourier.js'

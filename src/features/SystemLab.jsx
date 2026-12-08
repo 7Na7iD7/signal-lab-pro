@@ -1,7 +1,7 @@
 import { useMemo, useDeferredValue } from 'react'
 import { useLab } from '../app/store.js'
 import { Card, Section, Seg, Toggle, Badge, Chips } from '../components/ui.jsx'
-import Plot from '../components/Plot.jsx'
+import Plot from '../components/AdvPlot.jsx'
 import { CT_SYSTEMS, DT_SYSTEMS, analyze, customSystem, series as serial, parallel, PROP_META, summary } from '../engine/systems.js'
 import { nfa } from '../engine/format.js'
 import { ExprError } from '../engine/expr.js'
