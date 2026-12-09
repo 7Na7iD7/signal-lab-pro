@@ -83,6 +83,7 @@ export const CT_SYSTEMS = [
   ['ct-affine-adv', 'y = 2x(t+1) + 1', '2*x(t+1)+1'],
   ['ct-square', 'y = x²', 'x(t)^2'],
   ['ct-scale', 'y = 3x', '3*x(t)'],
+  ['ct-p9', 'y = 4x²(t) + √x(t) + x(t)/2', '4*x(t)^2+sqrt(x(t))+x(t)/2'],
   ['ct-diff', 'y = dx/dt', 'dx(t)'],
   ['ct-int', 'y = ∫x dt', 'ix(t)'],
   ['ct-tvary', 'y = 2x(t−1) + t', '2*x(t-1)+t'],
@@ -95,6 +96,7 @@ export const CT_SYSTEMS = [
 
 export const DT_SYSTEMS = [
   ['dt-sq2', 'y[n] = 2x²[n]', '2*x(n)^2'],
+  ['dt-sqarg', 'y[n] = 2x[n²]', '2*x(n^2)'],
   ['dt-acc', 'y[n] = Σ x[k]  (k ≤ n)', 'sx(n)'],
   ['dt-avg', 'y[n] = (x[n] + x[n−1]) / 2', '(x(n)+x(n-1))/2'],
   ['dt-fd', 'y[n] = x[n+1] − x[n]', 'x(n+1)-x(n)'],

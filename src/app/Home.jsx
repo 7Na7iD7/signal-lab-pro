@@ -6,7 +6,7 @@ import { interpret } from '../engine/nlu.js'
 import ShaderBG from './ShaderBG.jsx'
 import MiniPreview from './MiniPreview.jsx'
 
-const CAT = { signals: 'زمان', systems: 'سیستم', conv: 'زمان', fourier: 'فرکانس', ft: 'فرکانس', blk: 'سیستم', phys: 'سیستم', code: 'کد' }
+const CAT = { signals: 'زمان', systems: 'سیستم', conv: 'زمان', fourier: 'فرکانس', ft: 'فرکانس', blk: 'سیستم', phys: 'سیستم', cprop: 'زمان', code: 'کد' }
 const FILTERS = ['همه', 'زمان', 'فرکانس', 'سیستم', 'کد']
 const MARQUEE = ['سری فوریه', 'کانولوشن', 'پدیده‌ی گیبس', 'نایکوئیست', 'پاسخ پله', 'Python', 'WebGL', 'Three.js', 'KaTeX']
 const QUICK = [

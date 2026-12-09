@@ -4,7 +4,7 @@ import { GUIDE } from './guide.js'
 import { Icon } from '../components/ui.jsx'
 
 const GROUPS = [
-  { id: 'time', label: 'زمان', ids: ['signals', 'conv'] },
+  { id: 'time', label: 'زمان', ids: ['signals', 'conv', 'cprop'] },
   { id: 'freq', label: 'فرکانس', ids: ['fourier', 'ft'] },
   { id: 'sys', label: 'سیستم', ids: ['systems', 'blk', 'phys'] },
   { id: 'code', label: 'کد Python', ids: ['code'] }

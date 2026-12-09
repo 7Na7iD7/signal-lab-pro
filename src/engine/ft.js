@@ -30,3 +30,12 @@ export function ftNumeric(x, ws, T = 20, dt = 0.01) {
 
 export const aliasFreq = (f, fs) => Math.abs(f - fs * Math.round(f / fs))
 
+
+// خروجی سیستم RC مرتبه‌ی اول h(t)=e^{-t/τ}u(t)/τ به ورودی x (کانولوشن عددی روی شبکه‌ی ts)
+export function ltiOut(x, tau, ts) {
+  const dt = ts[1] - ts[0], xs = ts.map(x), h = ts.map((_, k) => Math.exp((-k * dt) / tau) / tau)
+  return ts.map((_, i) => { let s = 0; for (let j = 0; j <= i; j++) s += xs[j] * h[i - j]; return s * dt })
+}
+
+// کوانتیزه‌ی یکنواخت روی [-1,1] با 2^bits سطح
+export const quantize = (x, bits) => { const L = 2 ** bits - 1; return (Math.round(((Math.max(-1, Math.min(1, x)) + 1) / 2) * L) / L) * 2 - 1 }

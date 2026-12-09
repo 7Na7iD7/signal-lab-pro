@@ -13,11 +13,12 @@ const ConvLab = lazy(() => import('../features/ConvLab.jsx'))
 const FourierLab = lazy(() => import('../features/FourierLab.jsx'))
 const CodeLab = lazy(() => import('../features/CodeLab.jsx'))
 const FTLab = lazy(() => import('../features/FTLab.jsx'))
+const ConvProps = lazy(() => import('../features/ConvProps.jsx'))
 const PhysLab = lazy(() => import('../features/PhysLab.jsx'))
 const BlockLab = lazy(() => import('../features/BlockLab.jsx'))
 import { shareUrl, readShared } from './share.js'
 
-const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, ft: FTLab, blk: BlockLab, phys: PhysLab, code: CodeLab }
+const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, ft: FTLab, blk: BlockLab, phys: PhysLab, cprop: ConvProps, code: CodeLab }
 const IDS = new Set(['home', ...TABS.map(t => t.id)])
 const SITE = 'آزمایشگاه سیگنال و سیستم'
 

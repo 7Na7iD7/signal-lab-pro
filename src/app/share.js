@@ -1,6 +1,6 @@
 import { useLab } from './store.js'
 
-export const SLICES = ['sig', 'sys', 'conv', 'four', 'ft', 'blk', 'phys']
+export const SLICES = ['sig', 'sys', 'conv', 'four', 'ft', 'blk', 'phys', 'cprop']
 
 export function shareUrl() {
   const s = useLab.getState()

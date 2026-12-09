@@ -48,6 +48,18 @@ export function createStage(container, opts = {}) {
   }
   let wire = false
   let composer = null
+  let ana = null
+  let anaOn = false
+  let tourOn = false
+  const bg = () => { scene.background = bloomOn || anaOn ? cssColor(container, 's0') : null }
+  // غبار ذره‌ای محیط برای حس عمق
+  const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(Float32Array.from({ length: 1500 }, () => (Math.random() - 0.5) * 36), 3)), new THREE.PointsMaterial({ color: cssColor(container, 'hi'), size: 0.07, transparent: true, opacity: 0.5, depthWrite: false }))
+  dust.visible = false
+  scene.add(dust)
+  const sceneTick = (dt, t) => {
+    if (dust.visible) dust.rotation.y += dt * 0.03
+    if (tourOn) { const d = camera.position.distanceTo(controls.target); camera.position.y += (controls.target.y + d * (0.45 + 0.3 * Math.sin(t * 0.5)) - camera.position.y) * 0.03 }
+  }
   let bloomOn = false
   let shadows = false
   let slow = 0
@@ -67,6 +79,7 @@ export function createStage(container, opts = {}) {
   key.shadow.bias = -0.0005
 
   const tickers = new Set()
+  tickers.add(sceneTick)
   let frame = 0
   let visible = true
   let dirty = true
@@ -82,6 +95,7 @@ export function createStage(container, opts = {}) {
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     if (composer) composer.setSize(w, h)
+    if (ana) ana.setSize(w, h)
   }
   const ro = new ResizeObserver(resize)
   ro.observe(container)
@@ -94,7 +108,8 @@ export function createStage(container, opts = {}) {
 
   const applyWire = () => scene.traverse(o => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => (m.wireframe = wire)) })
   const draw = () => {
-    if (bloomOn && composer) composer.render()
+    if (anaOn && ana) ana.render(scene, camera)
+    else if (bloomOn && composer) composer.render()
     else renderer.render(scene, camera)
     const w = container.clientWidth, h = container.clientHeight, s = Math.min(96, Math.round(w * 0.22))
     if (s < 48) return
@@ -183,8 +198,21 @@ export function createStage(container, opts = {}) {
         composer.addPass(new d.OutputPass())
       }
       bloomOn = on
-      scene.background = on ? cssColor(container, 's0') : null
+      bg()
       dirty = true
+    },
+    setDust(on) { dust.visible = on; dirty = true },
+    setTour(on) { tourOn = on; controls.autoRotate = on; controls.autoRotateSpeed = on ? 2.4 : 0.8; if (on) dust.visible = true; dirty = true },
+    setFov(v) { camera.fov = v; camera.updateProjectionMatrix(); dirty = true },
+    setClip(v) { renderer.clippingPlanes = v == null ? [] : [new THREE.Plane(new THREE.Vector3(-1, 0, 0), v)]; dirty = true },
+    // سه‌بعدی واقعی با عینک سرخ‌آبی
+    async setAnaglyph(on) {
+      if (on && !ana) {
+        const { AnaglyphEffect } = await import('three/examples/jsm/effects/AnaglyphEffect.js')
+        if (disposed) return
+        ana = new AnaglyphEffect(renderer); ana.setSize(container.clientWidth, container.clientHeight)
+      }
+      anaOn = on; bg(); dirty = true
     },
     toggleGrid(v) { grid.visible = v ?? !grid.visible; dirty = true; return grid.visible },
     setWireframe(on) { wire = on; if (!on) scene.traverse(o => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => (m.wireframe = false)) }); dirty = true },

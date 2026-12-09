@@ -141,6 +141,7 @@ export const CUSTOM_PRESETS = [
   { name: '۲cos(ωt)·δ(t)', src: '2*cos(3*t)*delta(t)' },
   { name: 'u(t) + 2u(t−1) − 2u(t−2) − u(t−3)', src: 'u(t) + 2*u(t-1) - 2*u(t-2) - u(t-3)' },
   { name: 'sin(ωt)·e^(0.5t)·u(t)', src: 'sin(3*t)*exp(0.4*t)*u(t)' },
+  { name: 'sin(ωt)·r(t)·u(t)', src: 'sin(6*t)*t*u(t)' },
   { name: 'cos(2n)', src: 'cos(2*n)' }
 ]
 

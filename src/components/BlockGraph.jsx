@@ -16,10 +16,14 @@ export default function BlockGraph({ g }) {
         return (
           <g key={`${s}-${n.id}-${k}`}>
             <path className="bl-w" d={`M${x1} ${y1}H${xm}V${y2}H${x2}`} markerEnd="url(#ar2)" />
-            {n.type === 'sum' && (n.signs[k] < 0 || n.ins.length > 1) && <text className="bl-s" x={x2 - 14} y={y2 - 6} style={{ textAnchor: 'middle' }}>{n.signs[k] < 0 ? '−' : '+'}</text>}
+            {n.type === 'sum' && (n.signs[k] < 0 || n.ins.length > 1 || n.back) && <text className="bl-s" x={x2 - 14} y={y2 - 6} style={{ textAnchor: 'middle' }}>{n.signs[k] < 0 ? '−' : '+'}</text>}
             {round && n.type !== 'sum' && <text className="bl-s" x={x2 - 14} y={y2 - 6} style={{ textAnchor: 'middle' }}>{k ? '2' : '1'}</text>}
           </g>
         )
+      }))}
+      {g.nodes.map(n => (n.back || []).map(sid => {
+        const a = pos[sid], b = pos[n.id], x1 = a.x + a.w / 2, yb = H - 24
+        return (<g key={`b${sid}-${n.id}`}><path className="bl-w" d={`M${x1} ${a.y}H${x1 + 16}V${yb}H${b.x}V${b.y + 15}`} markerEnd="url(#ar2)" /><text className="bl-s" x={b.x + 12} y={b.y + 30} style={{ textAnchor: 'middle' }}>{n.bsign < 0 ? '−' : '+'}</text></g>)
       }))}
       {g.nodes.map(n => {
         const p = pos[n.id], t = n.type
