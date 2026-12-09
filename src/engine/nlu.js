@@ -39,7 +39,6 @@ export const SUGGESTIONS = [
   'کانولوشن مثال ۲ جزوه',
   'موج مربعی با ۱۵ هارمونیک',
   'موج مربعی را از فیلتر پایین‌گذر عبور بده',
-  'قلب بکش با ۴۰ دایره',
   'تم روشن'
 ]
 
@@ -50,15 +49,6 @@ const FOURIER_WAVES = [
   [['دندانه', 'saw'], 'saw'],
   [['تمام موج', 'تمام‌موج'], 'fullwave'],
   [['نیم موج', 'نیم‌موج'], 'halfwave']
-]
-
-const SHAPES = [
-  [['قلب', 'heart'], 'heart'],
-  [['ستاره', 'star'], 'star'],
-  [['بی نهایت', 'بینهایت', 'infinity'], 'infinity'],
-  [['پروانه', 'butterfly'], 'butterfly'],
-  [['مربع', 'square'], 'square'],
-  [['گره', 'سه پر', 'trefoil'], 'trefoil']
 ]
 
 const BASES = [
@@ -101,7 +91,7 @@ export function interpret(raw) {
       ok: true,
       patches: [],
       reply:
-        'می‌توانم سیگنال بسازم، سیستم را بررسی کنم، مثال کانولوشن را باز کنم، موج فوریه با هارمونیک و فیلتر بسازم و شکل دلخواه را با چرخ‌های فوریه بکشم. نمونه‌ها را در فهرست پایین ببین.'
+        'می‌توانم سیگنال بسازم، سیستم را بررسی کنم، مثال کانولوشن را باز کنم، موج فوریه با هارمونیک و فیلتر بسازم، تبدیل فوریه و نمونه‌برداری را نشان دهم و نمودار بلوکی بسازم. نمونه‌ها را در فهرست پایین ببین.'
     }
   }
 
@@ -166,20 +156,6 @@ export function interpret(raw) {
     return { ok: true, patches: [{ tab: 'code' }], reply: 'به تب کد رفتم. Python واقعی با numpy و scipy و matplotlib اجرا می‌شود و نمودار دوبعدی و سه‌بعدی تعاملی می‌کشد.' }
   }
 
-  const epiShape = pick(SHAPES, t)
-  if (has(t, 'چرخ', 'دایره', 'بکش', 'epicycle', 'رسم') && (epiShape || has(t, 'چرخ', 'دایره'))) {
-    const count = after(t, ['دایره', 'چرخ'], null)
-    const patch = { custom: null }
-    if (epiShape) patch.shape = epiShape
-    if (count !== null) patch.count = Math.max(1, Math.min(201, Math.round(count)))
-    if (has(t, 'سه بعدی', '3d')) patch.view3d = true
-    return {
-      ok: true,
-      patches: [{ tab: 'epi' }, { slice: 'epi', patch }],
-      reply: `چرخ‌های فوریه برای ${epiShape ? 'این شکل' : 'شکل فعلی'} تنظیم شد. هر چه دایره‌ها بیشتر، منحنی دقیق‌تر.`
-    }
-  }
-
   const wave = pick(FOURIER_WAVES, t)
   const filt = pick(FILTERS, t)
   const fourierWords = has(t, 'فوریه', 'هارمونیک', 'موج', 'فیلتر', 'ضریب', 'بشنو', 'صدا', 'گذر')
@@ -228,10 +204,6 @@ export function interpret(raw) {
     const sc = after(t, ['مقیاس'], null)
     if (sc !== null && sc > 0) patch.scale = sc
     return { ok: true, patches: [{ tab: 'signals' }, { slice: 'sig', patch }], reply: 'سیگنال ساخته شد؛ ویژگی‌ها و نمودار را ببین.' }
-  }
-
-  if (epiShape) {
-    return { ok: true, patches: [{ tab: 'epi' }, { slice: 'epi', patch: { shape: epiShape, custom: null } }], reply: 'شکل را با چرخ‌های فوریه کشیدم.' }
   }
 
   out.ok = false

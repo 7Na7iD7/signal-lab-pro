@@ -11,14 +11,13 @@ const SignalLab = lazy(() => import('../features/SignalLab.jsx'))
 const SystemLab = lazy(() => import('../features/SystemLab.jsx'))
 const ConvLab = lazy(() => import('../features/ConvLab.jsx'))
 const FourierLab = lazy(() => import('../features/FourierLab.jsx'))
-const EpicycleLab = lazy(() => import('../features/EpicycleLab.jsx'))
 const CodeLab = lazy(() => import('../features/CodeLab.jsx'))
 const FTLab = lazy(() => import('../features/FTLab.jsx'))
+const PhysLab = lazy(() => import('../features/PhysLab.jsx'))
 const BlockLab = lazy(() => import('../features/BlockLab.jsx'))
-const PoleZeroLab = lazy(() => import('../features/PoleZeroLab.jsx'))
 import { shareUrl, readShared } from './share.js'
 
-const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, epi: EpicycleLab, ft: FTLab, blk: BlockLab, pz: PoleZeroLab, code: CodeLab }
+const VIEWS = { signals: SignalLab, systems: SystemLab, conv: ConvLab, fourier: FourierLab, ft: FTLab, blk: BlockLab, phys: PhysLab, code: CodeLab }
 const IDS = new Set(['home', ...TABS.map(t => t.id)])
 const SITE = 'آزمایشگاه سیگنال و سیستم'
 
@@ -178,7 +177,7 @@ export default function App() {
         {TABS.map(t => (
           <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}>
             <Icon name={t.id} size={20} />
-            <span>{t.label.replace('چرخ‌های فوریه', 'چرخ‌ها').replace('کد Python', 'کد')}</span>
+            <span>{t.label.replace('کد Python', 'کد')}</span>
           </button>
         ))}
       </nav>

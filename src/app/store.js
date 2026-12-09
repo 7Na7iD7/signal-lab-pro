@@ -6,11 +6,10 @@ export const TABS = [
   { id: 'systems', label: 'سیستم‌ها', en: 'SYSTEMS', key: '2' },
   { id: 'conv', label: 'کانولوشن', en: 'CONVOLUTION', key: '3' },
   { id: 'fourier', label: 'سری فوریه', en: 'FOURIER', key: '4' },
-  { id: 'epi', label: 'چرخ‌های فوریه', en: 'EPICYCLES', key: '5' },
-  { id: 'ft', label: 'تبدیل فوریه', en: 'FT', key: '6' },
-  { id: 'pz', label: 'قطب و صفر', en: 'POLES', key: '7' },
-  { id: 'blk', label: 'نمودار بلوکی', en: 'BLOCKS', key: '8' },
-  { id: 'code', label: 'کد Python', en: 'CODE', key: '9' }
+  { id: 'ft', label: 'تبدیل فوریه', en: 'FT', key: '5' },
+  { id: 'blk', label: 'نمودار بلوکی', en: 'BLOCKS', key: '6' },
+  { id: 'phys', label: 'سیستم‌های فیزیکی', en: 'PHYSICAL', key: '7' },
+  { id: 'code', label: 'کد Python', en: 'CODE', key: '8' }
 ]
 
 const initial = {
@@ -18,9 +17,9 @@ const initial = {
   theme: 'dark',
   assistantOpen: false,
   welcomeOpen: false,
-  ft: { mode: 'ft', sig: 'rect', W: 1, f: 7, fs: 8, fc: 20, fm: 2, mu: 0.8 },
+  ft: { mode: 'ft', sig: 'rect', W: 1, f: 7, fs: 8 },
+  phys: { model: 'integ', input: 'sine', R: 2, C: 0.5, k: 5 },
   blk: { topo: 'fb', g1n: '2 3', g1d: '1 3 7 5', g2n: '1', g2d: '1', sign: -1 },
-  pz: { poles: [{ re: -1, im: 4 }, { re: -3, im: 0 }], zeros: [] },
   sig: {
     domain: 'ct',
     base: 'sinstep',
@@ -69,15 +68,6 @@ const initial = {
     showPhase: false,
     sweep: false,
     audio: 'off'
-  },
-  epi: {
-    shape: 'heart',
-    count: 30,
-    speed: 1,
-    trail: true,
-    circles: true,
-    view3d: false,
-    custom: null
   }
 }
 

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test('همه‌ی تب‌ها از طریق hash باز می‌شوند', async ({ page }) => {
-  for (const id of ['signals', 'conv', 'fourier', 'epi', 'ft', 'pz', 'code']) {
+  for (const id of ['signals', 'conv', 'fourier', 'ft', 'blk', 'code']) {
     await page.goto(`/#/${id}`)
     await expect(page.locator('main, .shell').first()).toBeVisible()
     await expect(page).toHaveURL(new RegExp(`#/${id}`))
@@ -17,16 +17,6 @@ test('پیوند اشتراک: تنظیمات در آدرس ذخیره و باز
   expect(url).toContain('?s=')
   await page.goto(url)
   await expect(page).toHaveURL(/#\/ft/)
-})
-
-test('قطب و صفر: افزودن قطب راست سیستم را ناپایدار می‌کند', async ({ page }) => {
-  await page.goto('/#/pz')
-  await expect(page.getByText('سیستم پایدار است')).toBeVisible()
-  await page.getByText('+ قطب').click()
-  const cv = page.locator('canvas').first()
-  const b = await cv.boundingBox()
-  await page.mouse.click(b.x + b.width * 0.85, b.y + b.height * 0.3) // سمت راست محور jω
-  await expect(page.getByText('سیستم ناپایدار است')).toBeVisible()
 })
 
 test('کار آفلاین بعد از بار اول (PWA)', async ({ page, context }) => {

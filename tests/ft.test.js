@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ftSig, ftNumeric, aliasFreq, amSpectrum } from '../src/engine/ft.js'
+import { ftSig, ftNumeric, aliasFreq } from '../src/engine/ft.js'
 
 describe('تبدیل فوریه و نمونه‌برداری', () => {
   it('مستطیل به عرض W: X(0)=W و صفر اول در ω=2π/W', () => {
@@ -17,8 +17,5 @@ describe('تبدیل فوریه و نمونه‌برداری', () => {
   it('aliasing: ۷هرتز با fs=8 مثل ۱هرتز است؛ ۳هرتز تغییر نمی‌کند', () => {
     expect(aliasFreq(7, 8)).toBeCloseTo(1)
     expect(aliasFreq(3, 8)).toBeCloseTo(3)
-  })
-  it('طیف AM: حامل و دو کناره', () => {
-    expect(amSpectrum(20, 2, 0.8)).toEqual([{ f: 18, a: 0.4 }, { f: 20, a: 1 }, { f: 22, a: 0.4 }])
   })
 })

@@ -132,28 +132,6 @@ zlabel("Im")
 `
   },
   {
-    id: 'heart',
-    name: 'چرخ‌های فوریه با DFT',
-    code: `import numpy as np
-from lab import *
-
-M = 512
-t = np.linspace(0, 2 * np.pi, M, endpoint=False)
-z = 16 * np.sin(t) ** 3 + 1j * (13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t))
-c = np.fft.fft(z) / M
-k = np.fft.fftfreq(M, 1 / M)
-order = np.argsort(-np.abs(c))
-m = np.arange(M)
-
-figure("Fourier epicycles")
-plot(z.real, z.imag, "w--", label="target")
-for count in (3, 8, 25):
-    zr = sum(c[j] * np.exp(2j * np.pi * k[j] * m / M) for j in order[:count])
-    plot(zr.real, zr.imag, label=f"{count} circles")
-legend()
-`
-  },
-  {
     id: 'lorenz',
     name: 'آشوب لورنتس (solve_ivp)',
     code: `import numpy as np

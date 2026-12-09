@@ -1,11 +1,11 @@
 import { useLab } from './store.js'
 
-export const SLICES = ['sig', 'sys', 'conv', 'four', 'epi', 'ft', 'pz', 'blk']
+export const SLICES = ['sig', 'sys', 'conv', 'four', 'ft', 'blk', 'phys']
 
 export function shareUrl() {
   const s = useLab.getState()
   const o = {}
-  for (const k of SLICES) o[k] = k === 'epi' ? { ...s.epi, custom: null } : s[k]
+  for (const k of SLICES) o[k] = s[k]
   const b = btoa(unescape(encodeURIComponent(JSON.stringify(o))))
   return `${location.origin}${location.pathname}#/${s.tab}?s=${b}`
 }

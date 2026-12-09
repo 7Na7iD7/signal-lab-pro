@@ -6,17 +6,16 @@ import { interpret } from '../engine/nlu.js'
 import ShaderBG from './ShaderBG.jsx'
 import MiniPreview from './MiniPreview.jsx'
 
-const CAT = { signals: 'زمان', systems: 'سیستم', conv: 'زمان', fourier: 'فرکانس', epi: 'فرکانس', ft: 'فرکانس', pz: 'سیستم', blk: 'سیستم', code: 'کد' }
+const CAT = { signals: 'زمان', systems: 'سیستم', conv: 'زمان', fourier: 'فرکانس', ft: 'فرکانس', blk: 'سیستم', phys: 'سیستم', code: 'کد' }
 const FILTERS = ['همه', 'زمان', 'فرکانس', 'سیستم', 'کد']
-const MARQUEE = ['سری فوریه', 'کانولوشن', 'پدیده‌ی گیبس', 'نایکوئیست', 'قطب و صفر', 'مدولاسیون AM', 'پاسخ پله', 'Bode', 'Python', 'WebGL', 'Three.js', 'KaTeX']
+const MARQUEE = ['سری فوریه', 'کانولوشن', 'پدیده‌ی گیبس', 'نایکوئیست', 'پاسخ پله', 'Python', 'WebGL', 'Three.js', 'KaTeX']
 const QUICK = [
   { q: 'موج مربعی با ۱۵ هارمونیک', t: 'گیبس را ببین' },
   { q: 'کانولوشن مثال ۲ جزوه', t: 'کانولوشن قدم‌به‌قدم' },
-  { q: 'قلب بکش با ۴۰ دایره', t: 'قلب با چرخ‌های فوریه' },
   { q: 'سیستم y = 2*x(t-1) + 1 را بررسی کن', t: 'خطی هست؟' }
 ]
 const STEPS = [
-  { t: 'یک آزمایش را انتخاب کن', d: 'از کتابخانه، بخشی از درس را باز کن: سیگنال، کانولوشن، فوریه، نمونه‌برداری یا قطب و صفر.' },
+  { t: 'یک آزمایش را انتخاب کن', d: 'از کتابخانه، بخشی از درس را باز کن: سیگنال، کانولوشن، فوریه، نمونه‌برداری یا نمودار بلوکی.' },
   { t: 'بکش و ببین', d: 'هر پارامتر را تغییر بده؛ نمودار، طیف و پاسخ‌ها همان لحظه و با شاخص‌های خودکار عوض می‌شوند.' },
   { t: 'بفرست یا ذخیره کن', d: 'پیوند تنظیمات را برای دیگران بفرست و نمودارها را به‌صورت PNG یا CSV ذخیره کن.' }
 ]
@@ -62,7 +61,7 @@ export default function Home() {
             <button className="sh-btn solid" onClick={() => go('signals')}>شروع یادگیری ←</button>
             <button className="sh-btn" onClick={() => go('code')}>کد Python</button>
           </div>
-          <small className="sh-proof">{TABS.length} آزمایشگاه · Bode و پله با شاخص خودکار</small>
+          <small className="sh-proof">{TABS.length} آزمایشگاه</small>
         </div>
       </section>
 

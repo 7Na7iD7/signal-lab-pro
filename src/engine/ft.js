@@ -30,9 +30,3 @@ export function ftNumeric(x, ws, T = 20, dt = 0.01) {
 
 export const aliasFreq = (f, fs) => Math.abs(f - fs * Math.round(f / fs))
 
-// خطوط طیف AM: حامل با دامنه 1 و دو کناره با دامنه μ/2 (فقط فرکانس مثبت)
-export const amSpectrum = (fc, fm, mu) => [
-  { f: fc - fm, a: mu / 2 },
-  { f: fc, a: 1 },
-  { f: fc + fm, a: mu / 2 }
-]

@@ -4,9 +4,13 @@ import { Card, Section, Seg, Toggle, Badge, Chips } from '../components/ui.jsx'
 import Plot from '../components/AdvPlot.jsx'
 import { CT_SYSTEMS, DT_SYSTEMS, analyze, customSystem, series as serial, parallel, PROP_META, summary } from '../engine/systems.js'
 import { nfa } from '../engine/format.js'
+import BlockGraph from '../components/BlockGraph.jsx'
+import { buildGraph, rhs } from '../engine/blockgraph.js'
 import { ExprError } from '../engine/expr.js'
 
 function Diagram({ kind, a, b, dt }) {
+  const graph = useMemo(() => buildGraph(b ? kind : 'single', [rhs(a), b && rhs(b)], dt), [kind, a, b, dt])
+  if (graph) return <div className="bl-sc"><BlockGraph g={graph} /></div>
   const X = dt ? 'x[n]' : 'x(t)'
   const Y = dt ? 'y[n]' : 'y(t)'
   const short = s => (s.length > 16 ? s.slice(0, 15) + '…' : s)
@@ -22,7 +26,7 @@ function Diagram({ kind, a, b, dt }) {
         <text x="10" y="50">{X}</text>
         <Arrow x1={60} y1={45} x2={150} y2={45} />
         <rect className="bx" x="150" y="20" width="220" height="50" rx="10" />
-        <text x="260" y="50" textAnchor="middle">{short(a)}</text>
+        <text x="260" y="50" style={{ textAnchor: 'middle' }}>{short(a)}</text>
         <Arrow x1={370} y1={45} x2={455} y2={45} />
         <text x="462" y="50">{Y}</text>
       </svg>
@@ -34,10 +38,10 @@ function Diagram({ kind, a, b, dt }) {
         <text x="6" y="50">{X}</text>
         <Arrow x1={50} y1={45} x2={100} y2={45} />
         <rect className="bx" x="100" y="20" width="190" height="50" rx="10" />
-        <text x="195" y="50" textAnchor="middle">{short(a)}</text>
+        <text x="195" y="50" style={{ textAnchor: 'middle' }}>{short(a)}</text>
         <Arrow x1={290} y1={45} x2={340} y2={45} />
         <rect className="bx" x="340" y="20" width="190" height="50" rx="10" />
-        <text x="435" y="50" textAnchor="middle">{short(b)}</text>
+        <text x="435" y="50" style={{ textAnchor: 'middle' }}>{short(b)}</text>
         <Arrow x1={530} y1={45} x2={580} y2={45} />
         <text x="586" y="50">{Y}</text>
       </svg>
@@ -48,12 +52,12 @@ function Diagram({ kind, a, b, dt }) {
       <text x="6" y="80">{X}</text>
       <path className="ln" d="M50 75H90M90 35V115M90 35H130M90 115H130" />
       <rect className="bx" x="130" y="12" width="190" height="46" rx="10" />
-      <text x="225" y="40" textAnchor="middle">{short(a)}</text>
+      <text x="225" y="40" style={{ textAnchor: 'middle' }}>{short(a)}</text>
       <rect className="bx" x="130" y="92" width="190" height="46" rx="10" />
-      <text x="225" y="120" textAnchor="middle">{short(b)}</text>
+      <text x="225" y="120" style={{ textAnchor: 'middle' }}>{short(b)}</text>
       <path className="ln" d="M320 35H380M320 115H380M380 35V115" />
       <circle className="bx" cx="410" cy="75" r="20" />
-      <text x="410" y="80" textAnchor="middle">Σ</text>
+      <text x="410" y="80" style={{ textAnchor: 'middle' }}>Σ</text>
       <Arrow x1={380} y1={75} x2={390} y2={75} />
       <Arrow x1={430} y1={75} x2={490} y2={75} />
       <text x="496" y="80">{Y}</text>

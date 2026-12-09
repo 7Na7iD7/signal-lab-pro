@@ -4,7 +4,6 @@ import { buildSignal, signalMetrics, defaultParams } from '../src/engine/signals
 import { ALL_SYSTEMS, CT_SYSTEMS, DT_SYSTEMS, analyze, customSystem, series, parallel, summary } from '../src/engine/systems.js'
 import { DT_PRESETS, CT_PRESETS, convSeriesDT, convCT, ctSignalFrom, convDT } from '../src/engine/convolution.js'
 import { WAVES, buildWave, coefficients, coefAt, synthesize, powerParseval, timePower, gibbsOvershoot, applyFilter, filterResponse } from '../src/engine/fourier.js'
-import { shapePoints, dft, sortTerms, reconstruct, rmsError, resample } from '../src/engine/epicycle.js'
 
 const st = o => ({ domain: 'ct', base: 'step', A: 1, t0: 0, flip: false, scale: 1, params: {}, ...o })
 
@@ -236,28 +235,6 @@ describe('Fourier series', () => {
   })
 })
 
-describe('Fourier epicycles', () => {
-  it('reconstruction improves as circles are added', () => {
-    const pts = shapePoints('heart', 256)
-    const c = sortTerms(dft(pts, 40))
-    const err = n => rmsError(reconstruct(c, n, 256), pts)
-    expect(err(5)).toBeGreaterThan(err(20))
-    expect(err(20)).toBeGreaterThan(err(80))
-    expect(err(81)).toBeLessThan(0.02)
-  })
-  it('resample keeps a closed uniform path', () => {
-    const r = resample(
-      [
-        { x: 0, y: 0 },
-        { x: 4, y: 0 },
-        { x: 4, y: 4 }
-      ],
-      64
-    )
-    expect(r.length).toBe(64)
-  })
-})
-
 import { interpret, normalize } from '../src/engine/nlu.js'
 
 describe('Persian assistant', () => {
@@ -295,11 +272,6 @@ describe('Persian assistant', () => {
     expect(p.N).toBe(15)
     expect(p.filter).toBe('lp')
     expect(r.play).toBe('output')
-  })
-  it('draws a heart with forty circles', () => {
-    const r = run('قلب بکش با ۴۰ دایره')
-    expect(slice(r, 'epi').shape).toBe('heart')
-    expect(slice(r, 'epi').count).toBe(40)
   })
   it('opens the code tab', () => {
     expect(run('پایتون').patches[0].tab).toBe('code')
