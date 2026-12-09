@@ -87,3 +87,23 @@ export function realization(num, den) {
   num.forEach((v, i) => (b[n + 1 - num.length + i] = v / den[0]))
   return { n, a: den.slice(1).map(v => v / den[0]), b }
 }
+
+// مکان هندسی ریشه‌ها: ریشه‌های den ± K·num برای K های داده‌شده؛ شاخه‌ها با نزدیک‌ترین همسایه دنبال می‌شوند
+export function rootLocus(num, den, Ks, sign = -1) {
+  const poly = K => padd(den, num.map(v => (sign < 0 ? K : -K) * v))
+  let prev = null
+  const br = []
+  for (const K of Ks) {
+    const r = roots(poly(K))
+    if (!r.length || (prev && r.length !== prev.length)) continue
+    if (!prev) { r.forEach((p, i) => (br[i] = [p])); prev = r; continue }
+    const used = new Set(), next = []
+    prev.forEach((p, i) => {
+      let bj = -1, bd = Infinity
+      r.forEach((q, j) => { if (used.has(j)) return; const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; bj = j } })
+      used.add(bj); next[i] = r[bj]; br[i].push(r[bj])
+    })
+    prev = next
+  }
+  return br
+}

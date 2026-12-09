@@ -5,7 +5,8 @@ import AdvPlot from '../components/AdvPlot.jsx'
 import Tex from '../components/Tex.jsx'
 import BlockGraph from '../components/BlockGraph.jsx'
 import { evalNested, parseBlock, nestedGraph } from '../engine/nested.js'
-import { combine, parsePoly, roots, stepSim, polyTex, realization, trim } from '../engine/blocks.js'
+import Chart3D from '../scene3d/Chart3D.jsx'
+import { combine, parsePoly, roots, stepSim, polyTex, realization, trim, pmul, rootLocus } from '../engine/blocks.js'
 
 const q = v => String(+v.toFixed(3))
 const Bx = ({ x, y, w = 84, h = 44, t, dim }) => (<g opacity={dim ? 0.35 : 1}><rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx="8" className="bl-b" /><text x={x} y={y} className="bl-t">{t}</text></g>)
@@ -40,9 +41,10 @@ function Direct({ num, den }) {
 }
 
 const NEST = {
-  rl: { name: 'مدار RL (جزوه)', expr: 'fb(G1,G2)', blocks: { G1: '1|1', G2: '0.5 0|1', G3: '1|1', G4: '1|1' } },
-  comb: { name: 'سری + موازی + فیدبک', expr: 'fb(G1*(G2+G3),G4)', blocks: { G1: '10|1 2', G2: '1|1 1', G3: '2|1 3', G4: '1|1' } },
-  unity: { name: 'فیدبک واحد', expr: 'fb(G1)', blocks: { G1: '10|1 2 0', G2: '1|1', G3: '1|1', G4: '1|1' } }
+  rl: { name: 'مدار RL (جزوه)', expr: 'fb(G1,G2)', blocks: { G1: '1|1', G2: '0.5 0|1', G3: '1|1', G4: '1|1', G5: '1|1', G6: '1|1' } },
+  comb: { name: 'سری + موازی + فیدبک', expr: 'fb(G1*(G2+G3),G4)', blocks: { G1: '10|1 2', G2: '1|1 1', G3: '2|1 3', G4: '1|1', G5: '1|1', G6: '1|1' } },
+  p9: { name: 'شکل صفحه‌ی ۹ (T₁…T₆)', expr: 'fb(G1*(G2+G3)+G4*G5,G6)', blocks: { G1: '4|1 2', G2: '1|1 1', G3: '2|1 3', G4: '1|1 5', G5: '1|1 4', G6: '1|1 6' } },
+  unity: { name: 'فیدبک واحد', expr: 'fb(G1)', blocks: { G1: '10|1 2 0', G2: '1|1', G3: '1|1', G4: '1|1', G5: '1|1', G6: '1|1' } }
 }
 
 export default function BlockLab() {
@@ -69,6 +71,16 @@ export default function BlockLab() {
     const dc = Math.abs(T.d.at(-1)) > 1e-12 ? T.n.at(-1) / T.d.at(-1) : null
     return { graph, T, poles, zeros, stable, ts, ys: ys0 && ys0.map(y => Math.max(-50, Math.min(50, y))), dc, G, H }
   }, [s])
+  const rl = useMemo(() => {
+    if (topo !== 'fb' || r.err || !r.G || !r.H) return null
+    const num = pmul(r.G.n, r.H.n), den = pmul(r.G.d, r.H.d)
+    if (num.length > den.length) return null
+    const Ks = Array.from({ length: 56 }, (_, i) => 0.02 * Math.pow(1000, i / 55)), br = rootLocus(num, den, Ks, sign), cols = ['hi', 'rose', 'green', 'violet']
+    const items = br.map((b, i) => ({ kind: 'line', x: b.map(p => p[0]), y: b.map(p => p[1]), z: Ks.slice(0, b.length).map(K => Math.log10(K)), color: cols[i % 4] }))
+    const now = rootLocus(num, den, [1], sign).map(b => b[0])
+    items.push({ kind: 'points', x: now.map(p => p[0]), y: now.map(p => p[1]), z: now.map(() => 0), color: 'amber' })
+    return items
+  }, [r, topo, sign])
   const f = (label, k) => (
     <label className="blf"><span>{label}</span><input dir="ltr" value={s[k]} onChange={e => set({ [k]: e.target.value })} /></label>
   )
@@ -78,7 +90,7 @@ export default function BlockLab() {
         <Seg value={topo} onChange={v => set({ topo: v })} options={[{ value: 'direct', label: 'تحقق مستقیم' }, { value: 'series', label: 'سری' }, { value: 'parallel', label: 'موازی' }, { value: 'fb', label: 'فیدبک' }, { value: 'nested', label: 'تودرتو' }]} />
         {topo === 'nested' && (<>
           <label className="blf"><span>عبارت</span><input dir="ltr" value={s.expr} onChange={e => set({ expr: e.target.value })} /></label>
-          {['G1', 'G2', 'G3', 'G4'].map(k => <label key={k} className="blf"><span>{k} = صورت | مخرج</span><input dir="ltr" value={(s.blocks || {})[k] || ''} onChange={e => set({ blocks: { ...s.blocks, [k]: e.target.value } })} /></label>)}
+          {['G1', 'G2', 'G3', 'G4', 'G5', 'G6'].map(k => <label key={k} className="blf"><span>{k} = صورت | مخرج</span><input dir="ltr" value={(s.blocks || {})[k] || ''} onChange={e => set({ blocks: { ...s.blocks, [k]: e.target.value } })} /></label>)}
           <Chips value="" onChange={v => set(NEST[v])} options={Object.entries(NEST).map(([value, p]) => ({ value, label: p.name }))} />
           <p className="note">* سری · + موازی · − تفاضل · fb(G,H) فیدبک منفی · fbp(G,H) فیدبک مثبت</p>
         </>)}
@@ -101,6 +113,7 @@ export default function BlockLab() {
         {!r.err && <Card title="پاسخ پله‌ی کل سیستم" sub={r.ys ? undefined : 'تابع تبدیل نامناسب است (درجه‌ی صورت از مخرج بیشتر)'}>
           {r.ys && <AdvPlot xlabel="t (s)" ylabel="y(t)" xr={[0, r.ts.at(-1)]} layers={[{ x: r.ts, y: r.ys, color: 'green', kind: 'area', label: 'y(t)' }]} hlines={r.stable && r.dc != null ? [{ y: r.dc, label: 'مقدار نهایی' }] : []} resetKey={topo + r.stable} height={230} />}
         </Card>}
+        {rl && <Card title="مکان هندسی ریشه‌ها (سه‌بعدی)" sub="قطب‌های حلقه‌ی بسته وقتی بهره‌ی مسیر مستقیم K از ۰٫۰۲ تا ۲۰ می‌رود؛ عمق = log₁₀K ، نقطه‌های زرد = K=1 (حالت فعلی). عبور شاخه از محور jω یعنی ناپایدار شدن"><Chart3D items={rl} labels={{ x: 'Re(s)', y: 'Im(s)', z: 'log₁₀K' }} height={440} /></Card>}
       </div>
     </div>
   )

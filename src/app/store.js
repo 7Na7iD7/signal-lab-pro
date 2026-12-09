@@ -18,10 +18,10 @@ const initial = {
   theme: 'dark',
   assistantOpen: false,
   welcomeOpen: false,
-  ft: { mode: 'ft', sig: 'rect', W: 1, f: 7, fs: 8, bits: 4, tau: 0.5, dc: '1', terms: '0.5 1; 1 2; 0.6667 3' },
+  ft: { mode: 'ft', sig: 'rect', W: 1, f: 7, fs: 8, bits: 4, tau: 0.5, dc: '1', terms: '0.5 1; 1 2; 0.6667 3', esrc: 'cos', duty: 0.25 },
   cprop: { x: '0.5 2', h1: '1 1 1', h2: '1 -1', sx: 'rect', sh: 'exp', W: 1, t0: 1 },
   phys: { model: 'integ', input: 'sine', R: 2, C: 0.5, k: 5 },
-  blk: { expr: 'fb(G1,G2)', blocks: { G1: '1|1', G2: '0.5 0|1', G3: '1|1', G4: '1|1' }, topo: 'fb', g1n: '2 3', g1d: '1 3 7 5', g2n: '1', g2d: '1', sign: -1 },
+  blk: { expr: 'fb(G1,G2)', blocks: { G1: '1|1', G2: '0.5 0|1', G3: '1|1', G4: '1|1', G5: '1|1', G6: '1|1' }, topo: 'fb', g1n: '2 3', g1d: '1 3 7 5', g2n: '1', g2d: '1', sign: -1 },
   sig: {
     domain: 'ct',
     base: 'sinstep',

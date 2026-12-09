@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
 export function cssColor(el, name) {
   const v = getComputedStyle(el).getPropertyValue(`--${name}`).trim() || '#ffffff'
@@ -20,6 +21,11 @@ export function createStage(container, opts = {}) {
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200)
   camera.position.set(...(opts.camera || [10, 6, 12]))
   const controls = new OrbitControls(camera, renderer.domElement)
+  // نورپردازی استودیویی (PBR): بازتاب محیط روی سطح‌ها
+  const pmrem = new THREE.PMREMGenerator(renderer)
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+  scene.environmentIntensity = 0.55
+  pmrem.dispose()
   controls.enableDamping = true
   controls.dampingFactor = 0.08
   controls.autoRotate = opts.autoRotate ?? true

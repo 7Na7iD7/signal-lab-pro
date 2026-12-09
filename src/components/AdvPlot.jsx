@@ -21,7 +21,7 @@ export default function AdvPlot(props) {
   const layers = props.layers || props.series || []
   const xr = props.xr || props.xRange, yr = props.yr || props.yRange
   const xlabel = props.xlabel ?? props.xLabel, ylabel = props.ylabel ?? props.yLabel
-  const cv = useRef(), P = useRef(), V = useRef(null), hov = useRef(null), anim = useRef(1), pins = useRef([]), pd = useRef(null), hid = useRef(new Set()), lgb = useRef([]), wrap = useRef()
+  const cv = useRef(), P = useRef(), V = useRef(null), hov = useRef(null), anim = useRef(1), pins = useRef([]), pd = useRef(null), hid = useRef(new Set()), lgb = useRef([]), wrap = useRef(), morph = useRef(null), lastY = useRef(null)
   const [showStats, setShowStats] = useState(false)
   const [isFull, setFull] = useState(false)
   P.current = { layers, xr, yr, xlabel, ylabel, title, height, logx, vlines, hlines, marks, legend, interactive, showStats }
@@ -66,6 +66,7 @@ export default function AdvPlot(props) {
     const xt = p.logx ? Array.from({ length: Math.max(0, Math.floor(v.x[1]) - Math.ceil(v.x[0]) + 1) }, (_, i) => Math.ceil(v.x[0]) + i) : nice(v.x[0], v.x[1])
     g.strokeStyle = css('--grid'); g.fillStyle = css('--t3'); g.lineWidth = 1; g.textAlign = 'center'
     xt.forEach(t => { const x = PX(t); g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke(); g.fillText(p.logx ? fmt(10 ** t) : fmt(t), x, m.t + ph + 12) })
+    if (!p.logx && xt.length > 1) { const st = (xt[1] - xt[0]) / 5; g.save(); g.globalAlpha = 0.35; for (let t = xt[0] - st * 5; t <= v.x[1]; t += st) { if (t < v.x[0]) continue; const x = PX(t); g.beginPath(); g.moveTo(x, m.t); g.lineTo(x, m.t + ph); g.stroke() } g.restore() }
     g.textAlign = 'right'
     nice(v.y[0], v.y[1], 5).forEach(t => { const y = Y(t); g.beginPath(); g.moveTo(m.l, y); g.lineTo(m.l + pw, y); g.stroke(); g.fillText(fmt(t), m.l - 6, y) })
     g.strokeStyle = css('--axis'); g.strokeRect(m.l, m.t, pw, ph)
@@ -73,9 +74,11 @@ export default function AdvPlot(props) {
     const dashed = (cc, f) => { g.strokeStyle = g.fillStyle = col(cc); g.setLineDash([5, 4]); f(); g.setLineDash([]) }
     p.hlines.forEach(L => dashed(L.color || '--t3', () => { g.beginPath(); g.moveTo(m.l, Y(L.y)); g.lineTo(m.l + pw, Y(L.y)); g.stroke(); g.textAlign = 'left'; L.label && g.fillText(L.label, m.l + 4, Y(L.y) - 7) }))
     p.vlines.forEach(L => dashed(L.color || '--rose', () => { g.beginPath(); g.moveTo(X(L.x), m.t); g.lineTo(X(L.x), m.t + ph); g.stroke(); g.textAlign = 'left'; L.label && g.fillText(L.label, X(L.x) + 4, m.t + 10) }))
+    const mo = morph.current
+    const blendY = (L, li) => { const f = mo && mo.from[li]; if (!f || f.length !== L.y.length) return L.y; const e = 1 - (1 - mo.t) ** 3; return L.y.map((q, i) => (Number.isFinite(q) && Number.isFinite(f[i]) ? f[i] + (q - f[i]) * e : q)) }
     for (const [li, L] of p.layers.entries()) {
       if (hid.current.has(li)) continue
-      const c1 = col(L.color), lw = L.lw ?? L.width ?? 2, pts = L.x.map((x, i) => [X(x), Number.isFinite(L.y[i]) ? Y(L.y[i]) : NaN])
+      const yy = blendY(L, li), c1 = col(L.color), lw = L.lw ?? L.width ?? 2, pts = L.x.map((x, i) => [X(x), Number.isFinite(yy[i]) ? Y(yy[i]) : NaN])
       g.strokeStyle = g.fillStyle = c1; g.lineWidth = lw; g.globalAlpha = L.kind === 'area' ? 1 : L.alpha ?? 1; g.setLineDash(L.dash || [])
       const kind = L.kind || 'line'
       if (kind === 'stem' || kind === 'dots' || kind === 'impulse') {
@@ -87,8 +90,9 @@ export default function AdvPlot(props) {
           g.fill()
         })
       } else {
-        g.shadowColor = c1; g.shadowBlur = kind === 'area' ? 6 : 4; g.beginPath()
-        let pen = false; pts.forEach(([x, y]) => { if (!isFinite(y)) { pen = false; return } pen ? g.lineTo(x, y) : g.moveTo(x, y); pen = true }); g.stroke(); g.shadowBlur = 0
+        const trace = () => { g.beginPath(); let pen = false; pts.forEach(([x, y]) => { if (!isFinite(y)) { pen = false; return } pen ? g.lineTo(x, y) : g.moveTo(x, y); pen = true }) }
+        const ga = g.globalAlpha; g.globalAlpha = 0.14 * ga; g.lineWidth = lw * 5; trace(); g.stroke(); g.globalAlpha = ga; g.lineWidth = lw
+        g.shadowColor = c1; g.shadowBlur = kind === 'area' ? 6 : 4; trace(); g.stroke(); g.shadowBlur = 0
         if (kind === 'area' && pts.length) {
           const ok = pts.filter(q => isFinite(q[1]))
           if (ok.length) {
@@ -158,6 +162,10 @@ export default function AdvPlot(props) {
         rows.push([L.label || 'y', L.y[bi], L.color, L.x[bi]])
       }
       if (rows.length) {
+        const tagX = fmt(p.logx ? 10 ** tv : tv), tw = g.measureText(tagX).width + 12, yt = fmt(rows[0][1]), yw = g.measureText(yt).width + 12, ty = Y(rows[0][1])
+        g.fillStyle = css('--hi'); g.beginPath(); g.roundRect(hv.x - tw / 2, m.t + ph + 1, tw, 16, 5); g.fill()
+        if (ty >= m.t && ty <= m.t + ph) { g.beginPath(); g.roundRect(m.l - yw - 2, ty - 8, yw, 16, 5); g.fill() }
+        g.fillStyle = '#001'; g.textAlign = 'center'; g.fillText(tagX, hv.x, m.t + ph + 9); if (ty >= m.t && ty <= m.t + ph) g.fillText(yt, m.l - yw / 2 - 2, ty)
         const bw = 124, bx = hv.x > m.l + pw / 2 ? hv.x - bw - 10 : hv.x + 10
         g.fillStyle = css('--s2'); g.strokeStyle = css('--line'); g.beginPath(); g.roundRect(bx, m.t + 6, bw, 18 + rows.length * 15, 6); g.fill(); g.stroke()
         g.textAlign = 'left'; g.fillStyle = css('--t2'); g.fillText('x = ' + fmt(rows[0][3]), bx + 8, m.t + 17)
@@ -175,6 +183,17 @@ export default function AdvPlot(props) {
     id = requestAnimationFrame(step); return () => cancelAnimationFrame(id)
   }, [])
   useEffect(paint)
+  const dsig = layers.map(L => `${L.y.length}:${L.y[0]}:${L.y[L.y.length >> 1]}:${L.y[L.y.length - 1]}`).join('|')
+  useEffect(() => {
+    let id
+    if (lastY.current && anim.current >= 1) {
+      morph.current = { from: lastY.current, t: 0 }
+      const t0 = performance.now(), step = now => { const t = Math.min(1, (now - t0) / 320); if (morph.current) morph.current.t = t; paint(); if (t < 1) id = requestAnimationFrame(step); else morph.current = null }
+      id = requestAnimationFrame(step)
+    }
+    lastY.current = layers.map(L => L.y)
+    return () => cancelAnimationFrame(id)
+  }, [dsig])
   useEffect(() => {
     const c = cv.current, ro = new ResizeObserver(paint); ro.observe(c)
     const wheel = e => {

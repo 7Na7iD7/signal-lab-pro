@@ -42,7 +42,7 @@ export default function ConvProps() {
     const x = parseSeq(s.x), h1 = parseSeq(s.h1), h2 = parseSeq(s.h2)
     if (!x || !h1 || !h2) return null
     const xh = convolve(x, h1), hx = convolve(h1, x), l = convolve(x, addSeq(h1, h2)), rr = addSeq(convolve(x, h1), convolve(x, h2))
-    return { xh, hx, l, rr, d1: maxDiff(xh, hx), d2: maxDiff(l, rr) }
+    return { x, h1, xh, hx, l, rr, d1: maxDiff(xh, hx), d2: maxDiff(l, rr) }
   }, [s])
   const inp = (k, label) => <label className="blf"><span>{label}</span><input dir="ltr" value={s[k]} onChange={e => set({ [k]: e.target.value })} /></label>
   const badge = d => <p className="pzs" style={{ color: d < 1e-9 ? 'var(--green)' : 'var(--rose)' }}>{d < 1e-9 ? '✓ دو طرف دقیقاً برابرند' : `اختلاف: ${d.toExponential(2)}`}</p>
@@ -54,6 +54,10 @@ export default function ConvProps() {
       </Card>
       {!r ? <Card title="خطا"><p className="pzs" style={{ color: 'var(--rose)' }}>فقط عدد، با فاصله یا ویرگول.</p></Card> : (
         <div className="pzr">
+          <Card title="روش اول: جمع پاسخ‌های شیفت‌یافته" sub="هر x[k] یک نسخه‌ی شیفت‌یافته و مقیاس‌شده‌ی h می‌سازد؛ مجموعشان y[n] است">
+            <Tex>{String.raw`y[n]=\sum_k x[k]\,h[n-k]=x[0]h[n]+x[1]h[n-1]+\cdots`}</Tex>
+            <AdvPlot xlabel="n" height={220} layers={[...r.x.map((v, k) => v ? { x: r.h1.map((_, j) => k + j), y: r.h1.map(q => q * v), color: ['hi', 'rose', 'green', 'violet', 'amber'][k % 5], kind: 'dots', r: 5, label: `x[${k}]·h[n−${k}]` } : null).filter(Boolean), { x: idx(r.xh), y: r.xh, color: 'amber', kind: 'stem', label: 'مجموع y[n]' }]} resetKey={`m1${s.x}${s.h1}`} />
+          </Card>
           <Card title="جابه‌جایی"><Tex>{String.raw`x[n]*h_1[n]=h_1[n]*x[n]`}</Tex>
             <AdvPlot xlabel="n" height={200} layers={[{ x: idx(r.xh), y: r.xh, color: 'amber', kind: 'stem', label: 'x∗h₁' }, { x: idx(r.hx), y: r.hx, color: 'hi', kind: 'dots', r: 6, label: 'h₁∗x' }]} resetKey="c1" />{badge(r.d1)}</Card>
           <Card title="توزیع‌پذیری"><Tex>{String.raw`x*(h_1+h_2)=x*h_1+x*h_2`}</Tex>

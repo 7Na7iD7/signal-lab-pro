@@ -33,3 +33,32 @@ export function fmtC(re, im) {
   if (!r) return `${f(i)}j`
   return `${f(r)}${i < 0 ? '-' : '+'}${f(Math.abs(i))}j`
 }
+
+// قطار پالس x=1 روی [0, d) با T=1:  a_k = (1 − e^{−j2πkd}) / (j2πk) ،  a_0 = d
+export const pulseCoef = (k, d) => {
+  if (k === 0) return { re: d, im: 0 }
+  const th = 2 * Math.PI * k * d
+  return { re: Math.sin(th) / (2 * Math.PI * k), im: -(1 - Math.cos(th)) / (2 * Math.PI * k) }
+}
+// دندانه‌ای x=t روی [0,1):  a_k = j/(2πk) ،  a_0 = 1/2
+export const sawCoef = k => (k === 0 ? { re: 0.5, im: 0 } : { re: 0, im: 1 / (2 * Math.PI * k) })
+
+export function eulerSetup(src, dc, terms, duty = 0.25) {
+  if (src === 'pulse' || src === 'saw') {
+    const K = 8, co = new Map()
+    for (let k = -K; k <= K; k++) co.set(k, src === 'pulse' ? pulseCoef(k, duty) : sawCoef(k))
+    const xv = src === 'pulse' ? t => (t - Math.floor(t) < duty ? 1 : 0) : t => t - Math.floor(t)
+    return { T: [], co, ks: [...co.keys()], K, xv }
+  }
+  const T = parseTerms(terms), d0 = +dc || 0, co = coefficients(d0, T), ks = [...co.keys()].sort((a, b) => a - b)
+  return { T, co, ks, K: Math.max(3, ...ks.map(Math.abs)), xv: xOf(d0, T) }
+}
+
+// هر جمله‌ی a_k e^{jkω₀t} یک مارپیچ سه‌بعدی (Re, Im, t) است؛ مجموع همه‌ی مارپیچ‌ها در صفحه‌ی Im = 0 می‌افتد
+export function helices(co, ts) {
+  return [...co.entries()].filter(([, c]) => Math.hypot(c.re, c.im) > 1e-6).map(([k, c]) => ({
+    k,
+    re: ts.map(t => c.re * Math.cos(2 * Math.PI * k * t) - c.im * Math.sin(2 * Math.PI * k * t)),
+    im: ts.map(t => c.re * Math.sin(2 * Math.PI * k * t) + c.im * Math.cos(2 * Math.PI * k * t))
+  }))
+}

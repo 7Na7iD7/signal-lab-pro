@@ -15,3 +15,25 @@ describe('ضرایب فوریه با اویلر', () => {
     for (let k = -6; k <= 6; k++) { const n = numericCoef(x, k), e = c.get(k) || { re: 0, im: 0 }; expect(Math.hypot(n.re - e.re, n.im - e.im)).toBeLessThan(1e-6) }
   })
 })
+
+import { pulseCoef, sawCoef } from '../src/engine/eulerseries.js'
+import { evalNested, parseBlock, nestedGraph } from '../src/engine/nested.js'
+import { parse } from '../src/engine/expr.js'
+
+describe('اشتقاق انتگرالی', () => {
+  it('قطار پالس: فرمول بسته با انتگرال عددی یکی است', () => {
+    const d = 0.3, x = t => (t < d ? 1 : 0)
+    for (let k = -5; k <= 5; k++) { const n = numericCoef(x, k, 40000), c = pulseCoef(k, d); expect(Math.hypot(n.re - c.re, n.im - c.im)).toBeLessThan(2e-4) }
+  })
+  it('دندانه‌ای: a_k = j/(2πk) و a_0 = 1/2', () => {
+    for (let k = -4; k <= 4; k++) { const n = numericCoef(t => t, k, 40000), c = sawCoef(k); expect(Math.hypot(n.re - c.re, n.im - c.im)).toBeLessThan(2e-4) }
+  })
+  it('شکل صفحه‌ی ۹: fb(G1(G2+G3)+G4G5, G6) با بلوک‌های واحد = 3/4 و فقط یک یال برگشتی', () => {
+    const bk = Object.fromEntries(['G1', 'G2', 'G3', 'G4', 'G5', 'G6'].map(k => [k, parseBlock('1|1')]))
+    const e = evalNested('fb(G1*(G2+G3)+G4*G5,G6)', bk)
+    expect(e.tf.n).toEqual([3]); expect(e.tf.d).toEqual([4])
+    const g = nestedGraph(parse('fb(G1*(G2+G3)+G4*G5,G6)'))
+    expect(g.nodes.filter(n => n.back).length).toBe(1)
+    expect(['G1', 'G2', 'G3', 'G4', 'G5', 'G6'].every(l => g.nodes.some(n => n.label === l))).toBe(true)
+  })
+})

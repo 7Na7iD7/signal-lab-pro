@@ -255,7 +255,7 @@ export default function Chart3D({ items, labels = {}, height = 400 }) {
         })
         geo.setAttribute('color', new THREE.BufferAttribute(col, 3))
         geo.computeVertexNormals()
-        const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.42, metalness: 0.15 }))
+        const mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.36, metalness: 0.12, clearcoat: 0.55, clearcoatRoughness: 0.28 }))
         g.add(mesh)
         L.surfMeshes.push(mesh)
         g.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo), new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: wire || it.wire ? 0.45 : 0 })))
