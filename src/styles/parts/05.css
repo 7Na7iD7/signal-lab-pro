@@ -1,0 +1,59 @@
+.gb.on::after{transform:scaleX(1)}
+.gc{font-style:normal;font-size:10px;opacity:.7;transition:transform .2s}.gb[aria-expanded=true] .gc{transform:rotate(180deg)}
+.gm{position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%);min-width:340px;padding:8px;display:flex;flex-direction:column;gap:2px;background:var(--s1);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px #000c,0 0 0 1px #ffffff08;animation:gm .18s cubic-bezier(.2,.7,.2,1) both;z-index:50}
+@keyframes gm{from{opacity:0;transform:translate(-50%,-6px)}}
+.gi{display:flex;align-items:center;gap:12px;text-align:start;padding:10px 12px;border-radius:11px;background:none;border:0;color:var(--txt);font:inherit;cursor:pointer;transition:background .15s}
+.gi:hover,.gi:focus-visible{background:var(--s2)}
+.gi.on{background:color-mix(in srgb,var(--hi) 14%,transparent)}
+.gic{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--s0);border:1px solid var(--line);color:var(--hi);flex:none}
+.gt{display:flex;flex-direction:column;flex:1;min-width:0}.gt b{font-size:14px}.gt small{color:var(--t3);font-size:12px;line-height:1.6}
+.gi kbd{font:600 10px ui-monospace,monospace;color:var(--t3);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.ib.on{color:var(--hi);border-color:var(--hi)}
+.bnav{overflow-x:auto}.bnav button{flex:0 0 auto;min-width:62px}
+@media (max-width:900px){.gnav{display:none}}
+.advp:fullscreen{background:var(--s0);padding:12px;display:flex;flex-direction:column;border-radius:0}
+.advp:fullscreen .advp-tools{opacity:1;top:18px}
+.advp-tools button.on{border-color:var(--hi);color:var(--hi)}
+
+/* ===== چینش: سه‌بعدی به‌عنوان صحنه‌ی اصلی، پنل کناری چسبان ===== */
+.lab>:not(.side){display:flex;flex-direction:column;gap:14px;min-width:0}
+.card:has(.scene){order:-1;border-color:color-mix(in srgb,var(--hi) 38%,var(--line));box-shadow:0 34px 90px -46px var(--hi)}
+.scene{height:clamp(440px,66vh,720px)!important;border-radius:14px}
+.pzgrid>.card:first-child{position:sticky;top:76px;align-self:start}
+.scene .tools{inset-inline-end:auto;inset-inline-start:50%;left:50%;right:auto;top:10px;transform:translateX(-50%);width:max-content;max-width:94%;justify-content:center;gap:4px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--s1) 72%,transparent);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--line);box-shadow:0 14px 40px -18px #000c}
+.scene .tools .btn.sm{border-radius:999px;padding:3px 11px}
+.scene .tools .btn.on{background:var(--hi);color:#001;border-color:var(--hi);box-shadow:0 0 14px var(--glow)}
+.scene .tools .sep{width:1px;align-self:stretch;background:var(--line);margin:2px 3px}
+.tools2{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:18px;padding:6px 16px;border-radius:999px;background:color-mix(in srgb,var(--s1) 72%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:12px;color:var(--t2)}
+.tools2 label{display:flex;align-items:center;gap:8px}.tools2 input{width:110px;accent-color:var(--hi)}
+.scene .hint{bottom:46px}
+@media (max-width:900px){.scene{height:clamp(320px,54vh,500px)!important}.scene .tools{overflow-x:auto;border-radius:16px;max-width:96%;flex-wrap:nowrap}}
+
+/* ===== اتمسفر سه‌بعدی و نمودار ===== */
+.scene{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--hi) 16%,var(--s0)),var(--s0) 64%)}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 130px rgba(0,0,0,.5),inset 0 0 0 1px color-mix(in srgb,var(--hi) 22%,transparent)}
+.advp canvas{background:linear-gradient(180deg,color-mix(in srgb,var(--hi) 6%,var(--s0)),var(--s0))}
+
+/* ===== UI/UX: هدر شناور شیشه‌ای، نوار پیشرفت، نقشه‌ی جزوه (الهام از Scrolltide) ===== */
+.top{top:10px;margin:10px auto 0;width:min(1320px,calc(100% - 20px));height:60px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--s1) 76%,transparent);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 18px 50px -26px #000d,inset 0 1px 0 #ffffff12;padding:0 16px 0 18px}
+.gb{height:58px}
+::selection{background:color-mix(in srgb,var(--hi) 38%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px;border-radius:8px}
+.sh-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--hi),var(--violet,var(--hi)));transform-origin:left;transform:scaleX(0);pointer-events:none}
+.sh-ann{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;margin:14px 0 12px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--s1);color:var(--t2);font:inherit;cursor:pointer;transition:border-color .2s}
+.sh-ann:hover{border-color:var(--hi)}.sh-ann span{background:var(--hi);color:#001;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700}.sh-ann b{color:var(--hi)}
+.sh-anch{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.sh-anch button{padding:4px 14px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff10;color:#dfe6ff;font:13px inherit;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+.sh-anch button:hover{background:#ffffff28}
+.sh-filters button.solid.on{box-shadow:0 0 18px var(--glow)}
+.sh-map{display:grid;gap:12px}
+.sh-map article{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:16px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--s1);transition:border-color .25s,transform .25s}
+.sh-map article:hover{border-color:var(--hi);transform:translateX(-4px)}
+.sh-map em{font:800 34px ui-monospace,monospace;font-style:normal;color:var(--hi);opacity:.85}
+.sh-map b{display:block;font-size:17px}.sh-map small{color:var(--t3)}
+.sh-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sh-chips button{padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:var(--s0);color:var(--t2);font:13px inherit;cursor:pointer;transition:.2s}
+.sh-chips button:hover{background:var(--hi);color:#001;border-color:var(--hi)}
+.sh-quick small{color:var(--hi);font-size:11px;font-weight:600}
+@media (max-width:760px){.sh-map article{grid-template-columns:auto 1fr}.sh-chips{grid-column:1/-1;justify-content:flex-start}.top{border-radius:22px;width:calc(100% - 12px);margin-top:6px}}
