@@ -14,7 +14,7 @@ const MODES = {
 }
 
 export default function Toolbar3D({ stage }) {
-  const [on, setOn] = useState({})
+  const [on, setOn] = useState({ glow: true })
   const [full, setFull] = useState(false)
   const [clip, setClip] = useState(12)
   const [fov, setFov] = useState(40)

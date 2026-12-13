@@ -26,6 +26,8 @@ export function createStage(container, opts = {}) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   scene.environmentIntensity = 0.55
   pmrem.dispose()
+  renderer.toneMapping = THREE.NeutralToneMapping // نگاشت رنگ سینمایی
+  renderer.toneMappingExposure = 1.0
   controls.enableDamping = true
   controls.dampingFactor = 0.08
   controls.autoRotate = opts.autoRotate ?? true
@@ -57,7 +59,11 @@ export function createStage(container, opts = {}) {
   let ana = null
   let anaOn = false
   let tourOn = false
-  const bg = () => { scene.background = bloomOn || anaOn ? cssColor(container, 's0') : null }
+  const bg = () => {
+    const on = bloomOn || anaOn, c = cssColor(container, 's0')
+    scene.background = on ? c : null
+    scene.fog = on ? new THREE.FogExp2(c, 0.006) : null // محو شدن با عمق
+  }
   // غبار ذره‌ای محیط برای حس عمق
   const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(Float32Array.from({ length: 1500 }, () => (Math.random() - 0.5) * 36), 3)), new THREE.PointsMaterial({ color: cssColor(container, 'hi'), size: 0.07, transparent: true, opacity: 0.5, depthWrite: false }))
   dust.visible = false
@@ -158,7 +164,7 @@ export function createStage(container, opts = {}) {
   const onLost = e => e.preventDefault()
   renderer.domElement.addEventListener('webglcontextlost', onLost)
 
-  return {
+  const api = {
     THREE,
     scene,
     camera,
@@ -200,7 +206,7 @@ export function createStage(container, opts = {}) {
         const w = container.clientWidth, h = container.clientHeight
         composer = new a.EffectComposer(renderer, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }))
         composer.addPass(new b.RenderPass(scene, camera))
-        composer.addPass(new c.UnrealBloomPass(new THREE.Vector2(w, h), 0.5, 0.55, 0.85))
+        composer.addPass(new c.UnrealBloomPass(new THREE.Vector2(w, h), 0.3, 0.55, 0.88))
         composer.addPass(new d.OutputPass())
       }
       bloomOn = on
@@ -248,6 +254,8 @@ export function createStage(container, opts = {}) {
       renderer.domElement.remove()
     }
   }
+  setTimeout(() => api.setBloom(true), 0) // درخشش پیش‌فرض روشن
+  return api
 }
 
 export function line(THREE, pts, color, opacity = 1) {

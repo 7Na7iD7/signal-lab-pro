@@ -162,7 +162,10 @@ export default function Chart3D({ items, labels = {}, height = 400 }) {
         })
         geo.setAttribute('color', new THREE.BufferAttribute(col, 3))
         geo.computeVertexNormals()
-        const mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.36, metalness: 0.12, clearcoat: 0.55, clearcoatRoughness: 0.28 }))
+        const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.36, metalness: 0.12, clearcoat: 0.55, clearcoatRoughness: 0.28 })
+        // درخشش لبه‌ای (فرنل) روی سطح؛ حس شیشه‌ی نورانی
+        mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight += pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 3.0) * vec3(0.25, 0.55, 0.9) * 0.55;\n#include <opaque_fragment>') }
+        const mesh = new THREE.Mesh(geo, mat)
         g.add(mesh)
         L.surfMeshes.push(mesh)
         g.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo), new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: wire || it.wire ? 0.45 : 0 })))
