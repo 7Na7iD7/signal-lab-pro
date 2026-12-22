@@ -6,7 +6,6 @@
 .x-3d{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .x-3d:active{cursor:grabbing}
 .x-3d-off{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--hi) 20%,transparent),transparent 60%)}
-[data-theme="light"] .x-stage{inset-block:calc(var(--nav-h) + 24px) 24px;left:24px;width:calc(53% - 24px);border-radius:28px;background:radial-gradient(120% 90% at 50% 20%,#14202e,#07090c 70%);box-shadow:0 30px 70px -40px #000a;overflow:hidden}
 [data-theme="light"] .x-float>span,[data-theme="light"] .x-switch{background:#fff}
 .x-switch{position:absolute;bottom:28px;left:50%;translate:-50% 0;display:flex;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--s1) 70%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);white-space:nowrap}
 .x-switch button{border:0;background:none;border-radius:999px;padding:4px 16px;color:var(--t2);font-weight:700;font-size:13px}
@@ -153,7 +152,7 @@
 }
 @media (max-width:980px){
   .x-hero{display:flex;flex-direction:column;min-height:0;padding-bottom:40px}
-  .x-stage,[data-theme="light"] .x-stage{position:relative;inset:auto;left:auto;order:2;width:calc(100% - 32px);height:440px;margin-top:8px}
+  .x-stage{position:relative;inset:auto;order:2;width:100%;height:440px;margin-top:8px}
   .x-switch{bottom:8px}
   .x-hero-in{min-height:0;display:block}
   .x-copy{max-width:640px;margin-inline:auto}

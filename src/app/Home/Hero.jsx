@@ -2,10 +2,15 @@ import { lazy, Suspense, useState } from 'react'
 import { useLab } from '../store.js'
 import { interpret } from '../../engine/nlu.js'
 import { Icon } from '../../components/ui.jsx'
-import { SERIES } from './series.js'
 import { QUICK } from './content.js'
 
-const Spectrum = lazy(() => import('./Spectrum.jsx'))
+const HeroShape = lazy(() => import('./HeroShape.jsx'))
+
+const SHAPES = [
+  { id: 'sinc', name: 'تابع سینک' },
+  { id: 'packet', name: 'بسته‌موج' },
+  { id: 'torus', name: 'حلقه‌ی هارمونیک' }
+]
 
 const FLOATS = [
   { tab: 'conv', title: 'کانولوشن قدم‌به‌قدم', sub: 'x[k]·h[n−k]', tag: 'سه‌بعدی', color: 'var(--hi)' },
@@ -25,7 +30,7 @@ export function run(q) {
 
 export default function Hero() {
   const setTab = useLab(s => s.setTab)
-  const [series, setSeries] = useState(SERIES[0])
+  const [shape, setShape] = useState(SHAPES[0])
   const [text, setText] = useState('')
   const [reply, setReply] = useState('')
 
@@ -38,11 +43,11 @@ export default function Hero() {
     <section className="x-hero">
       <div className="x-stage">
         <Suspense fallback={null}>
-          <Spectrum series={series} />
+          <HeroShape shape={shape} />
         </Suspense>
-        <div className="x-switch" role="group" aria-label="موج نمایش داده‌شده">
-          {SERIES.map(s => (
-            <button key={s.id} aria-pressed={s === series} onClick={() => setSeries(s)}>{s.name}</button>
+        <div className="x-switch" role="group" aria-label="شکل نمایش داده‌شده">
+          {SHAPES.map(s => (
+            <button key={s.id} aria-pressed={s === shape} onClick={() => setShape(s)}>{s.name}</button>
           ))}
         </div>
       </div>
