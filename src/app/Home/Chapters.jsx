@@ -1,45 +1,33 @@
 import { useLab } from '../store.js'
-import { MAP, QUICK } from './content.js'
-import { interpret } from '../../engine/nlu.js'
+import { MAP } from './content.js'
+import { Icon } from '../../components/ui.jsx'
+import Reveal, { Head } from './Reveal.jsx'
+
+const COLORS = ['var(--amber)', 'var(--green)', 'var(--hi)', 'var(--violet)', 'var(--brand)']
 
 export default function Chapters() {
-  const { setTab, patch, apply } = useLab.getState()
   const open = id => {
     const [tab, mode] = id.split(':')
-    if (mode) patch('ft', { mode })
-    setTab(tab)
-  }
-  const run = q => {
-    const r = interpret(q)
-    if (r.ok) apply(r.patches)
+    if (mode) useLab.getState().patch('ft', { mode })
+    useLab.getState().setTab(tab)
   }
   return (
-    <>
-      <section className="hm-sec">
-        <h2>همراه جزوه</h2>
-        <ol className="hm-map">
-          {MAP.map(m => (
-            <li key={m.n}>
-              <span className="num">{m.n}</span>
-              <div><h3>{m.t}</h3><small>{m.p}</small></div>
-              <div className="chips">
+    <section className="x-sec">
+      <div className="x-wrap">
+        <Head eyebrow="همراه جزوه" title="از اولین سیگنال تا نمونه‌برداری." text="هر فصل جزوه به آزمایشگاه خودش وصل است." />
+        <ol className="x-journey">
+          {MAP.map((m, i) => (
+            <Reveal as="li" key={m.n} delay={i * 0.12} style={{ '--c': COLORS[i], '--d': `${i * 0.12}s` }}>
+              <span className="x-node"><Icon name={m.labs[0][0].split(':')[0]} size={22} /></span>
+              <b>{m.t}</b>
+              <small>فصل {m.n} · {m.p}</small>
+              <div>
                 {m.labs.map(([id, l]) => <button key={id} onClick={() => open(id)}>{l}</button>)}
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
-      </section>
-      <section className="hm-sec">
-        <h2>یک مثال آماده را اجرا کنید</h2>
-        <div className="hm-quick">
-          {[...new Set(QUICK.map(x => x.c))].map(c => (
-            <div key={c}>
-              <h3>{c}</h3>
-              {QUICK.filter(x => x.c === c).map(x => <button key={x.q} onClick={() => run(x.q)}>{x.t}</button>)}
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }

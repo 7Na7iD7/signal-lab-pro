@@ -125,6 +125,30 @@ export function Icon({ name, size = 18 }) {
           <path d="M4 20l4-1 11-11-3-3L5 16z" />
         </svg>
       )
+    case 'ft':
+      return (
+        <svg {...p}>
+          <path d="M3 20h18M5 20v-3M8 20v-6M12 20V4M16 20v-6M19 20v-3" />
+        </svg>
+      )
+    case 'blk':
+      return (
+        <svg {...p}>
+          <path d="M2 12h4M6 8h6v8H6zM12 12h3M15 8h5v8h-5zM20 12h2" />
+        </svg>
+      )
+    case 'phys':
+      return (
+        <svg {...p}>
+          <path d="M2 12h4l1.5-5 3 10 3-10 3 10L18 12h4" />
+        </svg>
+      )
+    case 'cprop':
+      return (
+        <svg {...p}>
+          <path d="M4 7h12l-3-3M20 17H8l3 3" />
+        </svg>
+      )
     default:
       return null
   }

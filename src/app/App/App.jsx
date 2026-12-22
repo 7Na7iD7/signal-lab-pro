@@ -5,6 +5,7 @@ import Assistant from '../Assistant.jsx'
 import Welcome from '../Welcome.jsx'
 import TabIntro from '../TabIntro.jsx'
 import Home from '../Home.jsx'
+import Footer from '../Footer.jsx'
 import Nav, { LinkIcon, FocusIcon } from '../Nav.jsx'
 import { GUIDE } from '../guide.js'
 import { shareUrl, readShared } from '../share.js'
@@ -24,11 +25,18 @@ export default function App() {
   const theme = useLab(s => s.theme)
   const setTab = useLab(s => s.setTab)
   const View = VIEWS[tab]
+  const [solid, setSolid] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const m = document.querySelector('meta[name="theme-color"]')
-    if (m) m.setAttribute('content', theme === 'dark' ? '#0f1a2a' : '#f2f4f5')
+    if (m) m.setAttribute('content', theme === 'dark' ? '#07090c' : '#f2f4f5')
   }, [theme])
 
   useEffect(() => {
@@ -77,7 +85,7 @@ export default function App() {
       <a className="skip" href="#main" onClick={e => (e.preventDefault(), document.getElementById('main').focus())}>
         پرش به محتوا
       </a>
-      <header className="top">
+      <header className={`top${solid ? ' solid' : ''}`}>
         <button className="brand" onClick={() => setTab('home')} aria-label="صفحه‌ی اصلی">
           <div className="logo">
             <Logo />
@@ -115,6 +123,7 @@ export default function App() {
           </div>
         )}
       </main>
+      <Footer />
       <nav className="bnav" aria-label="ناوبری">
         <button className={tab === 'home' ? 'on' : ''} onClick={() => setTab('home')}>
           <Icon name="home" size={20} />
