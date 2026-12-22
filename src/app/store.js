@@ -15,7 +15,7 @@ export const TABS = [
 
 const initial = {
   tab: 'home',
-  theme: 'dark',
+  theme: 'light',
   assistantOpen: false,
   welcomeOpen: false,
   ft: { mode: 'ft', sig: 'rect', W: 1, f: 7, fs: 8, bits: 4, tau: 0.5, dc: '1', terms: '0.5 1; 1 2; 0.6667 3', esrc: 'cos', duty: 0.25 },

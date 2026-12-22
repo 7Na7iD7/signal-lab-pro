@@ -1,4 +1,3 @@
-// سیستم‌های فیزیکی جزوه: انتگرال‌گیر و مشتق‌گیر RC با اپ‌امپ، مقاومت V=RI، فنر F=kx
 const lin = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1))
 const f4 = v => String(+v.toFixed(4))
 const cum = (xs, ts) => { const o = [0]; for (let i = 1; i < xs.length; i++) o.push(o[i - 1] + ((ts[i] - ts[i - 1]) * (xs[i] + xs[i - 1])) / 2); return o }
@@ -13,7 +12,6 @@ export const INPUTS = [
   { id: 'ramp', label: 'شیب', f: t => (t >= 0 ? t : 0) }
 ]
 
-// a: پارامتر اصلی (τ=RC، R یا k) · run: خروجی بر حسب ورودی
 export const MODELS = {
   integ: { name: 'انتگرال‌گیر RC', tex: String.raw`y(t)=-\dfrac{1}{RC}\int x(t)\,dt`, unit: 'τ = R·C (s)', key: p => p.R * p.C, range: [0.25, 3], run: (xs, ts, a) => cum(xs, ts).map(v => -v / a), expr: a => `(${f4(-1 / a)})*ix(t)` },
   diff: { name: 'مشتق‌گیر RC', tex: String.raw`y(t)=-RC\,\dfrac{dx}{dt}`, unit: 'τ = R·C (s)', key: p => p.R * p.C, range: [0.25, 3], run: (xs, ts, a) => der(xs, ts).map(v => clip(-a * v)), expr: a => `(${f4(-a)})*dx(t)` },

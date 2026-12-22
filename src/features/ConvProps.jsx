@@ -11,7 +11,6 @@ import { parseSeq, convolve, addSeq, maxDiff } from '../engine/convprops.js'
 const idx = a => a.map((_, i) => i)
 const lin = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1))
 
-// سطح x(τ)·h(t−τ) روی صفحه‌ی (τ, t): برش در t₀ ، مساحت زیر برش = y(t₀)
 function ConvSurface() {
   const s = useLab(st => st.cprop), patch = useLab(st => st.patch), set = o => patch('cprop', o)
   const { sx = 'rect', sh = 'exp', W = 1, t0 = 1 } = s

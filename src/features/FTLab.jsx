@@ -74,7 +74,7 @@ export default function FTLab() {
     for (let k = -E.K; k <= E.K; k++) { const n = numericCoef(E.xv, k, N), e = E.co.get(k) || { re: 0, im: 0 }; err = Math.max(err, Math.hypot(n.re - e.re, n.im - e.im)) }
     return { ...E, err }
   }, [mode, dc, terms, esrc, duty])
-  // سطح سه‌بعدی هر حالت: تغییر پاسخ با یک پارامتر
+
   const d3 = useMemo(() => {
     if (mode === 'ft') {
       const Ws = lin(0.2, 3, 20), ws = lin(0, 15, 76), row = w => ftNumeric(t => ftSig(sig, w, t), ws, 10, 0.02).map(r => r.mag), cur = row(W)

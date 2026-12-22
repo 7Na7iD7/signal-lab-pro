@@ -13,9 +13,6 @@ function nice(a, b, n = 6) {
   return o
 }
 
-/* layers (یا series): {x,y,color,kind:'line'|'area'|'stem'|'dots'|'impulse',label,lw|width,alpha,dash,r}
-   xr|xRange · yr|yRange (اگر نباشد خودکار) · vlines/hlines {x|y,label,color} · marks {x,y,label}
-   تعامل: چرخ = زوم افقی · Shift+چرخ = زوم عمودی · کشیدن = جابه‌جایی · کلیک = سنجاق (دو سنجاق → Δ، شیب، مساحت) · کلیک روی راهنما = پنهان/نمایش منحنی · دابل‌کلیک = بازنشانی */
 export default function AdvPlot(props) {
   const { height = 240, logx = false, title, vlines = [], hlines = [], marks = [], resetKey = '', interactive = true, legend = true, tools = true } = props
   const layers = props.layers || props.series || []

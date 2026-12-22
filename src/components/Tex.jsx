@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-// فرمول با KaTeX؛ کتابخانه و فونت‌ها فقط با اولین فرمول بارگذاری می‌شوند
 export default function Tex({ children, block = true }) {
   const ref = useRef()
   useEffect(() => {

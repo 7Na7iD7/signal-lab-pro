@@ -16,7 +16,6 @@ const Svg = ({ children, size = 18 }) => (
 export const LinkIcon = () => (<Svg><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7" /></Svg>)
 export const FocusIcon = () => (<Svg><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" /></Svg>)
 
-// ناوبری گروه‌بندی‌شده با منوی بازشو؛ با ماوس، کلیک و صفحه‌کلید (Esc / Tab) کار می‌کند
 export default function Nav({ tab, setTab }) {
   const [open, setOpen] = useState(null)
   const box = useRef()

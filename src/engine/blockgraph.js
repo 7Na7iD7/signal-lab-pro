@@ -1,4 +1,3 @@
-// تبدیل عبارت سیستم به گراف بلوکی مقدماتی: بهره، تأخیر، جمع‌کننده، ضرب، تابع
 import { parse } from './expr.js'
 
 const NUM = n => n.k === 'num'
@@ -22,7 +21,6 @@ function flat(n, sign, out) {
   else out.push({ sign, node: n })
 }
 
-// kind: single | series | parallel ؛ srcs: عبارت‌ها (سمت راست y = …)
 export function buildGraph(kind, srcs, dt = false) {
   let asts
   try { asts = srcs.filter(Boolean).map(s => parse(s)) } catch { return null }
@@ -54,7 +52,7 @@ export function buildGraph(kind, srcs, dt = false) {
         if (n.o === '/') return NUM(n.r) ? add('gain', '1/' + f4(n.r.v), [go(n.l, src)]) : add('div', '÷', [go(n.l, src), go(n.r, src)])
         return NUM(n.r) ? add('fn', `( )^${f4(n.r.v)}`, [go(n.l, src)]) : add('pow', '^', [go(n.l, src), go(n.r, src)])
       }
-      default: // call
+      default:
         if (n.n === 'x') return tap(n.a[0], src)
         if (OPS[n.n]) return add('fn', OPS[n.n], [tap(n.a[0], src)])
         return add('fn', `${n.n}( )`, n.a.map(a => go(a, src)))

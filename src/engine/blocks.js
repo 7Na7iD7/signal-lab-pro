@@ -1,4 +1,3 @@
-// جبر چندجمله‌ای‌ها (ضرایب از بالاترین توان) و ترکیب بلوک‌ها: سری، موازی، فیدبک
 export const trim = p => { let i = 0; while (i < p.length - 1 && Math.abs(p[i]) < 1e-12) i++; return p.slice(i) }
 export const padd = (a, b) => { const n = Math.max(a.length, b.length), o = Array(n).fill(0); a.forEach((v, i) => (o[n - a.length + i] += v)); b.forEach((v, i) => (o[n - b.length + i] += v)); return trim(o) }
 export const pmul = (a, b) => { const o = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => (o[i + j] += x * y))); return trim(o) }
@@ -9,7 +8,6 @@ export function parsePoly(s) {
   return v.length && v.every(Number.isFinite) ? trim(v) : null
 }
 
-// topo: series | parallel | fb ؛ sign: -1 فیدبک منفی، +1 مثبت   →  {n, d}
 export function combine(topo, G, H, sign = -1) {
   if (topo === 'series') return { n: pmul(G.n, H.n), d: pmul(G.d, H.d) }
   if (topo === 'parallel') return { n: padd(pmul(G.n, H.d), pmul(H.n, G.d)), d: pmul(G.d, H.d) }
@@ -20,7 +18,6 @@ export function combine(topo, G, H, sign = -1) {
 const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]
 const cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1] || 1e-300; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d] }
 
-// ریشه‌ها با روش دوراند–کرنر
 export function roots(p) {
   p = trim(p)
   const n = p.length - 1
@@ -43,15 +40,14 @@ export function roots(p) {
   return z.map(([re, im]) => [Math.abs(re) < 1e-7 ? 0 : re, Math.abs(im) < 1e-7 ? 0 : im])
 }
 
-// پاسخ پله: تحقق کانونی کنترل‌پذیر + رانگ‌کوتای مرتبه ۴
 export function stepSim(num, den, ts) {
   num = trim(num); den = trim(den)
   const n = den.length - 1
-  if (num.length > den.length) return null // نامناسب (improper)
+  if (num.length > den.length) return null
   if (n < 1) return ts.map(() => num[0] / den[0])
   const a = den.map(c => c / den[0]), b = Array(n + 1).fill(0)
   num.forEach((v, i) => (b[n + 1 - num.length + i] = v / den[0]))
-  const D = b[0], c = Array.from({ length: n }, (_, k) => b[k + 1] - D * a[k + 1]) // c[j-1] ضریب w^(n-j)
+  const D = b[0], c = Array.from({ length: n }, (_, k) => b[k + 1] - D * a[k + 1])
   const rate = Math.max(...roots(den).map(r => Math.hypot(r[0], r[1])), 1)
   const dx = x => Array.from({ length: n }, (_, i) => (i < n - 1 ? x[i + 1] : 1 - x.reduce((s, xv, k) => s + a[n - k] * xv, 0)))
   const out = [], x = Array(n).fill(0)
@@ -80,7 +76,6 @@ export function polyTex(c, v = 's') {
   return parts.join('') || '0'
 }
 
-// ضرایب تحقق مستقیم نوع II: a1..an (فیدبک) و b0..bn (پیشرو) پس از تکین‌سازی مخرج
 export function realization(num, den) {
   num = trim(num); den = trim(den)
   const n = den.length - 1, b = Array(n + 1).fill(0)
@@ -88,7 +83,6 @@ export function realization(num, den) {
   return { n, a: den.slice(1).map(v => v / den[0]), b }
 }
 
-// مکان هندسی ریشه‌ها: ریشه‌های den ± K·num برای K های داده‌شده؛ شاخه‌ها با نزدیک‌ترین همسایه دنبال می‌شوند
 export function rootLocus(num, den, Ks, sign = -1) {
   const poly = K => padd(den, num.map(v => (sign < 0 ? K : -K) * v))
   let prev = null

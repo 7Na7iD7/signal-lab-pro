@@ -1,4 +1,3 @@
-// ضرایب سری فوریه‌ی مختلط از جمع کسینوس‌ها با فرمول اویلر (ω₀ = 2π ، T = 1)
 export function parseTerms(s) {
   return String(s).split(';').map(r => r.trim()).filter(Boolean).map(r => {
     const v = r.split(/[\s,]+/).map(Number)
@@ -6,7 +5,6 @@ export function parseTerms(s) {
   }).filter(Boolean)
 }
 
-// A cos(kω₀t+φ) = (A/2)e^{jφ}e^{jkω₀t} + (A/2)e^{-jφ}e^{-jkω₀t}
 export function coefficients(dc, terms) {
   const m = new Map(), add = (k, re, im) => { const c = m.get(k) || { re: 0, im: 0 }; c.re += re; c.im += im; m.set(k, c) }
   add(0, dc, 0)
@@ -20,7 +18,6 @@ export function coefficients(dc, terms) {
 
 export const xOf = (dc, terms) => t => dc + terms.reduce((s, q) => s + q.A * Math.cos(2 * Math.PI * q.k * t + q.phi), 0)
 
-// بررسی عددی: a_k = (1/T)∫ x(t) e^{-jkω₀t} dt
 export function numericCoef(x, k, N = 4000) {
   let re = 0, im = 0
   for (let i = 0; i < N; i++) { const t = (i + 0.5) / N, v = x(t); re += v * Math.cos(2 * Math.PI * k * t); im -= v * Math.sin(2 * Math.PI * k * t) }
@@ -34,13 +31,12 @@ export function fmtC(re, im) {
   return `${f(r)}${i < 0 ? '-' : '+'}${f(Math.abs(i))}j`
 }
 
-// قطار پالس x=1 روی [0, d) با T=1:  a_k = (1 − e^{−j2πkd}) / (j2πk) ،  a_0 = d
 export const pulseCoef = (k, d) => {
   if (k === 0) return { re: d, im: 0 }
   const th = 2 * Math.PI * k * d
   return { re: Math.sin(th) / (2 * Math.PI * k), im: -(1 - Math.cos(th)) / (2 * Math.PI * k) }
 }
-// دندانه‌ای x=t روی [0,1):  a_k = j/(2πk) ،  a_0 = 1/2
+
 export const sawCoef = k => (k === 0 ? { re: 0.5, im: 0 } : { re: 0, im: 1 / (2 * Math.PI * k) })
 
 export function eulerSetup(src, dc, terms, duty = 0.25) {
@@ -54,7 +50,6 @@ export function eulerSetup(src, dc, terms, duty = 0.25) {
   return { T, co, ks, K: Math.max(3, ...ks.map(Math.abs)), xv: xOf(d0, T) }
 }
 
-// هر جمله‌ی a_k e^{jkω₀t} یک مارپیچ سه‌بعدی (Re, Im, t) است؛ مجموع همه‌ی مارپیچ‌ها در صفحه‌ی Im = 0 می‌افتد
 export function helices(co, ts) {
   return [...co.entries()].filter(([, c]) => Math.hypot(c.re, c.im) > 1e-6).map(([k, c]) => ({
     k,

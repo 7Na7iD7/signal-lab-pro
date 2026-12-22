@@ -2,14 +2,12 @@ import CanvasTools from './CanvasTools.jsx'
 import { useEffect, useRef } from 'react'
 import { phasorChain, synthesize } from '../engine/fourier.js'
 import { useLab } from '../app/store.js'
-
 export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
   const ref = useRef(null)
   const theme = useLab(s => s.theme)
   const live = useRef({})
   const paused = useRef(false)
   live.current = { coefs, N, T, speed }
-
   useEffect(() => {
     const cv = ref.current
     let raf = 0
@@ -40,7 +38,6 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
       const t3 = g('--t3')
       const grid = g('--grid')
       const axis = g('--axis')
-
       const samples = []
       for (let i = 0; i < 64; i++) samples.push((i * per) / 64)
       const xs = synthesize(c, n, per, samples)
@@ -59,7 +56,6 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
       const cy = H / 2
       const waveX = cx + chainMax * sc + 36
       const waveW = W - waveX - 16
-
       ctx.strokeStyle = grid
       ctx.lineWidth = 1
       ctx.beginPath()
@@ -70,12 +66,10 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
       ctx.moveTo(cx - chainMax * sc - 10, cy)
       ctx.lineTo(cx + chainMax * sc + 10, cy)
       ctx.stroke()
-
       ctx.strokeStyle = grid
       for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.arc(cx, cy, (chainMax * sc * k) / 3, 0, 6.2832); ctx.stroke() }
       const pts = phasorChain(c, n, per, phase)
       const P = p => ({ X: cx + p.y * sc, Y: cy - p.x * sc })
-
       ctx.lineWidth = 1
       for (let i = 1; i < pts.length; i++) {
         const a = P(pts[i - 1])
@@ -114,7 +108,6 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
       ctx.shadowColor = amber; ctx.shadowBlur = 14; ctx.fillStyle = amber
       ctx.beginPath(); ctx.arc(tip.X, tip.Y, 5, 0, 6.2832); ctx.fill()
       ctx.shadowBlur = 0
-
       ctx.strokeStyle = amber
       ctx.setLineDash([4, 4])
       ctx.beginPath()
@@ -122,7 +115,6 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
       ctx.lineTo(waveX, tip.Y)
       ctx.stroke()
       ctx.setLineDash([])
-
       const span = Math.min(2 * per, per * 2)
       const trace = []
       const M = 220
@@ -143,9 +135,7 @@ export default function PhasorCanvas({ coefs, N, T, height = 320, speed = 1 }) {
     raf = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(raf)
   }, [theme])
-
   const boxRef = useRef(null)
-
   return (
     <div className="canvas-box" ref={boxRef} style={{ height }}>
       <canvas ref={ref} style={{ cursor: 'pointer' }} onClick={() => (paused.current = !paused.current)} />

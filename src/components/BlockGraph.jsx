@@ -3,7 +3,6 @@ import { layout } from '../engine/blockgraph.js'
 
 const SYM = { sum: 'Σ', mul: '×', div: '÷', pow: '^' }
 
-// رسم گراف بلوکی: خطوط عمود‌گوشه، فلش، علامت ± روی ورودی جمع‌کننده، متن همیشه وسط بلوک
 export default function BlockGraph({ g }) {
   const L = useMemo(() => layout(g.nodes), [g])
   const { pos, W, H } = L

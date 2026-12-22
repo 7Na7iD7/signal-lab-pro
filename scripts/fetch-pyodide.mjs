@@ -1,4 +1,3 @@
-// دانلود Pyodide + numpy/scipy/matplotlib در public/pyodide (یک‌بار با اینترنت اجرا کن)
 import { mkdir, writeFile } from 'node:fs/promises'
 const V = '0.26.4'
 const BASE = `https://cdn.jsdelivr.net/pyodide/v${V}/full/`

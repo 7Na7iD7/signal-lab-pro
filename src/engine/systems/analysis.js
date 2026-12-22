@@ -1,12 +1,10 @@
 import { pointsOf, makeInputs, maxDiff, TOL } from './discrete.js'
-
 export function analyze(system) {
   const dom = system.domain
   const pts = pointsOf(dom)
   const inputs = makeInputs(dom, 12345, 6)
   const shifts = dom === 'ct' ? [0.7, -1.3, 2.1] : [1, -2, 3]
   const res = {}
-
   let addWorst = { d: 0 }
   let addEvid = null
   for (let i = 0; i + 1 < inputs.length; i += 2) {
@@ -28,7 +26,6 @@ export function analyze(system) {
     diff: addWorst.d,
     evidence: { ...addEvid, labelA: 'T[x₁ + x₂]', labelB: 'y₁ + y₂' }
   }
-
   let homWorst = { d: 0 }
   let homEvid = null
   const kk = 2.5
@@ -49,9 +46,7 @@ export function analyze(system) {
     diff: homWorst.d,
     evidence: { ...homEvid, labelA: 'T[k·x]', labelB: 'k·y', k: kk }
   }
-
   res.linear = { ok: res.additive.ok && res.homogeneous.ok }
-
   let tiWorst = { d: 0 }
   let tiEvid = null
   for (let i = 0; i < 3; i++) {
@@ -73,14 +68,12 @@ export function analyze(system) {
     diff: tiWorst.d,
     evidence: { ...tiEvid, labelA: 'T[x(t − t₀)]', labelB: 'y(t − t₀)' }
   }
-
   const probes = dom === 'ct' ? [-3.1, -0.9, 0.7, 2.3, 4.2] : [-5, -2, 1, 3, 6]
   const bumpAround = t0 => (dom === 'ct' ? t => (t - t0) * Math.exp(-((t - t0) ** 2) / 4) : n => (n - t0) * Math.exp(-((n - t0) ** 2) / 4))
   const bumpFuture = t0 =>
     dom === 'ct'
       ? t => (t > t0 ? (t - t0) ** 3 * Math.exp(-(t - t0)) : 0)
       : n => (n > t0 ? (n - t0) * Math.exp(-(n - t0) / 3) : 0)
-
   let memWorst = 0
   let memEvid = null
   let causWorst = 0
@@ -114,7 +107,6 @@ export function analyze(system) {
   const memTol = 1e-5
   res.memoryless = { ok: memWorst < memTol, diff: memWorst, evidence: { ...memEvid, labelA: 'y', labelB: 'y با اغتشاش' } }
   res.causal = { ok: causWorst < 1e-4, diff: causWorst, evidence: { ...causEvid, labelA: 'y', labelB: 'y با اغتشاش آینده' } }
-
   const sup = (y, W) => {
     let m = 0
     if (dom === 'ct') {

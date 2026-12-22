@@ -1,5 +1,3 @@
-// آمار یک منحنی روی بازه‌ی دیده‌شده: کمینه، بیشینه، میانگین، RMS، مساحت ∫y و انرژی ∫y²
-// منحنی گسسته (stem/dots/impulse) جمع نمونه‌ها، منحنی پیوسته انتگرال ذوزنقه‌ای است
 export const isDiscrete = kind => kind === 'stem' || kind === 'dots' || kind === 'impulse'
 
 export function layerStats(L, lo, hi) {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 const VIEWS = [['iso', 'ایزو'], ['top', 'بالا'], ['front', 'جلو'], ['side', 'کنار']]
-// کلید → [برچسب، توضیح، اجرا]
+
 const MODES = {
   tour: ['پرواز', 'دوربین سینمایی با غبار ذره‌ای', (s, v) => s.setTour(v)],
   spin: ['چرخش', 'چرخش خودکار', (s, v) => s.setAutoRotate(v)],

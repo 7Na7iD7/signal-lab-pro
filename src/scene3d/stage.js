@@ -21,12 +21,12 @@ export function createStage(container, opts = {}) {
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200)
   camera.position.set(...(opts.camera || [10, 6, 12]))
   const controls = new OrbitControls(camera, renderer.domElement)
-  // نورپردازی استودیویی (PBR): بازتاب محیط روی سطح‌ها
+
   const pmrem = new THREE.PMREMGenerator(renderer)
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   scene.environmentIntensity = 0.55
   pmrem.dispose()
-  renderer.toneMapping = THREE.NeutralToneMapping // نگاشت رنگ سینمایی
+  renderer.toneMapping = THREE.NeutralToneMapping
   renderer.toneMappingExposure = 1.0
   controls.enableDamping = true
   controls.dampingFactor = 0.08
@@ -39,7 +39,7 @@ export function createStage(container, opts = {}) {
     controls.autoRotate = false
   })
   scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.95))
-  // کف شبکه‌ای (پیش‌فرض خاموش) و ژیزموی جهت‌یاب گوشه‌ی تصویر
+
   const grid = new THREE.GridHelper(20, 20, cssColor(container, 'axis'), cssColor(container, 'grid'))
   grid.material.transparent = true
   grid.material.opacity = 0.5
@@ -62,9 +62,9 @@ export function createStage(container, opts = {}) {
   const bg = () => {
     const on = bloomOn || anaOn, c = cssColor(container, 's0')
     scene.background = on ? c : null
-    scene.fog = on ? new THREE.FogExp2(c, 0.006) : null // محو شدن با عمق
+    scene.fog = on ? new THREE.FogExp2(c, 0.006) : null
   }
-  // غبار ذره‌ای محیط برای حس عمق
+
   const dust = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(Float32Array.from({ length: 1500 }, () => (Math.random() - 0.5) * 36), 3)), new THREE.PointsMaterial({ color: cssColor(container, 'hi'), size: 0.07, transparent: true, opacity: 0.5, depthWrite: false }))
   dust.visible = false
   scene.add(dust)
@@ -155,7 +155,7 @@ export function createStage(container, opts = {}) {
     if (wire) applyWire()
     if (shadows) scene.traverse(o => { if (o.isMesh && o !== floor) o.castShadow = true })
     draw()
-    // کیفیت تطبیقی: اگر کند بود، وضوح پیکسلی را کم کن
+
     slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 1)
     if (slow > 12 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); resize(); slow = 0 }
   }
@@ -195,7 +195,7 @@ export function createStage(container, opts = {}) {
       scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => (m.needsUpdate = true)) })
       dirty = true
     },
-    // درخشش (Bloom): روی زمینه‌ی کدر رندر می‌شود تا هاله روی صفحه‌ی شفاف لکه نیندازد
+
     async setBloom(on) {
       if (on && !composer) {
         const [a, b, c, d] = await Promise.all([
@@ -217,7 +217,7 @@ export function createStage(container, opts = {}) {
     setTour(on) { tourOn = on; controls.autoRotate = on; controls.autoRotateSpeed = on ? 2.4 : 0.8; if (on) dust.visible = true; dirty = true },
     setFov(v) { camera.fov = v; camera.updateProjectionMatrix(); dirty = true },
     setClip(v) { renderer.clippingPlanes = v == null ? [] : [new THREE.Plane(new THREE.Vector3(-1, 0, 0), v)]; dirty = true },
-    // سه‌بعدی واقعی با عینک سرخ‌آبی
+
     async setAnaglyph(on) {
       if (on && !ana) {
         const { AnaglyphEffect } = await import('three/examples/jsm/effects/AnaglyphEffect.js')
@@ -254,7 +254,7 @@ export function createStage(container, opts = {}) {
       renderer.domElement.remove()
     }
   }
-  setTimeout(() => api.setBloom(true), 0) // درخشش پیش‌فرض روشن
+  setTimeout(() => api.setBloom(true), 0)
   return api
 }
 

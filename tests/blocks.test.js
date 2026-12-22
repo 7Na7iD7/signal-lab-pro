@@ -21,7 +21,7 @@ describe('نمودار بلوکی', () => {
   it('پاسخ پله 1/(s+1) و مرتبه‌ی دوم بدون میرایی', () => {
     const ts = [0, 1, 2]
     stepSim([1], [1, 1], ts).forEach((y, i) => expect(y).toBeCloseTo(1 - Math.exp(-ts[i]), 5))
-    expect(stepSim([1], [1, 0, 1], [Math.PI])[0]).toBeCloseTo(2, 4) // 1 - cos(t)
+    expect(stepSim([1], [1, 0, 1], [Math.PI])[0]).toBeCloseTo(2, 4)
   })
   it('تحقق مستقیم و فرمت LaTeX', () => {
     expect(realization([2, 3], [2, 6, 4])).toEqual({ n: 2, a: [3, 2], b: [0, 1, 1.5] })

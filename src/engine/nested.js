@@ -1,4 +1,3 @@
-// ترکیب تودرتوی بلوک‌ها: * سری، + موازی، - تفاضل، fb(G,H) فیدبک منفی، fbp(G,H) فیدبک مثبت
 import { parse } from './expr.js'
 import { padd, pmul, parsePoly } from './blocks.js'
 
@@ -23,7 +22,6 @@ export function evalNested(src, blocks) {
   return { tf: ev(ast), ast }
 }
 
-// گراف بلوکی با یال برگشتی برای فیدبک (back: خروجی بلوک بازخورد → جمع‌کننده)
 export function nestedGraph(ast) {
   const nodes = [], add = (type, label, ins = [], extra = {}) => (nodes.push({ id: nodes.length, type, label, ins, ...extra }), nodes.length - 1)
   const X = add('in', 'u')

@@ -1,6 +1,6 @@
-/* ورودی استایل‌ها؛ هر بخش در styles/parts به ترتیب بارگذاری می‌شود */
 @import './parts/01.css';
 @import './parts/02.css';
 @import './parts/03.css';
 @import './parts/04.css';
 @import './parts/05.css';
+@import './parts/home.css';
