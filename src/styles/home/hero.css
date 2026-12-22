@@ -1,0 +1,24 @@
+.hm { max-width: 1200px; margin: 0 auto; padding: 32px 20px 96px; }
+.hm-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; min-height: 68vh; }
+.hm-hero h2 { margin: 0; font-size: clamp(30px, 4.2vw, 52px); font-weight: 900; line-height: 1.35; text-wrap: balance; }
+.hm-hero p { margin: 18px 0 28px; color: var(--t2); font-size: 17px; }
+.hm .btn.primary { padding: 12px 28px; font-size: 15px; color: var(--s1); }
+
+.scope { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 20px;
+  background: radial-gradient(120% 90% at 20% 30%, color-mix(in srgb, var(--hi) 12%, var(--s1)), var(--s1));
+  box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--hi) 65%, transparent); }
+.scope svg { display: block; width: 100%; height: auto; direction: ltr; fill: none; }
+.scope .axis { stroke: var(--grid); }
+.scope g circle { stroke: var(--strong); opacity: .6; }
+.scope line { stroke: var(--txt); stroke-width: 1.5; }
+.scope .link { stroke: var(--amber); stroke-dasharray: 3 5; }
+.scope .wave { stroke: var(--hi); stroke-width: 3; stroke-linejoin: round; }
+.scope .dot { fill: var(--amber); }
+.scope-bar { display: flex; align-items: end; gap: 16px; margin-top: 8px; }
+.scope-bar button { min-width: 72px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--s2); }
+.scope-bar label { flex: 1; }
+.scope input { width: 100%; direction: ltr; accent-color: var(--hi); }
+.scope output { color: var(--hi); font-weight: 800; }
+.scope figcaption { margin-top: 8px; color: var(--t3); font-size: 13px; }
+
+@media (max-width: 860px) { .hm-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; } }

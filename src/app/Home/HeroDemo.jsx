@@ -1,29 +1,35 @@
 import { useState } from 'react'
-
-const W = 600
-const H = 240
-const path = f => Array.from({ length: 301 }, (_, i) => `${i ? 'L' : 'M'}${i * 2},${(H / 2 - 85 * f(i / 150)).toFixed(1)}`).join('')
-const square = t => (Math.sin(2 * Math.PI * t) >= 0 ? 1 : -1)
-const series = n => t => {
-  let sum = 0
-  for (let k = 1; k <= n; k += 2) sum += Math.sin(2 * Math.PI * k * t) / k
-  return (4 / Math.PI) * sum
-}
+import useClock from './useClock.js'
+import { circles, trace, CY, START } from './epicycles.js'
 
 export default function HeroDemo() {
   const [n, setN] = useState(5)
+  const [play, setPlay] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const t = useClock(play)
+  const list = circles(t, n)
+  const tip = list[list.length - 1]
   return (
-    <figure className="demo">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`تقریب موج مربعی تا هارمونیک ${n}`}>
-        <path className="axis" d={`M0,${H / 2}H${W}`} />
-        <path className="ref" d={path(square)} />
-        <path className="sum" d={path(series(n))} />
+    <figure className="scope">
+      <svg viewBox="0 0 660 280" role="img" aria-label={`ساخت موج مربعی با بردارهای چرخان تا هارمونیک ${n}`}>
+        <path className="axis" d={`M0,${CY}H660M${START},0V280`} />
+        {list.map(c => (
+          <g key={c.k}>
+            <circle cx={c.x} cy={c.y} r={c.r} />
+            <line x1={c.x} y1={c.y} x2={c.x2} y2={c.y2} />
+          </g>
+        ))}
+        <path className="link" d={`M${tip.x2},${tip.y2}L${START},${tip.y2}`} />
+        <path className="wave" d={trace(t, n)} />
+        <circle className="dot" cx={START} cy={tip.y2} r="5" />
       </svg>
-      <label>
-        <span>بالاترین هارمونیک: <output>{n.toLocaleString('fa-IR')}</output></span>
-        <input type="range" min="1" max="39" step="2" value={n} onChange={e => setN(+e.target.value)} />
-      </label>
-      <figcaption>هرچه هارمونیک‌ها بیشتر شوند، موج به مربع نزدیک‌تر می‌شود، اما جهش کنار لبه‌ها باقی می‌ماند.</figcaption>
+      <div className="scope-bar">
+        <button onClick={() => setPlay(p => !p)}>{play ? 'توقف' : 'پخش'}</button>
+        <label>
+          <span>بالاترین هارمونیک: <output>{n.toLocaleString('fa-IR')}</output></span>
+          <input type="range" min="1" max="39" step="2" value={n} onChange={e => setN(+e.target.value)} />
+        </label>
+      </div>
+      <figcaption>هر دایره یک هارمونیک است. تعدادشان را زیاد کنید تا موج به مربع نزدیک شود؛ جهش کنار لبه‌ها باقی می‌ماند.</figcaption>
     </figure>
   )
 }

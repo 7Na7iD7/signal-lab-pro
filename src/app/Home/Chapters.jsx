@@ -17,21 +17,27 @@ export default function Chapters() {
     <>
       <section className="hm-sec">
         <h2>همراه جزوه</h2>
-        <table className="hm-map">
-          <tbody>
-            {MAP.map(m => (
-              <tr key={m.n}>
-                <th scope="row">{m.t}<small>{m.p}</small></th>
-                <td>{m.labs.map(([id, l]) => <button key={id} onClick={() => open(id)}>{l}</button>)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ol className="hm-map">
+          {MAP.map(m => (
+            <li key={m.n}>
+              <span className="num">{m.n}</span>
+              <div><h3>{m.t}</h3><small>{m.p}</small></div>
+              <div className="chips">
+                {m.labs.map(([id, l]) => <button key={id} onClick={() => open(id)}>{l}</button>)}
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
       <section className="hm-sec">
         <h2>یک مثال آماده را اجرا کنید</h2>
         <div className="hm-quick">
-          {QUICK.map(x => <button key={x.q} onClick={() => run(x.q)}>{x.t}</button>)}
+          {[...new Set(QUICK.map(x => x.c))].map(c => (
+            <div key={c}>
+              <h3>{c}</h3>
+              {QUICK.filter(x => x.c === c).map(x => <button key={x.q} onClick={() => run(x.q)}>{x.t}</button>)}
+            </div>
+          ))}
         </div>
       </section>
     </>

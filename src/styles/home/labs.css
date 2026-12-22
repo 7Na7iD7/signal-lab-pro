@@ -1,0 +1,15 @@
+.hm-sec { margin-top: 96px; }
+.hm-sec h2 { margin: 0 0 24px; font-size: 28px; font-weight: 850; }
+.hm-labs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hm-labs li:first-child { grid-area: span 2 / span 2; }
+.hm-labs button { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 20px;
+  text-align: start; border: 1px solid var(--line); border-radius: 16px; background: var(--s1); transition: border-color .2s; }
+.hm-labs button:hover { border-color: var(--hi); }
+.hm-labs svg { width: 100%; height: 44px; direction: ltr; fill: none; stroke: var(--hi); stroke-width: 2; stroke-linejoin: round; }
+.hm-labs li:first-child svg { flex: 1; min-height: 120px; }
+.hm-labs b { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.hm-labs li:first-child b { font-size: 22px; }
+.hm-labs span { color: var(--t3); font-size: 13px; }
+
+@media (max-width: 900px) { .hm-labs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hm-sec { margin-top: 56px; } }
+@media (max-width: 480px) { .hm-labs { grid-template-columns: minmax(0, 1fr); } .hm-labs li:first-child { grid-area: auto; } }
