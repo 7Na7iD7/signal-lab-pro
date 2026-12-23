@@ -1,76 +1,108 @@
-# آزمایشگاه سیگنال و سیستم (Signal Lab Pro)
+<div align="center">
 
-پروژه‌ی درس سیگنال و سیستم: یک آزمایشگاه تعاملی فارسی و راست‌به‌چپ که تمام سرفصل‌های جزوه را زنده و قابل لمس می‌کند.
+```text
+      ╭─╮         ╭─╮         ╭─╮         ╭─╮
+     ╱   ╲       ╱   ╲       ╱   ╲       ╱   ╲
+────╱─────╲─────╱─────╲─────╱─────╲─────╱─────╲────
+           ╲   ╱       ╲   ╱       ╲   ╱       ╲
+            ╰─╯         ╰─╯         ╰─╯         ╰─
+```
 
-## بخش‌ها
+# `S I G N A L · L A B · P R O`
 
-| بخش | چه می‌کند |
-| --- | --- |
-| سیگنال‌ها | ساخت u، پالس، ضربه، نمایی، سینوسی، شیب، نمایی مختلط و عبارت دلخواه؛ جابه‌جایی، وارونگی و مقیاس زمان؛ انرژی، توان، تناوب، زوج و فرد؛ نمونه‌برداری و پدیده‌ی همپوشانی؛ مارپیچ سه‌بعدی e^(st) |
-| سیستم‌ها | آزمون عددی خطی بودن، تغییرناپذیری با زمان، حافظه، علیت و پایداری با مثال نقض روی نمودار؛ ترکیب سری و موازی؛ رابطه‌ی دلخواه |
-| کانولوشن | وارونه‌سازی و لغزاندن گام‌به‌گام برای حالت گسسته و پیوسته؛ مثال‌های جزوه با فرمول بسته و نواحی هم‌پوشانی؛ رویه‌ی سه‌بعدی حاصل‌ضرب |
-| سری فوریه | ضرایب مختلط، جمع جزئی، پدیده‌ی گیبس، پارسوال، عبور از سیستم LTI با H(jω) و شنیدن موج با WebAudio، فازورهای چرخان و نمای سه‌بعدی |
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2800&pause=900&color=14B8A6&center=true&vCenter=true&width=620&lines=y(t)+%3D+x(t)+*+h(t);Slide+it.+Transform+it.+Hear+it.;Signals+and+Systems%2C+live+in+your+browser" alt="Typing animation"/>
 
-دستیار فارسی با `Ctrl + K` باز می‌شود. مثال: «موج مربعی با ۱۵ هارمونیک را از فیلتر پایین‌گذر عبور بده و بشنو».
+![React](https://img.shields.io/badge/REACT_18-0F172A?style=for-the-badge&logo=react&logoColor=14B8A6)
+![Three.js](https://img.shields.io/badge/THREE.JS-0F172A?style=for-the-badge&logo=threedotjs&logoColor=14B8A6)
+![Pyodide](https://img.shields.io/badge/PYODIDE-0F172A?style=for-the-badge&logo=python&logoColor=14B8A6)
+![Vite](https://img.shields.io/badge/VITE_5-0F172A?style=for-the-badge&logo=vite&logoColor=14B8A6)
 
-## اجرا
+**A Persian, right-to-left laboratory for Signals and Systems**
+
+</div>
+
+> [!TIP]
+> Press `Ctrl + K` inside the app and describe what you want to see in plain Persian.
+
+## ◆ Signal Flow
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0F172A", "primaryTextColor": "#5EEAD4", "primaryBorderColor": "#14B8A6", "lineColor": "#F59E0B"}}}%%
+flowchart LR
+    X([x of t]) --> S[Signals] --> Y[Systems] --> C[Convolution] --> F[Fourier] --> O([y of t])
+```
+
+## ◆ The Bench
+
+| CH | Domain | Lab | What you can do |
+|:---:|---|---|---|
+| `01` | Time | **Signals** | Build, shift, scale and measure signals |
+| `02` | Time | **Convolution** | Flip and slide step by step, with a 3D surface |
+| `03` | Time | **Convolution Properties** | Verify commutativity and distributivity |
+| `04` | Frequency | **Fourier Series** | Harmonics, Gibbs, Parseval, filters and audio |
+| `05` | Frequency | **Fourier Transform** | Spectra, sampling, aliasing, ADC and Euler |
+| `06` | System | **System Properties** | Linearity, time invariance, causality and stability |
+| `07` | System | **Block Diagrams** | Series, parallel, feedback and poles |
+| `08` | System | **Physical Systems** | RC circuits, resistor and spring |
+| `09` | Code | **Python** | NumPy, SciPy and MATLAB-like plots |
+
+## ◆ Power On
 
 ```bash
 npm install
 npm run dev
-npm test
-npm run build
-npm run single
 ```
 
-`npm run single` یک فایل HTML مستقل در پوشه‌ی `dist-single` می‌سازد.
+| Command | Output |
+|---|---|
+| `npm run build` | Production build in `dist` |
+| `npm run preview` | Local preview of the build |
+| `npm run single` | Standalone HTML in `dist-single` |
+| `npm run pyodide` | Local Pyodide copy for the next build |
+| `npm test` | 96 unit tests |
+| `npm run e2e` | Browser tests |
 
-## تست
+Requires **Node.js 18+**. Before the first browser test run `npx playwright install chromium`.
 
-۹۶ تست روی هسته‌ی ریاضی نوشته شده و مثال‌های خود جزوه را بررسی می‌کند: دسته‌بندی سیستم‌ها (مثل y = 2x(t−1) + 1)، کانولوشن گسسته و پیوسته با فرمول بسته، ضرایب فوریه‌ی مثال‌ها، پارسوال، گیبس (حدود ۹٪).
+> [!NOTE]
+> Without a local Pyodide copy, the Python lab downloads about 30 MB from a CDN on first use.
 
-## ساختار
+## ◆ Inside the Box
 
-- `src/engine` هسته‌ی ریاضی خالص (تحلیلگر عبارت، سیگنال‌ها، سیستم‌ها، کانولوشن، فوریه، DFT، صدا، دستیار)
-- `src/features` آزمایشگاه‌ها (هر کدام یک پوشه)
-- `src/scene3d` صحنه‌های سه‌بعدی با three.js
-- `src/components` نمودار Canvas و اجزای رابط
+<details>
+<summary><b>Project map</b></summary>
+<br>
 
-## استقرار روی Vercel
-
-تنظیمات در `vercel.json` آماده است (Vite، دستور `npm run build`، خروجی `dist`).
-
-روش اول، از طریق GitHub:
-
-1. پروژه را در یک مخزن GitHub بگذار:
-   ```bash
-   git init
-   git add .
-   git commit -m "signal lab"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/signal-lab-pro.git
-   git push -u origin main
-   ```
-2. در vercel.com گزینه‌ی Add New → Project را بزن و مخزن را انتخاب کن.
-3. همه‌چیز خودکار تشخیص داده می‌شود؛ روی Deploy بزن.
-
-روش دوم، با خط فرمان:
-
-```bash
-npm i -g vercel
-vercel
-vercel --prod
+```text
+src/
+├── app/         shell, navigation, home, store, guide
+├── features/    one folder per lab
+├── components/  plots, phasors, block graphs, UI
+├── scene3d/     Three.js stage and 3D scenes
+├── engine/      math core, parser, assistant
+└── styles/      tokens and stylesheets
 ```
 
-فونت وزیرمتن داخل خروجی ساخته‌شده جاسازی می‌شود و به اینترنت یا CDN نیاز ندارد.
+Details are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## تب کد Python
+</details>
 
-تب ششم یک ویرایشگر با دکمه‌ی اجرا (Ctrl+Enter) است که Python واقعی را با Pyodide داخل مرورگر اجرا می‌کند (numpy، scipy، matplotlib).
-ماژول `lab` با API شبیه متلب نمودار دوبعدی و سه‌بعدی تعاملی می‌کشد: `plot`، `stem`، `subplot`، `plot3`، `scatter3`، `surf`، `mesh`.
-نمودارهای matplotlib به‌صورت تصویر نمایش داده می‌شوند. دکمه‌ی توقف اجرای طولانی را قطع می‌کند.
+<details>
+<summary><b>Deploy to Vercel</b></summary>
+<br>
 
-- بار اول حدود ۳۰ مگابایت از CDN دانلود می‌شود، پس به اینترنت نیاز دارد (روی Vercel مشکلی نیست).
-- در نسخه‌ی تک‌فایل داخل Artifact شبکه بسته است و این تب اجرا نمی‌شود.
-- آفلاین کامل: یک بار `npm run pyodide` (نیاز به اینترنت) و سپس `npm run build`؛ تب کد خودکار از `/pyodide/` استفاده می‌کند و در صورت نبودنش به CDN برمی‌گردد. (`window.__PYODIDE_URL__` هنوز اولویت دارد.)
-- تست مرورگری: `npx playwright install chromium && npm run e2e`.
+Import the repository in Vercel and press **Deploy**. The settings are already in `vercel.json`.
+
+</details>
+
+---
+
+<div align="center">
+
+```text
+──────────────────────┤ END OF SIGNAL ├──────────────────────
+```
+
+[![GitHub](https://img.shields.io/badge/GitHub-7Na7iD7-14B8A6?style=for-the-badge&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/7Na7iD7)
+
+</div>
