@@ -1,108 +1,272 @@
 <div align="center">
 
 ```text
-      ╭─╮         ╭─╮         ╭─╮         ╭─╮
-     ╱   ╲       ╱   ╲       ╱   ╲       ╱   ╲
-────╱─────╲─────╱─────╲─────╱─────╲─────╱─────╲────
-           ╲   ╱       ╲   ╱       ╲   ╱       ╲
-            ╰─╯         ╰─╯         ╰─╯         ╰─
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠤⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡼⠁⠀⠀⢳⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠁⠀⠀⠀⠀⢧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠇⠀⠀⠀⠀⠀⠘⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⣠⠤⠖⠒⠋⠉⠓⠒⠲⡼⠀⠀⠀⠀⠀⠀⠀⢹⠀⠀⠀⠀⠀⠀⠀⢀⣀⣠⠤⠴⠒⠒⠋⠉⠓⠒⢦⣄⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢀⣠⠤⠤⠴⣞⡉⠀⠀⠈⠉⠳⢤⣀⠀⠀⠀⣀⣤⠇⢀⡞⠉⠙⢦⠀⠀⠈⣗⣒⣲⠶⠶⠾⠭⣍⣀⠀⠀⠀⠀⠀⠀⣀⡴⠚⠉⠀⠀⣠⠭⠷⠤⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢀⡈⠉⠙⠲⣄⠀⠀⠀⠙⢦⣀⣀⣀⡤⠖⠚⠓⢶⣋⠁⡼⢀⡏⠀⠀⠀⠈⢧⠀⠀⢹⠀⠀⠀⠀⠀⠀⣀⡼⠓⠒⢲⣤⡴⠋⠁⠀⠀⢀⡴⠋⠁⢀⡴⠚⢉⠙⢦⠤⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠉⠳⣄⠀⠈⠳⣄⠀⣠⠴⢯⡁⠈⠳⣄⠀⠀⠀⠈⢳⠇⡞⠀⠀⠀⠀⠀⠈⣇⠀⠈⡇⠀⠀⠀⣠⠞⠁⠀⢀⡖⢋⡤⠭⣷⣀⣠⠖⠋⠀⢀⡴⠋⣠⠞⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠹⣄⠀⠈⢧⡀⠀⣨⣟⣛⠲⡄⠹⣄⠀⠈⢧⡀⠀⠀⡼⡼⠁⠀⠀⠀⠀⠀⠀⠸⡄⠀⢹⠀⣠⠞⠁⠀⠀⣰⠋⣰⣿⡚⠓⢮⡻⣦⣀⣠⠖⠋⢀⡼⢡⠞⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠲⣄⠈⠳⣄⠀⢉⣿⢟⡥⠬⢷⣝⣆⠘⣆⠀⠀⢳⡀⢰⢳⠃⠀⠀⠀⠀⠀⠀⠀⠀⢳⠀⠈⣏⠁⠀⠀⠀⣴⡧⠼⢯⡀⠉⢳⡀⠳⡝⣷⣦⠤⠞⢉⡴⣻⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⣐⢦⡈⠳⣄⣈⣽⡿⣱⠋⢀⡴⠚⠉⠙⠲⣜⣆⣀⣀⣙⣞⡏⠀⠀⠀⠀⠀⢀⣀⣀⣀⣈⣧⡀⣸⡴⠚⠉⠛⠧⣄⠀⠀⠙⣆⠀⠙⣆⠙⢮⠻⣝⣚⣭⡾⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⣬⣧⣙⠲⠴⣺⢏⡞⠁⡴⠋⠀⠀⣠⠴⠋⠉⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠉⠉⠀⠀⠀⠀⠀⠉⠓⢦⡀⠀⠀⠀⠈⢧⡀⠀⠈⢳⡀⠈⢳⡬⠗⠚⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠉⣉⡿⠯⢭⣵⡋⣠⠞⠁⠀⣠⠞⠁⠀⠀⠀⠀⠀⠀⣀⣀⡤⠤⠤⠤⠤⣄⣀⡀⠀⠀⠀⠀⠀⠀⠀⠉⠳⣄⠀⣀⣠⠽⠦⣤⡞⠉⠉⠉⠓⢦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠉⠁⠀⠀⣀⡤⠟⠓⠒⠒⠚⠳⠤⢤⣀⣀⣠⠴⠚⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠉⢓⣲⡤⠤⠖⠒⠒⠒⠒⠺⢯⣁⠀⠀⠀⠀⠉⠳⢤⡀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⣠⠴⠋⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠓⠒⠒⠦⠤⠤⠤⠤⠴⠒⠒⠚⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠦⣄⠀⠀⠀⠀⠙⠦⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠲⠤⣄⣀⡤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+
+███████╗██╗ ██████╗ ███╗   ██╗ █████╗ ██╗         ██╗      █████╗ ██████╗
+██╔════╝██║██╔════╝ ████╗  ██║██╔══██╗██║         ██║     ██╔══██╗██╔══██╗
+███████╗██║██║  ███╗██╔██╗ ██║███████║██║         ██║     ███████║██████╔╝
+╚════██║██║██║   ██║██║╚██╗██║██╔══██║██║         ██║     ██╔══██║██╔══██╗
+███████║██║╚██████╔╝██║ ╚████║██║  ██║███████╗    ███████╗██║  ██║██████╔╝
+╚══════╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝    ╚══════╝╚═╝  ╚═╝╚═════╝
+                     ██████╗ ██████╗  ██████╗
+                     ██╔══██╗██╔══██╗██╔═══██╗
+                     ██████╔╝██████╔╝██║   ██║
+                     ██╔═══╝ ██╔══██╗██║   ██║
+                     ██║     ██║  ██║╚██████╔╝
+                     ╚═╝     ╚═╝  ╚═╝ ╚═════╝
+
+                   ░▒▓█  x(t) ∗ h(t) = y(t)  █▓▒░
+▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▁▂▃▄
 ```
 
-# `S I G N A L · L A B · P R O`
+# ⚡ Signal Lab Pro
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2800&pause=900&color=14B8A6&center=true&vCenter=true&width=620&lines=y(t)+%3D+x(t)+*+h(t);Slide+it.+Transform+it.+Hear+it.;Signals+and+Systems%2C+live+in+your+browser" alt="Typing animation"/>
+<h3>هر موج را باز کن. ببین از چه ساخته شده.</h3>
 
-![React](https://img.shields.io/badge/REACT_18-0F172A?style=for-the-badge&logo=react&logoColor=14B8A6)
-![Three.js](https://img.shields.io/badge/THREE.JS-0F172A?style=for-the-badge&logo=threedotjs&logoColor=14B8A6)
-![Pyodide](https://img.shields.io/badge/PYODIDE-0F172A?style=for-the-badge&logo=python&logoColor=14B8A6)
-![Vite](https://img.shields.io/badge/VITE_5-0F172A?style=for-the-badge&logo=vite&logoColor=14B8A6)
+**Don’t just solve the signal. Watch it move.**<br>
+An interactive Signals and Systems laboratory that runs in your browser.
 
-**A Persian, right-to-left laboratory for Signals and Systems**
+`React 18` · `Vite 5` · `Three.js` · `Pyodide` · `96 unit tests`
+
+<table>
+<tr>
+<td align="center"><a href="#-power-on">🚀<br><b>Launch</b></a></td>
+<td align="center"><a href="#️-the-bench">🎛️<br><b>Labs</b></a></td>
+<td align="center"><a href="#-signal-path">🧬<br><b>Architecture</b></a></td>
+<td align="center"><a href="#️-calibration">⚙️<br><b>Setup</b></a></td>
+<td align="center"><a href="#-quality-check">🧪<br><b>Tests</b></a></td>
+</tr>
+</table>
 
 </div>
 
 > [!TIP]
-> Press `Ctrl + K` inside the app and describe what you want to see in plain Persian.
+> Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>) and describe what you want to see, **in plain Persian**.
 
-## ◆ Signal Flow
+---
+
+## 🎛️ The Bench
+
+The interface is **Persian and right-to-left**, with light and dark themes.
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0F172A", "primaryTextColor": "#5EEAD4", "primaryBorderColor": "#14B8A6", "lineColor": "#F59E0B"}}}%%
 flowchart LR
-    X([x of t]) --> S[Signals] --> Y[Systems] --> C[Convolution] --> F[Fourier] --> O([y of t])
+    S["📈 Signal x"]:::a --> Y["⚙️ System h"]:::b --> C["🔁 x ∗ h"]:::c --> F["🌊 Fourier"]:::d --> O["👁️ See and hear"]:::a
+    classDef a fill:#ffc15a,stroke:#ffc15a,color:#1a1204
+    classDef b fill:#46b4ff,stroke:#46b4ff,color:#04121f
+    classDef c fill:#5ee08f,stroke:#5ee08f,color:#04180c
+    classDef d fill:#a68bff,stroke:#a68bff,color:#12082b
 ```
 
-## ◆ The Bench
+### 🟡 Time domain
+<table>
+<tr>
+<td width="50%" valign="top">
 
-| CH | Domain | Lab | What you can do |
-|:---:|---|---|---|
-| `01` | Time | **Signals** | Build, shift, scale and measure signals |
-| `02` | Time | **Convolution** | Flip and slide step by step, with a 3D surface |
-| `03` | Time | **Convolution Properties** | Verify commutativity and distributivity |
-| `04` | Frequency | **Fourier Series** | Harmonics, Gibbs, Parseval, filters and audio |
-| `05` | Frequency | **Fourier Transform** | Spectra, sampling, aliasing, ADC and Euler |
-| `06` | System | **System Properties** | Linearity, time invariance, causality and stability |
-| `07` | System | **Block Diagrams** | Series, parallel, feedback and poles |
-| `08` | System | **Physical Systems** | RC circuits, resistor and spring |
-| `09` | Code | **Python** | NumPy, SciPy and MATLAB-like plots |
+### 📈 Signals
+Step, pulse, impulse, exponential, sinusoid and custom expressions, with shifting, scaling, energy, power and periodicity
 
-## ◆ Power On
+`x(t)` `x[n]`
 
-```bash
-npm install
-npm run dev
-```
+</td>
+<td width="50%" valign="top">
 
-| Command | Output |
-|---|---|
-| `npm run build` | Production build in `dist` |
-| `npm run preview` | Local preview of the build |
-| `npm run single` | Standalone HTML in `dist-single` |
-| `npm run pyodide` | Local Pyodide copy for the next build |
-| `npm test` | 96 unit tests |
-| `npm run e2e` | Browser tests |
+### ⚙️ Systems
+Numerical tests for linearity, time invariance, memory, causality and stability, with counterexamples on the plot
 
-Requires **Node.js 18+**. Before the first browser test run `npx playwright install chromium`.
+`y = T{x}`
 
-> [!NOTE]
-> Without a local Pyodide copy, the Python lab downloads about 30 MB from a CDN on first use.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-## ◆ Inside the Box
+### 🔁 Convolution
+Step-by-step flip and slide in discrete and continuous time, with a 3D product surface
+
+`x[k]·h[n−k]`
+
+</td>
+<td width="50%" valign="top">
+
+### 🧮 Convolution Properties
+Check commutativity and distributivity on your own sequences
+
+`x∗h = h∗x`
+
+</td>
+</tr>
+</table>
+
+### 🟣 Frequency domain
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🌊 Fourier Series
+Harmonics, spectrum, Gibbs phenomenon, Parseval, LTI filtering and audio playback
+
+`aₖ`
+
+</td>
+<td width="50%" valign="top">
+
+### 📡 Fourier Transform
+Spectra, LTI response, sampling and aliasing, ADC and Euler views
+
+`X(jω)`
+
+</td>
+</tr>
+</table>
+
+### 🟢 Build and experiment
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🧩 Block Diagrams
+Series, parallel and feedback connections with transfer function, poles, step response and direct form
+
+`H(s)`
+
+</td>
+<td width="50%" valign="top">
+
+### 🔌 Physical Systems
+RC integrator and differentiator, resistor and spring models with schematics and 3D sweeps
+
+`RC`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🐍 Python Lab
+Real Python with NumPy, SciPy and Matplotlib in the browser, plus MATLAB-like 2D and 3D plotting
+
+`NumPy` `SciPy`
+
+</td>
+</tr>
+</table>
 
 <details>
-<summary><b>Project map</b></summary>
-<br>
+<summary><b>📐 The math on the bench</b></summary>
 
-```text
-src/
-├── app/         shell, navigation, home, store, guide
-├── features/    one folder per lab
-├── components/  plots, phasors, block graphs, UI
-├── scene3d/     Three.js stage and 3D scenes
-├── engine/      math core, parser, assistant
-└── styles/      tokens and stylesheets
-```
+$$y(t)=\int_{-\infty}^{\infty} x(\tau)\,h(t-\tau)\,d\tau \qquad X(j\omega)=\int_{-\infty}^{\infty} x(t)\,e^{-j\omega t}\,dt$$
 
-Details are in [ARCHITECTURE.md](ARCHITECTURE.md).
-
-</details>
-
-<details>
-<summary><b>Deploy to Vercel</b></summary>
-<br>
-
-Import the repository in Vercel and press **Deploy**. The settings are already in `vercel.json`.
+$$x(t)=\sum_{k=-\infty}^{\infty} a_k\,e^{jk\omega_0 t}$$
 
 </details>
 
 ---
 
-<div align="center">
+## 🧬 Signal Path
 
-```text
-──────────────────────┤ END OF SIGNAL ├──────────────────────
+```mermaid
+flowchart LR
+    APP([App shell]) ==> LAB([Feature labs])
+    LAB --> UI[Components]
+    LAB --> S3D[3D scenes]
+    LAB ==> ENG{{Math engine}}
+    UI --> ENG
+    S3D --> ENG
+    classDef core fill:#ffc15a,stroke:#ffc15a,color:#1a1204
+    classDef node fill:#10151b,stroke:#46b4ff,color:#eef2f6
+    class ENG core
+    class APP,LAB,UI,S3D node
 ```
 
-[![GitHub](https://img.shields.io/badge/GitHub-7Na7iD7-14B8A6?style=for-the-badge&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/7Na7iD7)
+The math engine has no React or DOM UI dependency. See [ARCHITECTURE.md](ARCHITECTURE.md) for the conventions.
+
+<details>
+<summary><b>📂 Project map</b></summary>
+
+```text
+src/
+├── app/         shell, navigation, home page, global store, guide
+├── features/    one folder per lab
+├── components/  2D plots, phasors, block graphs, UI
+├── scene3d/     shared Three.js stage and 3D scenes
+├── engine/      pure math, expression parser, assistant, Python client
+└── styles/      design tokens and stylesheets
+tests/           unit tests
+e2e/             browser tests
+```
+
+</details>
+
+---
+
+## 🚀 Power On
+
+You need **Node.js 18 or newer**.
+
+```bash
+git clone <repository-url>
+cd signal-lab-pro
+npm install
+npm run dev
+```
+
+Open the address printed by Vite, usually http://localhost:5173
+
+| Command | Result |
+|:--|:--|
+| `npm run build` | Production build |
+| `npm run preview` | Preview the production build |
+| `npm run single` | Standalone HTML build in `dist-single` |
+
+**▲ Deploy on Vercel:** import the repository and press **Deploy**. The settings are already in `vercel.json`.
+
+---
+
+## ⚙️ Calibration
+
+| Option | Purpose |
+|:--|:--|
+| `npm run pyodide` | Downloads Pyodide so the Python lab can be served locally after the next build |
+| `window.__PYODIDE_URL__` | Overrides the Pyodide location |
+
+> [!IMPORTANT]
+> Without a local copy, the Python lab downloads about 30 MB from a CDN on first use. It does not run where network access is blocked.
+
+---
+
+## 🧪 Quality Check
+
+```bash
+npm test                          # 96 unit tests: math engine, block algebra, transforms, course examples
+npx playwright install chromium   # once
+npm run e2e                       # browser tests
+```
+
+---
+
+<div align="center">
+
+**Built with 💙 for students of Signals and Systems**
+
+**GitHub:** [@7Na7iD7](https://github.com/7Na7iD7)
+
+⭐ *If this lab made a signal click for you, leave a star.*
 
 </div>
