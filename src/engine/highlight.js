@@ -1,10 +1,62 @@
-const KEYWORDS = new Set(['and', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'False', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'None', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'True', 'try', 'while', 'with', 'yield'])
-const BUILTIN = new Set(['print', 'range', 'len', 'sum', 'min', 'max', 'abs', 'enumerate', 'zip', 'list', 'dict', 'float', 'int', 'str', 'map', 'sorted'])
+const KEYWORDS = new Set([
+  'and',
+  'as',
+  'assert',
+  'break',
+  'class',
+  'continue',
+  'def',
+  'del',
+  'elif',
+  'else',
+  'except',
+  'False',
+  'finally',
+  'for',
+  'from',
+  'global',
+  'if',
+  'import',
+  'in',
+  'is',
+  'lambda',
+  'None',
+  'nonlocal',
+  'not',
+  'or',
+  'pass',
+  'raise',
+  'return',
+  'True',
+  'try',
+  'while',
+  'with',
+  'yield'
+])
+const BUILTIN = new Set([
+  'print',
+  'range',
+  'len',
+  'sum',
+  'min',
+  'max',
+  'abs',
+  'enumerate',
+  'zip',
+  'list',
+  'dict',
+  'float',
+  'int',
+  'str',
+  'map',
+  'sorted'
+])
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 export function highlight(code) {
-  const re = /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+\.?\d*(?:[eE][+-]?\d+)?\b)|([A-Za-z_]\w*)/g
+  const re =
+    /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+\.?\d*(?:[eE][+-]?\d+)?\b)|([A-Za-z_]\w*)/g
   let out = ''
   let last = 0
   let m

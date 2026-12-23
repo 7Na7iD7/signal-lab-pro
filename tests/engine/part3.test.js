@@ -1,5 +1,16 @@
 import { describe, it, expect } from 'vitest'
-import { WAVES, buildWave, coefficients, coefAt, synthesize, powerParseval, timePower, gibbsOvershoot, applyFilter, filterResponse } from '../../src/engine/fourier.js'
+import {
+  WAVES,
+  buildWave,
+  coefficients,
+  coefAt,
+  synthesize,
+  powerParseval,
+  timePower,
+  gibbsOvershoot,
+  applyFilter,
+  filterResponse
+} from '../../src/engine/fourier.js'
 
 describe('Fourier series', () => {
   const coefOf = (id, T = 1, params = {}) => {
@@ -26,7 +37,11 @@ describe('Fourier series', () => {
     expect(w.T).toBe(0.5)
   })
   it('square wave and pulse train agree with closed forms', () => {
-    for (const [id, params] of [['square', {}], ['pulse', { d: 0.3 }], ['pulse', { d: 0.5 }]]) {
+    for (const [id, params] of [
+      ['square', {}],
+      ['pulse', { d: 0.3 }],
+      ['pulse', { d: 0.5 }]
+    ]) {
       const { c, w } = coefOf(id, 2, params)
       for (let k = -9; k <= 9; k++) {
         const e = w.wave.exact(k, w.T, w.params)

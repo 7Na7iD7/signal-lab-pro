@@ -1,0 +1,140 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.ch .sub {
+  color: var(--t3);
+  font-size: 12px;
+  margin-inline-start: auto;
+}
+.cb {
+  padding: 14px 16px;
+}
+.cb.tight {
+  padding: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mt {
+  margin-top: 10px;
+}
+.muted {
+  color: var(--t3);
+}
+.small {
+  font-size: 12px;
+}
+.lt {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.math {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font:
+    500 14px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.formula {
+  direction: ltr;
+  text-align: left;
+  font:
+    600 15px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  color: var(--hi);
+  padding: 8px 12px;
+  background: var(--s0);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.lab > :not(.side) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.lab {
+  display: grid;
+  padding: 14px 20px 28px;
+  align-items: start;
+  max-width: 1700px;
+  margin: 0 auto;
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 20px;
+}
+.side > .card:last-child {
+  border-bottom: 0;
+}
+.ch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  flex-wrap: wrap;
+  background: none;
+  border-radius: 0;
+  border-bottom: 0;
+  padding-block: 12px 0;
+}
+.ch h3 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.card {
+  border: 1px solid var(--line);
+  min-width: 0;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+  border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--txt) 2.5%, transparent), transparent), var(--s1);
+  box-shadow: 0 18px 40px -28px #000b;
+}
+.side > .card {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 0;
+  background: none;
+}
+.card:hover {
+  border-color: var(--strong);
+}
+.side > .card:hover {
+  border-color: var(--line);
+}
+.side {
+  position: sticky;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  padding-inline-end: 2px;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--txt) 2.5%, transparent), transparent), var(--s1);
+  box-shadow: 0 18px 40px -28px #000b;
+  top: calc(var(--nav-h) + 12px);
+}

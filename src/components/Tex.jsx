@@ -7,7 +7,9 @@ export default function Tex({ children, block = true }) {
     Promise.all([import('katex'), import('katex/dist/katex.min.css')]).then(([k]) => {
       if (!dead && ref.current) k.default.render(children, ref.current, { displayMode: block, throwOnError: false })
     })
-    return () => { dead = true }
+    return () => {
+      dead = true
+    }
   }, [children, block])
   return <div ref={ref} dir="ltr" className="tex" aria-label={children} />
 }

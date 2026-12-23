@@ -32,7 +32,7 @@ export default function CanvasTools({ boxRef, name = 'canvas' }) {
   }
 
   return (
-    <div className="ptools top">
+    <div className="ptools at-top">
       <button onClick={png}>PNG</button>
       <button onClick={fs}>{full ? '×' : '⛶'}</button>
     </div>

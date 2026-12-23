@@ -1,15 +1,31 @@
 export function parseTerms(s) {
-  return String(s).split(';').map(r => r.trim()).filter(Boolean).map(r => {
-    const v = r.split(/[\s,]+/).map(Number)
-    return v.length >= 2 && v.every(Number.isFinite) ? { A: v[0], k: Math.round(v[1]), deg: v[2] || 0, phi: ((v[2] || 0) * Math.PI) / 180 } : null
-  }).filter(Boolean)
+  return String(s)
+    .split(';')
+    .map(r => r.trim())
+    .filter(Boolean)
+    .map(r => {
+      const v = r.split(/[\s,]+/).map(Number)
+      return v.length >= 2 && v.every(Number.isFinite)
+        ? { A: v[0], k: Math.round(v[1]), deg: v[2] || 0, phi: ((v[2] || 0) * Math.PI) / 180 }
+        : null
+    })
+    .filter(Boolean)
 }
 
 export function coefficients(dc, terms) {
-  const m = new Map(), add = (k, re, im) => { const c = m.get(k) || { re: 0, im: 0 }; c.re += re; c.im += im; m.set(k, c) }
+  const m = new Map(),
+    add = (k, re, im) => {
+      const c = m.get(k) || { re: 0, im: 0 }
+      c.re += re
+      c.im += im
+      m.set(k, c)
+    }
   add(0, dc, 0)
   for (const t of terms) {
-    if (t.k === 0) { add(0, t.A * Math.cos(t.phi), 0); continue }
+    if (t.k === 0) {
+      add(0, t.A * Math.cos(t.phi), 0)
+      continue
+    }
     add(t.k, (t.A / 2) * Math.cos(t.phi), (t.A / 2) * Math.sin(t.phi))
     add(-t.k, (t.A / 2) * Math.cos(t.phi), -(t.A / 2) * Math.sin(t.phi))
   }
@@ -19,13 +35,21 @@ export function coefficients(dc, terms) {
 export const xOf = (dc, terms) => t => dc + terms.reduce((s, q) => s + q.A * Math.cos(2 * Math.PI * q.k * t + q.phi), 0)
 
 export function numericCoef(x, k, N = 4000) {
-  let re = 0, im = 0
-  for (let i = 0; i < N; i++) { const t = (i + 0.5) / N, v = x(t); re += v * Math.cos(2 * Math.PI * k * t); im -= v * Math.sin(2 * Math.PI * k * t) }
+  let re = 0,
+    im = 0
+  for (let i = 0; i < N; i++) {
+    const t = (i + 0.5) / N,
+      v = x(t)
+    re += v * Math.cos(2 * Math.PI * k * t)
+    im -= v * Math.sin(2 * Math.PI * k * t)
+  }
   return { re: re / N, im: im / N }
 }
 
 export function fmtC(re, im) {
-  const f = v => String(+v.toFixed(4)), r = Math.abs(re) < 1e-9 ? 0 : re, i = Math.abs(im) < 1e-9 ? 0 : im
+  const f = v => String(+v.toFixed(4)),
+    r = Math.abs(re) < 1e-9 ? 0 : re,
+    i = Math.abs(im) < 1e-9 ? 0 : im
   if (!i) return f(r)
   if (!r) return `${f(i)}j`
   return `${f(r)}${i < 0 ? '-' : '+'}${f(Math.abs(i))}j`
@@ -41,19 +65,25 @@ export const sawCoef = k => (k === 0 ? { re: 0.5, im: 0 } : { re: 0, im: 1 / (2 
 
 export function eulerSetup(src, dc, terms, duty = 0.25) {
   if (src === 'pulse' || src === 'saw') {
-    const K = 8, co = new Map()
+    const K = 8,
+      co = new Map()
     for (let k = -K; k <= K; k++) co.set(k, src === 'pulse' ? pulseCoef(k, duty) : sawCoef(k))
     const xv = src === 'pulse' ? t => (t - Math.floor(t) < duty ? 1 : 0) : t => t - Math.floor(t)
     return { T: [], co, ks: [...co.keys()], K, xv }
   }
-  const T = parseTerms(terms), d0 = +dc || 0, co = coefficients(d0, T), ks = [...co.keys()].sort((a, b) => a - b)
+  const T = parseTerms(terms),
+    d0 = +dc || 0,
+    co = coefficients(d0, T),
+    ks = [...co.keys()].sort((a, b) => a - b)
   return { T, co, ks, K: Math.max(3, ...ks.map(Math.abs)), xv: xOf(d0, T) }
 }
 
 export function helices(co, ts) {
-  return [...co.entries()].filter(([, c]) => Math.hypot(c.re, c.im) > 1e-6).map(([k, c]) => ({
-    k,
-    re: ts.map(t => c.re * Math.cos(2 * Math.PI * k * t) - c.im * Math.sin(2 * Math.PI * k * t)),
-    im: ts.map(t => c.re * Math.sin(2 * Math.PI * k * t) + c.im * Math.cos(2 * Math.PI * k * t))
-  }))
+  return [...co.entries()]
+    .filter(([, c]) => Math.hypot(c.re, c.im) > 1e-6)
+    .map(([k, c]) => ({
+      k,
+      re: ts.map(t => c.re * Math.cos(2 * Math.PI * k * t) - c.im * Math.sin(2 * Math.PI * k * t)),
+      im: ts.map(t => c.re * Math.sin(2 * Math.PI * k * t) + c.im * Math.cos(2 * Math.PI * k * t))
+    }))
 }

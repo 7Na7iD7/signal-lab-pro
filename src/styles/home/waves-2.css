@@ -1,0 +1,140 @@
+.x-gauge {
+  position: relative;
+  height: 10px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--rose) 60%, transparent) 0 var(--n),
+    color-mix(in srgb, var(--green) 60%, transparent) var(--n)
+  );
+}
+.x-gauge span {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--brand);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 20px var(--brand);
+  transition: left 0.25s var(--ease);
+}
+.x-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  --c: var(--green);
+}
+.x-result.edge {
+  --c: var(--amber);
+}
+.x-result.bad {
+  --c: var(--rose);
+}
+.x-result b {
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  background: color-mix(in srgb, var(--c) 9%, transparent);
+  border-radius: 999px;
+  padding: 1px 14px;
+}
+.x-result p {
+  margin: 0;
+  flex: 1;
+  min-width: 220px;
+  color: var(--t2);
+}
+.x-two {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: center;
+}
+.x-two .x-head {
+  margin: 0;
+}
+.scope {
+  margin: 0;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 20% 30%, color-mix(in srgb, var(--hi) 10%, var(--s1)), var(--s1));
+}
+.scope svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  direction: ltr;
+  fill: none;
+}
+.scope .axis {
+  stroke: var(--grid);
+}
+.scope g circle {
+  stroke: var(--strong);
+}
+.scope line {
+  stroke: var(--txt);
+  stroke-width: 1.5;
+}
+.scope .link {
+  stroke: var(--brand);
+  stroke-dasharray: 3 5;
+}
+.scope .wave {
+  stroke: var(--hi);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.scope .dot {
+  fill: var(--brand);
+}
+.scope-bar {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  margin-top: 8px;
+}
+.scope-bar button {
+  min-width: 76px;
+  height: 40px;
+  border: 1px solid var(--strong);
+  border-radius: 999px;
+  background: var(--s2);
+}
+.scope-bar label {
+  flex: 1;
+}
+.scope input {
+  width: 100%;
+  direction: ltr;
+  accent-color: var(--brand);
+}
+.scope output {
+  color: var(--brand);
+  font-weight: 800;
+}
+.scope figcaption {
+  margin-top: 8px;
+  color: var(--t3);
+  font-size: 13px;
+}
+@media (max-width: 980px) {
+  .x-explore {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .x-two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 620px) {
+  .x-bars {
+    gap: 2px;
+  }
+}

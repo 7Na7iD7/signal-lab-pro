@@ -6,11 +6,14 @@ import { parse } from '../src/engine/expr.js'
 
 describe('خروجی LTI، A/D', () => {
   it('e^{-t}u(t) ∗ e^{-t}u(t) = t·e^{-t}', () => {
-    const ts = Array.from({ length: 480 }, (_, i) => -4 + (12 * i) / 479), y = ltiOut(t => ftSig('exp', 1, t), 1, ts), i = ts.findIndex(t => t >= 1)
+    const ts = Array.from({ length: 480 }, (_, i) => -4 + (12 * i) / 479),
+      y = ltiOut(t => ftSig('exp', 1, t), 1, ts),
+      i = ts.findIndex(t => t >= 1)
     expect(y[i]).toBeCloseTo(ts[i] * Math.exp(-ts[i]), 1)
   })
   it('کوانتیزه: ۱ بیت فقط ±۱؛ خطای ۸ بیت ≤ Δ/2', () => {
-    expect(quantize(0.3, 1)).toBe(1); expect(quantize(-0.3, 1)).toBe(-1)
+    expect(quantize(0.3, 1)).toBe(1)
+    expect(quantize(-0.3, 1)).toBe(-1)
     expect(Math.abs(quantize(0.3337, 8) - 0.3337)).toBeLessThanOrEqual(1 / 255 + 1e-12)
   })
 })
@@ -20,20 +23,25 @@ describe('ترکیب تودرتو', () => {
   const blocks = Object.fromEntries(Object.entries(B).map(([k, v]) => [k, parseBlock(v)]))
   it('RL: fb(G1,G2) = 1/(0.5s+1)', () => {
     const { tf } = evalNested('fb(G1,G2)', blocks)
-    expect(tf.n).toEqual([1]); expect(tf.d).toEqual([0.5, 1])
+    expect(tf.n).toEqual([1])
+    expect(tf.d).toEqual([0.5, 1])
   })
   it('سری و موازی تودرتو؛ فیدبک مثبت', () => {
     expect(evalNested('G3*(G1+G3)', blocks).tf.d).toEqual([1, 6, 9])
     expect(evalNested('fbp(G1,G1)', blocks).tf.d).toEqual([0])
   })
   it('گراف: فیدبک یال برگشتی دارد و رتبه‌ها بدون چرخه‌اند', () => {
-    const g = nestedGraph(parse('fb(G1,G2)')), s = g.nodes.find(n => n.back)
-    expect(s.back.length).toBe(1); expect(s.bsign).toBe(-1)
+    const g = nestedGraph(parse('fb(G1,G2)')),
+      s = g.nodes.find(n => n.back)
+    expect(s.back.length).toBe(1)
+    expect(s.bsign).toBe(-1)
   })
 })
 
 describe('خواص کانولوشن', () => {
-  const x = parseSeq('0.5 2'), h1 = parseSeq('1 1 1'), h2 = parseSeq('1 -1')
+  const x = parseSeq('0.5 2'),
+    h1 = parseSeq('1 1 1'),
+    h2 = parseSeq('1 -1')
   it('جابه‌جایی و توزیع‌پذیری', () => {
     expect(maxDiff(convolve(x, h1), convolve(h1, x))).toBe(0)
     expect(maxDiff(convolve(x, addSeq(h1, h2)), addSeq(convolve(x, h1), convolve(x, h2)))).toBeLessThan(1e-12)

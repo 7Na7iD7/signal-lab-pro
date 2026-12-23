@@ -25,10 +25,14 @@ export default function LabIndex({ onOpen }) {
           {TABS.map((t, i) => (
             <Reveal as="li" key={t.id} delay={(i % 3) * 0.07}>
               <button onClick={() => onOpen(t.id)} onPointerMove={tilt} onPointerLeave={flat}>
-                <i><Icon name={t.id} size={22} /></i>
+                <i>
+                  <Icon name={t.id} size={22} />
+                </i>
                 <b>{GUIDE[t.id].title}</b>
                 <span>{GUIDE[t.id].tagline}</span>
-                <svg viewBox="-2 0 124 42" aria-hidden="true"><path pathLength="1" d={GLYPHS[t.id]} /></svg>
+                <svg viewBox="-2 0 124 42" aria-hidden="true">
+                  <path pathLength="1" d={GLYPHS[t.id]} />
+                </svg>
               </button>
             </Reveal>
           ))}
@@ -37,8 +41,12 @@ export default function LabIndex({ onOpen }) {
           <h2>اولین سیگنالت را بساز.</h2>
           <p>نصب و ثبت‌نام لازم نیست؛ همه‌چیز داخل همین صفحه اجرا می‌شود.</p>
           <div>
-            <button className="x-btn lg" onClick={() => onOpen('signals')}>شروع از سیگنال‌ها</button>
-            <button className="x-btn ghost lg" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>بازگشت به بالا</button>
+            <button className="x-btn lg" onClick={() => onOpen('signals')}>
+              شروع از سیگنال‌ها
+            </button>
+            <button className="x-btn ghost lg" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+              بازگشت به بالا
+            </button>
           </div>
         </Reveal>
       </div>

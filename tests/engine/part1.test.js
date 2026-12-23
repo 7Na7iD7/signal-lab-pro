@@ -1,7 +1,16 @@
 import { describe, it, expect } from 'vitest'
 import { compileSignal, parse, ExprError } from '../../src/engine/expr.js'
 import { buildSignal, signalMetrics, defaultParams } from '../../src/engine/signals.js'
-import { ALL_SYSTEMS, CT_SYSTEMS, DT_SYSTEMS, analyze, customSystem, series, parallel, summary } from '../../src/engine/systems.js'
+import {
+  ALL_SYSTEMS,
+  CT_SYSTEMS,
+  DT_SYSTEMS,
+  analyze,
+  customSystem,
+  series,
+  parallel,
+  summary
+} from '../../src/engine/systems.js'
 
 const st = o => ({ domain: 'ct', base: 'step', A: 1, t0: 0, flip: false, scale: 1, params: {}, ...o })
 
@@ -94,7 +103,8 @@ describe('system properties match the textbook classification', () => {
     expectProps(byId('ct-scalet'), { linear: true, timeInvariant: false, causal: false }))
   it('t·x(t) : linear, time-varying, memoryless', () =>
     expectProps(byId('ct-tx'), { linear: true, timeInvariant: false, memoryless: true }))
-  it('x/(x−5) : nonlinear and not BIBO stable', () => expectProps(byId('ct-rational'), { linear: false, stable: false }))
+  it('x/(x−5) : nonlinear and not BIBO stable', () =>
+    expectProps(byId('ct-rational'), { linear: false, stable: false }))
   it('moving average : LTI, causal, stable', () =>
     expectProps(byId('ct-avg'), { lti: true, causal: true, stable: true, memoryless: false }))
   it('DT accumulator : LTI, causal, with memory, unstable', () =>
@@ -103,7 +113,8 @@ describe('system properties match the textbook classification', () => {
   it('DT x[n+1]−x[n] : non-causal', () => expectProps(byId('dt-fd'), { causal: false, linear: true }))
   it('DT x[2n] : time-varying', () => expectProps(byId('dt-dec'), { timeInvariant: false }))
   it('DT n·x[n] : time-varying', () => expectProps(byId('dt-mod'), { timeInvariant: false, linear: true }))
-  it('custom expression system works', () => expectProps(customSystem('x(t)+x(t-2)', 'ct'), { lti: true, causal: true }))
+  it('custom expression system works', () =>
+    expectProps(customSystem('x(t)+x(t-2)', 'ct'), { lti: true, causal: true }))
   it('series of two LTI is LTI, parallel with nonlinear is not linear', () => {
     expectProps(series(byId('ct-diff'), byId('ct-int')), { lti: true })
     expectProps(parallel(byId('ct-scale'), byId('ct-square')), { linear: false })

@@ -1,0 +1,138 @@
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+textarea:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 2px;
+}
+.top-r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.codegrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 14px;
+  align-items: start;
+}
+code {
+  font:
+    12.5px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  background: var(--s0);
+  padding: 0 5px;
+  border-radius: 5px;
+  color: var(--hi);
+}
+.rk {
+  font-size: 11px;
+  opacity: 0.7;
+  direction: ltr;
+  margin-inline-start: 4px;
+}
+.home {
+  animation: rise 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px 56px;
+}
+.advp-tools {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.advp-tools button {
+  background: var(--s2);
+  color: var(--t2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 11px inherit;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+.advp-tools button.on {
+  border-color: var(--hi);
+  color: var(--hi);
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+html {
+  scroll-behavior: smooth;
+  height: auto;
+}
+#root {
+  height: auto;
+  min-height: 100vh;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font:
+    400 14px/1.75 Vazirmatn,
+    Tahoma,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  height: auto;
+  font-size: 14.5px;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 2px;
+  border-radius: 8px;
+  outline-color: var(--brand);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 2px;
+  outline-color: var(--brand);
+}
+@media (max-width: 1040px) {
+  .codegrid {
+    grid-template-columns: 1fr;
+  }
+  .top-r {
+    margin-inline-start: auto;
+  }
+}
+@media (max-width: 760px) {
+  .home {
+    padding-inline: 14px;
+  }
+  .top-r {
+    gap: 5px;
+  }
+  .top-r .ib {
+    width: 34px;
+    height: 34px;
+  }
+  .top-r .ib[title^="حالت"],
+  .top-r .ib[title^="کپی"] {
+    display: none;
+  }
+}

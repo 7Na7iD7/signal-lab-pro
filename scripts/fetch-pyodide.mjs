@@ -8,8 +8,12 @@ const get = async f => {
   if (!r.ok) throw new Error(`${f}: ${r.status}`)
   return Buffer.from(await r.arrayBuffer())
 }
-const save = async f => { await writeFile(new URL(f, OUT), await get(f)); console.log('✓', f) }
-for (const f of ['pyodide.mjs', 'pyodide.asm.js', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json']) await save(f)
+const save = async f => {
+  await writeFile(new URL(f, OUT), await get(f))
+  console.log('✓', f)
+}
+for (const f of ['pyodide.mjs', 'pyodide.asm.js', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json'])
+  await save(f)
 const lock = JSON.parse((await get('pyodide-lock.json')).toString())
 const need = new Set()
 const add = n => {

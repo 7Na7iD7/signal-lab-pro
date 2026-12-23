@@ -5,18 +5,25 @@ const P = (n, d) => ({ n: parsePoly(n), d: parsePoly(d) })
 describe('نمودار بلوکی', () => {
   it('فیدبک واحد منفی روی 1/s → 1/(s+1)', () => {
     const t = combine('fb', P('1', '1 0'), P('1', '1'), -1)
-    expect(t.n).toEqual([1]); expect(t.d).toEqual([1, 1])
+    expect(t.n).toEqual([1])
+    expect(t.d).toEqual([1, 1])
   })
   it('فیدبک مثبت: G/(1-GH)', () => expect(combine('fb', P('1', '1 0'), P('1', '1'), 1).d).toEqual([1, -1]))
   it('سری و موازی', () => {
     expect(combine('series', P('1', '1 1'), P('2', '1 2')).d).toEqual([1, 3, 2])
     const p = combine('parallel', P('1', '1 1'), P('1', '1 2'))
-    expect(p.n).toEqual([2, 3]); expect(p.d).toEqual([1, 3, 2])
+    expect(p.n).toEqual([2, 3])
+    expect(p.d).toEqual([1, 3, 2])
   })
   it('ریشه‌ها: s²+3s+2 و s²+2s+5', () => {
-    const rs = roots([1, 3, 2]).map(r => r[0]).sort((a, b) => a - b)
-    expect(rs[0]).toBeCloseTo(-2, 6); expect(rs[1]).toBeCloseTo(-1, 6)
-    const r = roots([1, 2, 5]); expect(r[0][0]).toBeCloseTo(-1, 6); expect(Math.abs(r[0][1])).toBeCloseTo(2, 6)
+    const rs = roots([1, 3, 2])
+      .map(r => r[0])
+      .sort((a, b) => a - b)
+    expect(rs[0]).toBeCloseTo(-2, 6)
+    expect(rs[1]).toBeCloseTo(-1, 6)
+    const r = roots([1, 2, 5])
+    expect(r[0][0]).toBeCloseTo(-1, 6)
+    expect(Math.abs(r[0][1])).toBeCloseTo(2, 6)
   })
   it('پاسخ پله 1/(s+1) و مرتبه‌ی دوم بدون میرایی', () => {
     const ts = [0, 1, 2]

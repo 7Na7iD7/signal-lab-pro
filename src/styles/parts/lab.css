@@ -1,8 +1,0 @@
-.lab{grid-template-columns:minmax(280px,320px) minmax(0,1fr);gap:24px;padding-top:20px}
-.side{gap:0;background:var(--s1);border:1px solid var(--line);border-radius:8px}
-.side>.card{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-.side>.card:last-child{border-bottom:0}
-.card{border-radius:8px}
-.ch{background:none;border-radius:0;border-bottom:0;padding-block:12px 0}
-.ch h3{font-size:15px}
-@media (max-width:900px){.lab{grid-template-columns:minmax(0,1fr);gap:14px}.side{position:static;max-height:none}}

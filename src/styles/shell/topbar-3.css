@@ -1,0 +1,101 @@
+.ask {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 12px;
+  background: var(--s0);
+  border: 1px solid var(--line);
+  color: var(--t3);
+  border-radius: 999px;
+  border-color: var(--strong);
+  min-width: 190px;
+}
+.ask:hover {
+  color: var(--txt);
+  border-color: var(--brand);
+}
+@media (max-width: 1180px) {
+  .ask {
+    min-width: 0;
+  }
+  .ask span,
+  .ask kbd {
+    display: none;
+  }
+}
+@media (max-width: 1040px) {
+  .help {
+    padding: 0 10px;
+  }
+  .top {
+    height: var(--nav-h);
+    min-height: 0;
+    flex-wrap: nowrap;
+    padding-inline: 14px;
+  }
+  .brand p {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .gnav {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .top .help {
+    display: none;
+  }
+  .bnav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    background: none;
+    border: 0;
+    padding: 5px 0;
+    border-radius: 10px;
+    color: var(--t3);
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .ask {
+    padding: 0 10px;
+  }
+  .top {
+    width: auto;
+    margin: 0;
+    border-radius: 0;
+    height: var(--nav-h);
+  }
+  .top .logo {
+    width: 34px;
+    height: 34px;
+  }
+  .brand h1 {
+    font-size: 12.5px;
+  }
+  .bnav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: 40;
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border-color: var(--line);
+  }
+  .bnav button.on {
+    color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 10%, transparent);
+  }
+}
+@media (max-width: 560px) {
+  .help {
+    font-size: 0;
+    gap: 0;
+  }
+}

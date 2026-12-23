@@ -1,6 +1,7 @@
 import { linspace } from '../format.js'
 
-export const dtSeq = (map, lo, hi) => n => (n >= lo && n <= hi ? (typeof map === 'function' ? map(n) : (map[n - lo] ?? 0)) : 0)
+export const dtSeq = (map, lo, hi) => n =>
+  n >= lo && n <= hi ? (typeof map === 'function' ? map(n) : (map[n - lo] ?? 0)) : 0
 
 export function convDT(fx, fh, n, lo = -60, hi = 60) {
   let s = 0

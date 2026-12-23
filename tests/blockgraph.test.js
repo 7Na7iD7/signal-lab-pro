@@ -16,12 +16,14 @@ describe('گراف بلوکی سیستم', () => {
   })
   it('سری: ورودی بلوک دوم، خروجی اولی است؛ موازی: جمع‌کننده‌ی نهایی', () => {
     const s = buildGraph('series', ['2x(t)', 'x(t-1)'], false)
-    const d = s.nodes.find(n => n.type === 'delay'), gn = s.nodes.find(n => n.type === 'gain')
+    const d = s.nodes.find(n => n.type === 'delay'),
+      gn = s.nodes.find(n => n.type === 'gain')
     expect(d.ins).toEqual([gn.id])
     expect(types(buildGraph('parallel', ['2x(t)', 'x(t-1)'], false)).filter(t => t === 'sum').length).toBe(1)
   })
   it('چیدمان: هر یال از ستون کوچک‌تر به بزرگ‌تر می‌رود', () => {
-    const g = buildGraph('single', ['2x(t-1) + 1'], false), L = layout(g.nodes)
+    const g = buildGraph('single', ['2x(t-1) + 1'], false),
+      L = layout(g.nodes)
     g.nodes.forEach(n => n.ins.forEach(s => expect(L.rank[s]).toBeLessThan(L.rank[n.id])))
   })
   it('عبارت نامعتبر → null', () => expect(buildGraph('single', ['2x('], false)).toBeNull())

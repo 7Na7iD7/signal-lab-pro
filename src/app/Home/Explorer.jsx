@@ -4,7 +4,10 @@ import { SERIES, harmonics, partial, term } from './series.js'
 import Reveal, { Head } from './Reveal.jsx'
 
 const fa = n => n.toLocaleString('fa-IR', { maximumFractionDigits: 2 })
-const line = (fn, h) => Array.from({ length: 401 }, (_, i) => `${i ? 'L' : 'M'}${i * 2},${(h / 2 - fn(i / 200) * h * 0.34).toFixed(1)}`).join('')
+const line = (fn, h) =>
+  Array.from({ length: 401 }, (_, i) => `${i ? 'L' : 'M'}${i * 2},${(h / 2 - fn(i / 200) * h * 0.34).toFixed(1)}`).join(
+    ''
+  )
 
 export default function Explorer() {
   const [id, setId] = useState('square')
@@ -22,13 +25,26 @@ export default function Explorer() {
   return (
     <section className="x-sec">
       <div className="x-wrap">
-        <Head eyebrow="پیش‌نمایش زنده" title="هر موج، طیف خودش را دارد." text="یک کارت را انتخاب کن و تعداد هارمونیک‌ها را زیاد کن. شکل موج و دامنه‌ی ضریب‌ها با هم عوض می‌شوند." />
+        <Head
+          eyebrow="پیش‌نمایش زنده"
+          title="هر موج، طیف خودش را دارد."
+          text="یک کارت را انتخاب کن و تعداد هارمونیک‌ها را زیاد کن. شکل موج و دامنه‌ی ضریب‌ها با هم عوض می‌شوند."
+        />
         <div className="x-explore">
           <div className="x-cards">
             {SERIES.map((s, i) => (
-              <Reveal as="button" key={s.id} delay={i * 0.08} className="x-wcard" aria-pressed={s.id === id} onClick={() => setId(s.id)}>
+              <Reveal
+                as="button"
+                key={s.id}
+                delay={i * 0.08}
+                className="x-wcard"
+                aria-pressed={s.id === id}
+                onClick={() => setId(s.id)}
+              >
                 <b>موج {s.name}</b>
-                <svg viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true"><path d={line(t => partial(harmonics(s, 25), t), 100)} /></svg>
+                <svg viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path d={line(t => partial(harmonics(s, 25), t), 100)} />
+                </svg>
                 <small dir="ltr">{s.formula}</small>
               </Reveal>
             ))}
@@ -36,9 +52,16 @@ export default function Explorer() {
           <Reveal className="x-panel x-view" delay={0.1}>
             <header>
               <h3>بازسازی با {fa(n)} جمله</h3>
-              <button className="x-btn ghost" onClick={open}>باز کردن در سری فوریه</button>
+              <button className="x-btn ghost" onClick={open}>
+                باز کردن در سری فوریه
+              </button>
             </header>
-            <svg className="x-wave" viewBox="0 0 800 260" role="img" aria-label={`جمع جزئی موج ${series.name} با ${n} جمله`}>
+            <svg
+              className="x-wave"
+              viewBox="0 0 800 260"
+              role="img"
+              aria-label={`جمع جزئی موج ${series.name} با ${n} جمله`}
+            >
               <path className="axis" d="M0,130H800M200,0V260M400,0V260M600,0V260" />
               <path className="ghost" d={line(t => term(hs[0], t), 260)} />
               <path className="sum" d={line(t => partial(hs, t), 260)} />

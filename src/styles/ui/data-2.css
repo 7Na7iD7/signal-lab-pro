@@ -1,0 +1,19 @@
+.piece {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  background: var(--s0);
+  direction: ltr;
+  font:
+    13px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  border-radius: 14px;
+}
+.prop.sel {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand) inset;
+}

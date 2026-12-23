@@ -1,0 +1,138 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.metric small {
+  display: block;
+  color: var(--t3);
+  font-size: 11.5px;
+}
+.metric b {
+  font-size: 15px;
+  font-weight: 700;
+}
+.metric b.lt {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+}
+.badge.ok {
+  color: var(--green);
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+}
+.badge.no {
+  color: var(--rose);
+  border-color: var(--rose);
+  background: color-mix(in srgb, var(--rose) 12%, transparent);
+}
+.badge.info {
+  color: var(--hi);
+  border-color: var(--hi);
+}
+.props {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 12px;
+}
+.prop:hover {
+  border-color: var(--strong);
+}
+.prop h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prop h4 .badge {
+  margin-inline-start: auto;
+}
+.prop .rule {
+  direction: ltr;
+  text-align: left;
+  font:
+    12px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  color: var(--t3);
+}
+.verdict {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.note {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--hi) 8%, var(--s1));
+  border: 1px solid color-mix(in srgb, var(--hi) 35%, var(--line));
+  color: var(--t2);
+  font-size: 13px;
+}
+.note.warn {
+  background: color-mix(in srgb, var(--amber) 8%, var(--s1));
+  border-color: color-mix(in srgb, var(--amber) 40%, var(--line));
+}
+.pieces {
+  display: grid;
+  gap: 6px;
+}
+.piece b {
+  min-width: 110px;
+  color: var(--t2);
+}
+.piece.on {
+  border-color: var(--amber);
+  background: color-mix(in srgb, var(--amber) 12%, var(--s0));
+}
+.piece.on b {
+  color: var(--amber);
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  direction: ltr;
+}
+.tbl td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.tbl th {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  color: var(--t3);
+  font-weight: 600;
+  font-family: Vazirmatn, sans-serif;
+}
+.metric {
+  background: var(--s0);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 14px;
+}
+.prop {
+  border: 1px solid var(--line);
+  background: var(--s0);
+  padding: 10px 12px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 14px;
+}

@@ -1,0 +1,139 @@
+.intro-body {
+  min-width: 0;
+  flex: 1;
+}
+.intro-t {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--txt);
+}
+.intro-w {
+  margin: 6px 0 0;
+  color: var(--t2);
+  line-height: 1.9;
+  max-width: 900px;
+}
+.intro-s {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.intro-a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.intro-a span {
+  font-size: 12.5px;
+  color: var(--t3);
+}
+.intro-open span {
+  color: var(--t3);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.main:focus {
+  outline: none;
+}
+.pager {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 6px 20px 28px;
+}
+.pager button.nx {
+  text-align: end;
+  align-items: flex-end;
+}
+.pager small {
+  color: var(--t3);
+  font-size: 12px;
+}
+.pager b {
+  font-size: 15px;
+}
+.ldg {
+  padding: 40px;
+  text-align: center;
+  color: var(--t3);
+}
+.page {
+  animation: rise 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  max-width: 1380px;
+  margin-inline: auto;
+}
+.page.focus > :first-child,
+.page.focus > :last-child {
+  display: none;
+}
+.shell {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  min-height: 100vh;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  padding-top: var(--nav-h);
+}
+.pager button {
+  flex: 1;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  background: var(--s1);
+  text-align: start;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+  border-radius: 18px;
+}
+.pager button:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+}
+.intro {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 14px auto 0;
+  margin-inline: 20px;
+  border-radius: 16px;
+  border: 0;
+  background: none;
+  padding: 28px 0 6px;
+  max-width: 1660px;
+}
+.intro-ic {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hi);
+  border-radius: 16px;
+  border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+}
+.intro-h {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}

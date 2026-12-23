@@ -1,0 +1,38 @@
+.scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  height: clamp(440px, 66vh, 720px) !important;
+  border-radius: 14px;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--hi) 16%, var(--s0)), var(--s0) 64%);
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 130px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px color-mix(in srgb, var(--hi) 22%, transparent);
+}
+.scene .tools .btn.on {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+.tools2 input {
+  width: 110px;
+  accent-color: var(--brand);
+}
+@media (max-width: 900px) {
+  .scene {
+    height: clamp(320px, 54vh, 500px) !important;
+  }
+  .scene .tools {
+    overflow-x: auto;
+    border-radius: 16px;
+    max-width: 96%;
+    flex-wrap: nowrap;
+  }
+}

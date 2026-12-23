@@ -60,7 +60,9 @@ export function makeInputs(domain, seed, count) {
         k: 0.8 + r() * 2.2,
         ph: r() * 6.28
       }))
-      out.push(t => parts.reduce((s, p) => s + p.a * Math.exp(-((t - p.c) ** 2) / (2 * p.w * p.w)) * Math.cos(p.k * t + p.ph), 0))
+      out.push(t =>
+        parts.reduce((s, p) => s + p.a * Math.exp(-((t - p.c) ** 2) / (2 * p.w * p.w)) * Math.cos(p.k * t + p.ph), 0)
+      )
     } else {
       const table = new Map()
       const val = n => {

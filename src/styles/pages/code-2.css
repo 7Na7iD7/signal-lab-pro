@@ -1,0 +1,16 @@
+.bar i {
+  display: block;
+  height: 100%;
+  width: 35%;
+  background: var(--hi);
+  border-radius: 2px;
+  animation: slide 1.2s ease-in-out infinite;
+}
+@media (max-width: 1040px) {
+  .codelab {
+    padding: 10px 12px 24px;
+  }
+  .editor {
+    height: 420px;
+  }
+}

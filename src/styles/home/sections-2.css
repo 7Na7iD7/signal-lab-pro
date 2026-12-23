@@ -1,0 +1,107 @@
+.x-labs button {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  align-content: start;
+  text-align: start;
+  padding: 24px 22px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--txt) 3%, transparent), transparent), var(--s1);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.3s;
+}
+.x-labs button:hover {
+  border-color: var(--brand);
+}
+.x-labs i {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+.x-labs b {
+  font-size: 18px;
+}
+.x-labs span {
+  color: var(--t3);
+  font-size: 13px;
+}
+.x-labs button > svg {
+  width: 100%;
+  height: 42px;
+  direction: ltr;
+  fill: none;
+  stroke: var(--strong);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  align-self: end;
+}
+.x-labs button:hover > svg {
+  stroke: var(--brand);
+}
+.x-labs button:hover path {
+  stroke-dasharray: 1;
+  animation: x-draw 1s var(--ease);
+}
+.x-cta {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  margin-top: 96px;
+  padding: clamp(40px, 7vw, 84px) 24px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--txt) 9%, transparent);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 65%),
+    var(--s1);
+}
+.x-cta h2 {
+  margin: 0;
+  font-size: clamp(28px, 4.2vw, 52px);
+  line-height: 1.35;
+}
+.x-cta p {
+  margin: 0;
+  color: var(--t2);
+}
+.x-cta > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+@media (max-width: 1180px) {
+  .x-pipe {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 980px) {
+  .x-labs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .x-journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+  .x-journey::before {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .x-pipe,
+  .x-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .x-labs,
+  .x-journey {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

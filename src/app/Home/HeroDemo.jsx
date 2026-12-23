@@ -25,11 +25,15 @@ export default function HeroDemo() {
       <div className="scope-bar">
         <button onClick={() => setPlay(p => !p)}>{play ? 'توقف' : 'پخش'}</button>
         <label>
-          <span>بالاترین هارمونیک: <output>{n.toLocaleString('fa-IR')}</output></span>
+          <span>
+            بالاترین هارمونیک: <output>{n.toLocaleString('fa-IR')}</output>
+          </span>
           <input type="range" min="1" max="39" step="2" value={n} onChange={e => setN(+e.target.value)} />
         </label>
       </div>
-      <figcaption>هر دایره یک هارمونیک است. تعدادشان را زیاد کنید تا موج به مربع نزدیک شود؛ جهش کنار لبه‌ها باقی می‌ماند.</figcaption>
+      <figcaption>
+        هر دایره یک هارمونیک است. تعدادشان را زیاد کنید تا موج به مربع نزدیک شود؛ جهش کنار لبه‌ها باقی می‌ماند.
+      </figcaption>
     </figure>
   )
 }

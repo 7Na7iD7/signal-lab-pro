@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { createShape } from './shape3d.js'
+import { createShape } from './shape/createShape.js'
 
 export default function HeroShape({ shape }) {
   const canvas = useRef(null)

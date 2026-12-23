@@ -1,0 +1,135 @@
+.x-composer input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: 0;
+  color: var(--txt);
+  font-size: 15px;
+}
+.x-composer p {
+  margin: 10px 4px 0;
+  font-size: 13px;
+  color: var(--amber);
+}
+.x-quick {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.x-quick button {
+  border: 1px solid var(--strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--txt) 3%, transparent);
+  color: var(--t2);
+  padding: 3px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.2s;
+}
+.x-quick button:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  color: var(--txt);
+}
+.x-float {
+  position: absolute;
+  pointer-events: auto;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: start;
+  animation: x-up 0.9s var(--ease) var(--d) both;
+}
+.x-float > span {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: center;
+  width: 248px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--s1) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--txt) 10%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 26px 60px -30px #000;
+  animation: x-bob 5.5s ease-in-out infinite;
+  transition: border-color 0.2s;
+}
+.x-float:hover > span {
+  border-color: var(--c);
+}
+.x-float i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+}
+.x-float b {
+  display: block;
+}
+.x-float small {
+  display: block;
+  color: var(--t3);
+  font:
+    12px ui-monospace,
+    monospace;
+  text-align: right;
+}
+.x-float em {
+  grid-column: 2;
+  justify-self: start;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  border-radius: 999px;
+  padding: 0 9px;
+}
+.x-float.f0 {
+  top: -10px;
+  left: 0;
+}
+.x-float.f1 {
+  top: -10px;
+  left: 300px;
+}
+.x-float.f2 {
+  bottom: -10px;
+  left: 0;
+}
+.x-float.f1 > span {
+  animation-delay: -2s;
+}
+.x-float.f2 > span {
+  animation-delay: -3.5s;
+}
+.x-hero-in {
+  position: relative;
+  pointer-events: none;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 1180px) {
+  .x-float {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .x-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 40px;
+  }
+}

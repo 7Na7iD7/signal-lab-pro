@@ -59,6 +59,13 @@ self.onmessage = async e => {
       if (!error) error = cleanError((err && err.message) || err)
     }
     globals.destroy()
-    post({ type: 'done', id: m.id, error, figs: result.figs, images: result.images, ms: Math.round(performance.now() - t0) })
+    post({
+      type: 'done',
+      id: m.id,
+      error,
+      figs: result.figs,
+      images: result.images,
+      ms: Math.round(performance.now() - t0)
+    })
   }
 }

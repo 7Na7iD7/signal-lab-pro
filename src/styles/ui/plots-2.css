@@ -1,0 +1,136 @@
+.canvas-box .tag {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 12px;
+  font-size: 12px;
+  color: var(--t3);
+  pointer-events: none;
+}
+.canvas-box .ptools.at-top {
+  top: 8px;
+  bottom: auto;
+  inset-inline-start: auto;
+  inset-inline-end: 10px;
+}
+.canvas-box:hover .ptools {
+  opacity: 1;
+}
+.canvas-box:fullscreen {
+  height: 100vh !important;
+  border-radius: 0;
+}
+.pzgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.pzr {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.pzs {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+.tex {
+  margin: 10px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: var(--txt);
+}
+.advp {
+  position: relative;
+  margin-top: 8px;
+}
+.advp:hover .advp-tools {
+  opacity: 1;
+}
+.bl-sc {
+  overflow-x: auto;
+}
+.bl-sc svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.bl-w {
+  stroke: var(--t2);
+  stroke-width: 1.6;
+  fill: none;
+}
+.bl-b {
+  fill: var(--s1);
+  stroke: var(--hi);
+  stroke-width: 1.6;
+}
+.bl-t {
+  fill: var(--txt);
+  font:
+    600 13px ui-monospace,
+    monospace;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.bl-s {
+  fill: var(--t3);
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.blf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.blf span {
+  min-width: 92px;
+  color: var(--t2);
+  font-size: 13px;
+}
+.blf input {
+  flex: 1;
+  background: var(--s0);
+  color: var(--txt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font:
+    14px ui-monospace,
+    monospace;
+}
+.advp:fullscreen {
+  background: var(--s0);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+}
+.advp:fullscreen .advp-tools {
+  opacity: 1;
+  top: 18px;
+}
+.advp canvas {
+  width: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hi) 6%, var(--s0)), var(--s0));
+}
+.pzgrid > .card:first-child {
+  position: sticky;
+  align-self: start;
+  top: calc(var(--nav-h) + 12px);
+}
+@media (max-width: 900px) {
+  .pzgrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (hover: none) {
+  .ptools {
+    opacity: 1;
+  }
+}

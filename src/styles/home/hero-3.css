@@ -1,0 +1,26 @@
+@media (max-width: 980px) {
+  .x-stage {
+    position: relative;
+    inset: auto;
+    order: 2;
+    width: 100%;
+    height: 440px;
+    margin-top: 8px;
+  }
+  .x-switch {
+    bottom: 8px;
+  }
+  .x-hero-in {
+    min-height: 0;
+    display: block;
+  }
+  .x-copy {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 620px) {
+  .x-stage {
+    height: 360px;
+  }
+}

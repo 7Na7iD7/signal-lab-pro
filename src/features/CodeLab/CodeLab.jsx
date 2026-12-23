@@ -1,11 +1,12 @@
-import CodeLabView1 from './CodeLabView1.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLab } from '../../app/store.js'
-
 import { EXAMPLES } from '../../engine/examples.js'
 import { highlight } from '../../engine/highlight.js'
-import { loadPython, runPython, stopPython } from '../../engine/pyclient.js'
-import { KEY, Figure } from './storage.jsx'
+import { KEY } from './storageKey.js'
+import { useRunner } from './useRunner.js'
+import CodeToolbar from './CodeToolbar.jsx'
+import EditorPane from './EditorPane.jsx'
+import OutputPane from './OutputPane.jsx'
 
 export default function CodeLab() {
   const theme = useLab(s => s.theme)
@@ -16,16 +17,9 @@ export default function CodeLab() {
       return EXAMPLES[0].code
     }
   })
-  const [phase, setPhase] = useState('idle')
-  const [status, setStatus] = useState('')
-  const [lines, setLines] = useState([])
-  const [result, setResult] = useState(null)
-  const [fail, setFail] = useState('')
-  const [hasNumpy, setHasNumpy] = useState(null)
   const area = useRef(null)
   const pre = useRef(null)
   const gutter = useRef(null)
-  const runRef = useRef(null)
 
   useEffect(() => {
     const id = setTimeout(() => {
@@ -48,38 +42,10 @@ export default function CodeLab() {
     gutter.current.scrollTop = area.current.scrollTop
   }
 
-  const run = async () => {
-    if (phase === 'running' || phase === 'loading') return
-    setFail('')
-    setLines([])
-    setResult(null)
-    try {
-      setPhase('loading')
-      setStatus('آماده‌سازی…')
-      const info = await loadPython(setStatus)
-      setHasNumpy(info.numpy)
-      setPhase('running')
-      const r = await runPython(code, theme, m => setLines(l => [...l, m]))
-      setResult(r)
-      setPhase('idle')
-    } catch (e) {
-      if (e.message === 'stopped') {
-        setPhase('idle')
-        setLines(l => [...l, { stream: 'err', text: 'اجرا متوقف شد' }])
-      } else {
-        setFail(`اتصال برقرار نشد یا موتور Python بارگذاری نشد. اینترنت را بررسی و دوباره امتحان کن. (${e.message})`)
-        setPhase('idle')
-      }
-    }
-  }
+  const runner = useRunner(code, theme)
+  const { phase, status, lines, result, fail, hasNumpy, run, stop } = runner
+  const runRef = useRef(null)
   runRef.current = run
-
-  const stop = () => {
-    stopPython()
-    setPhase('idle')
-    setStatus('')
-    setLines(l => [...l, { stream: 'err', text: 'اجرا متوقف شد؛ دفعه‌ی بعد موتور دوباره بارگذاری می‌شود' }])
-  }
 
   const onKey = e => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -103,6 +69,31 @@ export default function CodeLab() {
   const busy = phase !== 'idle'
 
   return (
-    <CodeLabView1 busy={busy} stop={stop} run={run} setCode={setCode} phase={phase} status={status} result={result} hasNumpy={hasNumpy} gutter={gutter} count={count} pre={pre} html={html} area={area} code={code} sync={sync} onKey={onKey} fail={fail} lines={lines} />
+    <div className="codelab">
+      <CodeToolbar
+        busy={busy}
+        stop={stop}
+        run={run}
+        setCode={setCode}
+        phase={phase}
+        status={status}
+        result={result}
+        hasNumpy={hasNumpy}
+      />
+      <div className="codegrid">
+        <EditorPane
+          gutter={gutter}
+          count={count}
+          pre={pre}
+          html={html}
+          area={area}
+          code={code}
+          setCode={setCode}
+          sync={sync}
+          onKey={onKey}
+        />
+        <OutputPane busy={busy} phase={phase} status={status} result={result} fail={fail} lines={lines} />
+      </div>
+    </div>
   )
 }

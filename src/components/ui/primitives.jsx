@@ -25,7 +25,14 @@ export function Field({ label, value, min, max, step = 1, onChange, fmt }) {
     <label className="fld">
       <span>{label}</span>
       <output>{show}</output>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={e => onChange(parseFloat(e.target.value))} />
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={e => onChange(parseFloat(e.target.value))}
+      />
     </label>
   )
 }
@@ -46,7 +53,11 @@ export function Chips({ value, options, onChange, mono }) {
   return (
     <div className="chips">
       {options.map(o => (
-        <button key={o.value} className={`chip ${mono ? 'mono' : ''} ${value === o.value ? 'on' : ''}`} onClick={() => onChange(o.value)}>
+        <button
+          key={o.value}
+          className={`chip ${mono ? 'mono' : ''} ${value === o.value ? 'on' : ''}`}
+          onClick={() => onChange(o.value)}
+        >
           {o.label}
         </button>
       ))}

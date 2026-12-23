@@ -5,8 +5,7 @@ import { step } from './basics.js'
 
 export const baseById = id => BASES.find(b => b.id === id) || BASES[0]
 
-export const defaultParams = id =>
-  Object.fromEntries(baseById(id).params.map(p => [p.k, p.def]))
+export const defaultParams = id => Object.fromEntries(baseById(id).params.map(p => [p.k, p.def]))
 
 export const SIGNAL_PRESETS = [
   { name: '۲u(t)', base: 'step', A: 2, t0: 0, flip: false, scale: 1 },

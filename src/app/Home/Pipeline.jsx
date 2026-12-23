@@ -31,10 +31,21 @@ export default function Pipeline() {
   return (
     <section className="x-sec alt">
       <div className="x-wrap">
-        <Head eyebrow="مسیر یک سیگنال" title="از ورودی تا خروجی، مرحله به مرحله." text="روی هر مرحله بزن تا آزمایشگاهش باز شود." />
+        <Head
+          eyebrow="مسیر یک سیگنال"
+          title="از ورودی تا خروجی، مرحله به مرحله."
+          text="روی هر مرحله بزن تا آزمایشگاهش باز شود."
+        />
         <div className="x-pipe">
           {STEPS.map((s, i) => (
-            <Reveal as="button" key={s.tab} delay={i * 0.07} className={`x-step${i === active ? ' on' : i < active ? ' done' : ''}`} onClick={() => setTab(s.tab)} onPointerEnter={() => setActive(i)}>
+            <Reveal
+              as="button"
+              key={s.tab}
+              delay={i * 0.07}
+              className={`x-step${i === active ? ' on' : i < active ? ' done' : ''}`}
+              onClick={() => setTab(s.tab)}
+              onPointerEnter={() => setActive(i)}
+            >
               <span>۰{(i + 1).toLocaleString('fa-IR')}</span>
               <Icon name={s.tab} size={22} />
               <b>{s.title}</b>
@@ -44,7 +55,10 @@ export default function Pipeline() {
         </div>
         <div className="x-stats">
           {stats.map(([v, l]) => (
-            <div key={l}><Counter value={v} /><small>{l}</small></div>
+            <div key={l}>
+              <Counter value={v} />
+              <small>{l}</small>
+            </div>
           ))}
         </div>
       </div>

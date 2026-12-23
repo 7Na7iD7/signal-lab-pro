@@ -1,7 +1,18 @@
 export const SERIES = [
   { id: 'square', name: 'مربعی', formula: '(4/π) Σ sin(kω₀t)/k ، k فرد', amp: k => (k % 2 ? 4 / (Math.PI * k) : 0) },
-  { id: 'saw', name: 'دندانه‌اره‌ای', formula: '(2/π) Σ (−1)ᵏ⁺¹ sin(kω₀t)/k', amp: k => ((k % 2 ? 2 : -2) / (Math.PI * k)) },
-  { id: 'triangle', name: 'مثلثی', formula: '(8/π²) Σ cos(kω₀t)/k² ، k فرد', phase: Math.PI / 2, amp: k => (k % 2 ? 8 / (Math.PI * k) ** 2 : 0) }
+  {
+    id: 'saw',
+    name: 'دندانه‌اره‌ای',
+    formula: '(2/π) Σ (−1)ᵏ⁺¹ sin(kω₀t)/k',
+    amp: k => (k % 2 ? 2 : -2) / (Math.PI * k)
+  },
+  {
+    id: 'triangle',
+    name: 'مثلثی',
+    formula: '(8/π²) Σ cos(kω₀t)/k² ، k فرد',
+    phase: Math.PI / 2,
+    amp: k => (k % 2 ? 8 / (Math.PI * k) ** 2 : 0)
+  }
 ]
 
 export function harmonics(series, count) {

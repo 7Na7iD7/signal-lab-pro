@@ -7,7 +7,9 @@ export default function Assistant() {
   const open = useLab(s => s.assistantOpen)
   const close = () => useLab.getState().openAssistant(false)
   const [text, setText] = useState('')
-  const [log, setLog] = useState([{ who: 'bot', text: 'سلام! بگو چه سیگنال، سیستم یا موجی را می‌خواهی؛ خودم تنظیمش می‌کنم.' }])
+  const [log, setLog] = useState([
+    { who: 'bot', text: 'سلام! بگو چه سیگنال، سیستم یا موجی را می‌خواهی؛ خودم تنظیمش می‌کنم.' }
+  ])
   const inp = useRef(null)
   const end = useRef(null)
 
@@ -51,7 +53,13 @@ export default function Assistant() {
           }}
         >
           <Icon name="search" />
-          <input ref={inp} value={text} onChange={e => setText(e.target.value)} placeholder="مثلاً: موج مربعی با ۱۵ هارمونیک" aria-label="دستور" />
+          <input
+            ref={inp}
+            value={text}
+            onChange={e => setText(e.target.value)}
+            placeholder="مثلاً: موج مربعی با ۱۵ هارمونیک"
+            aria-label="دستور"
+          />
           <span className="kbd">Esc</span>
         </form>
         <div className="log" ref={end}>

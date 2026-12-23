@@ -1,0 +1,138 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(3, 6, 12, 0.62);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: start center;
+  padding-top: 9vh;
+}
+.dlg form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.dlg input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  font-size: 16px;
+  outline: none;
+}
+.log {
+  max-height: 38vh;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.msg {
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  max-width: 92%;
+}
+.msg.me {
+  background: color-mix(in srgb, var(--hi) 16%, var(--s2));
+  align-self: flex-start;
+}
+.msg.bot {
+  background: var(--s2);
+  align-self: flex-end;
+  border: 1px solid var(--line);
+}
+.msg.bot.bad {
+  border-color: var(--amber);
+}
+.sugg {
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--line);
+}
+.welcome {
+  place-items: center;
+  padding: 3vh 3vw;
+  overflow: auto;
+}
+.wdlg header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.wdlg header p {
+  margin: 8px 0 0;
+  color: var(--t2);
+  line-height: 1.9;
+  max-width: 720px;
+}
+.wx {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  width: 32px;
+  height: 32px;
+}
+.wgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.wcard b {
+  font-size: 16px;
+}
+.wcard p {
+  margin: 2px 0 0;
+  color: var(--t2);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.wcard kbd {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  font:
+    600 10px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  color: var(--t3);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 5px;
+}
+.wdlg footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  color: var(--t3);
+  font-size: 13px;
+}
+.wdlg footer kbd {
+  font:
+    600 11px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 6px;
+  background: var(--bg);
+  direction: ltr;
+}
+.wdlg footer .btn {
+  margin-inline-start: auto;
+}
+.dlg {
+  width: min(680px, 92vw);
+  border: 1px solid var(--strong);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--s1) 88%, transparent);
+  backdrop-filter: blur(24px);
+  border-radius: 24px;
+  box-shadow: 0 40px 90px -30px #000d;
+}

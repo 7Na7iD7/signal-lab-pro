@@ -18,7 +18,8 @@ function ensure() {
   return ctx
 }
 
-export const audioSupported = () => typeof window !== 'undefined' && !!(window.AudioContext || window.webkitAudioContext)
+export const audioSupported = () =>
+  typeof window !== 'undefined' && !!(window.AudioContext || window.webkitAudioContext)
 
 export function playPeriodic({ real, imag, dc = 0 }, freq, volume = 0.25) {
   const c = ensure()
